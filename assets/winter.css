@@ -110,3 +110,36 @@
  .wt-btn,.wc-btn{flex:1 1 auto;justify-content:center}
  .wn-lights{height:30px}
 }
+
+/* ===== Bandeau de réassurance (infos réelles Tapstitch + livraison) ===== */
+.wr{background:#f7f2e9;border-bottom:1px solid #e3d8c6}
+.wr-in{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.wr-in div{padding:22px clamp(16px,2.4vw,40px);border-right:1px solid #e3d8c6;display:grid;gap:4px}
+.wr-in div:last-child{border-right:0}
+.wr-in b{font:900 clamp(20px,2vw,30px)/1 Impact,"Arial Narrow",Arial,sans-serif;text-transform:uppercase;color:#2a1d15;letter-spacing:.01em}
+.wr-in span{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7c6650}
+@media(max-width:860px){.wr-in{grid-template-columns:repeat(2,minmax(0,1fr))}.wr-in div:nth-child(2){border-right:0}.wr-in div:nth-child(-n+2){border-bottom:1px solid #e3d8c6}}
+/* L'UNIFORME : ne plus couper le mot */
+.hm-studio-middle h1{font-size:clamp(34px,3.9vw,76px)!important;overflow-wrap:normal!important}
+/* Section « D'où on vient » : bande brun foncé avec lisière de sapins */
+.wa{position:relative;background:#241912;color:#efe3cf;margin-top:78px}
+.wa::before{content:"";position:absolute;left:0;right:0;top:-77px;height:78px;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%2280%22 viewBox=%220 0 420 80%22%3E%3Cpath fill=%22%23241912%22 d=%22M17.2 39.4 L24.0 28.0 L30.8 39.4 Z M14.2 53.0 L24.0 38.4 L33.8 53.0 Z M11.2 66.5 L24.0 48.8 L36.8 66.5 Z M8.2 80.0 L24.0 59.2 L39.8 80.0 Z M22.5 80.0 L22.5 74.8 L25.5 74.8 L25.5 80.0 Z M57.5 25.4 L66.0 10.0 L74.5 25.4 Z M53.6 43.6 L66.0 24.0 L78.3 43.6 Z M49.8 61.8 L66.0 38.0 L82.2 61.8 Z M46.0 80.0 L66.0 52.0 L86.0 80.0 Z M64.1 80.0 L64.1 73.0 L67.9 73.0 L67.9 80.0 Z M104.2 44.1 L110.0 34.0 L115.8 44.1 Z M101.5 56.1 L110.0 43.2 L118.5 56.1 Z M99.0 68.0 L110.0 52.4 L121.0 68.0 Z M96.3 80.0 L110.0 61.6 L123.7 80.0 Z M108.7 80.0 L108.7 75.4 L111.3 75.4 L111.3 80.0 Z M143.0 20.7 L152.0 4.0 L161.0 20.7 Z M139.0 40.5 L152.0 19.2 L165.0 40.5 Z M135.0 60.2 L152.0 34.4 L169.0 60.2 Z M131.0 80.0 L152.0 49.6 L173.0 80.0 Z M150.0 80.0 L150.0 72.4 L154.0 72.4 L154.0 80.0 Z M190.8 37.9 L198.0 26.0 L205.2 37.9 Z M187.6 51.9 L198.0 36.8 L208.4 51.9 Z M184.4 66.0 L198.0 47.6 L211.6 66.0 Z M181.2 80.0 L198.0 58.4 L214.8 80.0 Z M196.4 80.0 L196.4 74.6 L199.6 74.6 L199.6 80.0 Z M231.9 27.0 L240.0 12.0 L248.1 27.0 Z M228.3 44.6 L240.0 25.6 L251.7 44.6 Z M224.7 62.3 L240.0 39.2 L255.3 62.3 Z M221.1 80.0 L240.0 52.8 L258.9 80.0 Z M238.2 80.0 L238.2 73.2 L241.8 73.2 L241.8 80.0 Z M278.1 45.7 L284.0 36.0 L289.9 45.7 Z M275.6 57.1 L284.0 44.8 L292.4 57.1 Z M272.9 68.6 L284.0 53.6 L295.1 68.6 Z M270.4 80.0 L284.0 62.4 L297.6 80.0 Z M282.7 80.0 L282.7 75.6 L285.3 75.6 L285.3 80.0 Z M317.0 22.3 L326.0 6.0 L335.0 22.3 Z M313.0 41.5 L326.0 20.8 L339.0 41.5 Z M309.0 60.8 L326.0 35.6 L343.0 60.8 Z M305.0 80.0 L326.0 50.4 L347.0 80.0 Z M324.0 80.0 L324.0 72.6 L328.0 72.6 L328.0 80.0 Z M364.8 34.8 L372.0 22.0 L379.2 34.8 Z M361.6 49.8 L372.0 33.6 L382.4 49.8 Z M358.4 64.9 L372.0 45.2 L385.6 64.9 Z M355.2 80.0 L372.0 56.8 L388.8 80.0 Z M370.4 80.0 L370.4 74.2 L373.6 74.2 L373.6 80.0 Z M402.6 44.1 L408.0 34.0 L413.4 44.1 Z M400.2 56.1 L408.0 43.2 L415.8 56.1 Z M397.8 68.0 L408.0 52.4 L418.2 68.0 Z M395.4 80.0 L408.0 61.6 L420.6 80.0 Z M406.8 80.0 L406.8 75.4 L409.2 75.4 L409.2 80.0 Z %22/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:auto 100%;background-position:bottom;pointer-events:none}
+.wa .ed-about{padding-top:96px;padding-bottom:104px}
+.wa .ed-about-number{color:#d9b88f;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:0}
+.wa .ed-label{color:#d9b88f}
+.wa .ed-about-copy h2{color:#f7efe3}
+.wa .ed-about-copy p{color:#d9cdbd}
+.wa .ed-about-rule{border-top-color:rgba(239,227,207,.25);color:#bfb2a0}
+/* FAQ plus chaleureuse */
+.ed-questions{background:#f3ece0!important;border-top:0!important}
+.ed-questions-items{border-top-color:#cdbba2!important}
+.ed-questions-items details{border-bottom-color:#d9cab3!important}
+.ed-questions-items summary{font-weight:750}
+/* Fiche produit : livraison */
+.ship-card{margin:16px 0 4px;border:1px solid #d9cab3;background:#f7f2e9;padding:14px 16px;display:grid;gap:10px}
+.ship-card-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ship-card-row div{display:grid;gap:2px}
+.ship-card-row span{font-size:10px;font-weight:800;letter-spacing:.12em;color:#8a6a4c;text-transform:uppercase}
+.ship-card-row b{font-size:15px;color:#2a1d15}
+.ship-card p{margin:0;font-size:12.5px;line-height:1.5;color:#5a4a3b}
+.ship-card p b{color:#2d5a3d}

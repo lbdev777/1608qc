@@ -285,7 +285,7 @@ target.innerHTML=`
       <button class="button dark" type="button" data-add-main>AJOUTER AU PANIER <span class="button-arrow" aria-hidden="true">↗</span></button>
     </div>
     ${renderProductOffer(p)}
-    <p class="preview-note">La collection est en aperçu : aucun paiement n'est accepté. Livraison et taxes applicables à confirmer avant l'ouverture.</p>
+    <div class="ship-card" aria-label="Livraison"><div class="ship-card-row"><div><span>Fabrication</span><b>1 à 3 jours</b></div><div><span>Livraison</span><b>9 à 14 jours</b></div><div><span>Total estimé</span><b>10 à 17 jours</b></div></div><p>Livraison <b>14,99 $</b>, <b>gratuite dès 150 $</b> d'articles. Aucune taxe de vente ajoutée.</p></div>
     <div class="product-specs" aria-label="Informations sur la pièce">
       <div><span>CONCEPTION</span><strong>IMAGINÉ AU QUÉBEC</strong></div>
       <div><span>COUPE</span><strong>${p.fit}</strong></div>
