@@ -16,6 +16,6 @@ crons = ["* * * * *", "0 12 * * *"]
 # routes = [{ pattern = "1608qc.com/api/*", zone_name = "1608qc.com" }]
 
 [vars]
-ALLOWED_ORIGINS = "https://1608qc.com,https://www.1608qc.com,https://lbdev777.github.io"
+ALLOWED_ORIGINS = "https://1608qc.com,https://www.1608qc.com"
 NOTIFY_DETAILS = "full"
 ADMIN_URL = "https://1608-admin.1608qc.workers.dev"
