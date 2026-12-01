@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'; import fs from 'node:fs'; import assert from 'node:assert/strict'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const T = await import(path.join(here, '../dist/track.js')); const A = await import(path.join(here, '../dist/analytics.js'));
+const T = await import(path.join(here, '../dist/track.js')); const A = await import(path.join(here, '../dist/admin.js'));
 const db = new DatabaseSync(':memory:'); db.exec(fs.readFileSync(path.join(here, '../schema.sql'), 'utf8'));
 const mk = (sql, a = []) => ({ bind: (...x) => mk(sql, x), first: async () => db.prepare(sql).get(...a) ?? null, all: async () => ({ results: db.prepare(sql).all(...a) }), run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...a).changes) } }) });
 const DB = { prepare: s => mk(s), batch: async st => { for (const s of st) await s.run(); } };
@@ -34,7 +34,7 @@ await ok('stats : sessions, ventes (annulées exclues), entonnoir, points du glo
   assert.ok(!JSON.stringify(s).includes('pii_enc'));
 });
 await ok('analytique : sans jeton → 403, non configurée → 503', async () => {
-  const get = e => A.default.fetch(new Request('https://a/api/stats'), e);
+  const get = e => A.default.fetch(new Request('https://a/api/admin/stats'), e);
   assert.equal((await get(env)).status, 503); assert.equal((await get({ ...env, ACCESS_TEAM_DOMAIN: 't.cloudflareaccess.com', ACCESS_AUD: 'x', ADMIN_EMAILS: 'a@b.ca' })).status, 403);
 });
 console.log(n, 'tests réussis');

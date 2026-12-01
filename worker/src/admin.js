@@ -1,4 +1,4 @@
-/* 1608 / Administration des commandes (Worker PRIVÉ, séparé du Worker public).
+/* 1608 / Administration (Worker PRIVÉ, séparé du Worker public) : commandes, statistiques de visite et état du système dans une seule page.
    Protection en 3 couches : Cloudflare Access devant le nom de domaine + vérification du jeton Access dans le code
    (signature RS256, expiration, audience, émetteur) + liste blanche de courriels. Sans configuration complète : tout est refusé. */
 const STATUSES = ['Commande reçue','Total confirmé','Payé (Interac)','En production','Expédié','Livré','Annulé'];
@@ -11,7 +11,7 @@ const b64url = s => unb64(s.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ce
 const SEC = { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-frame-options': 'DENY',
   'strict-transport-security': 'max-age=31536000; includeSubDomains', 'x-robots-tag': 'noindex, nofollow',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
-  'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
+  'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" };
 const send = (body, status, type) => new Response(body, { status, headers: { ...SEC, 'content-type': type } });
 const json = (d, s = 200) => send(JSON.stringify(d), s, 'application/json; charset=utf-8');
 
@@ -42,6 +42,50 @@ export async function verifyAccess(req, env) {
   } catch (_) { return { configured: true, ok: false }; }
 }
 
+const RANGES = { '24h': 864e5, '7d': 7 * 864e5, '30d': 30 * 864e5 };
+export async function stats(env, range, now = Date.now()) {
+  const ms = RANGES[range] || RANGES['24h'];
+  const since = new Date(now - ms).toISOString(), prevSince = new Date(now - 2 * ms).toISOString(), liveSince = new Date(now - 300e3).toISOString();
+  const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
+  const one = async (sql, ...a) => (await q(sql, ...a).first()) || {};
+  const all = async (sql, ...a) => (await q(sql, ...a).all()).results || [];
+  const cut = range === '24h' ? 13 : 10;
+  const [s, ps, live, ord, pord, pages, locs, devs, refs, prods, fun, ser, oser, lp, op] = await Promise.all([
+    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE ts>=?', since),
+    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE ts>=? AND ts<?', prevSince, since),
+    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE ts>=?', liveSince),
+    one("SELECT COUNT(*) n, COALESCE(SUM(total),0) s FROM orders WHERE created_at>=? AND status<>'Annulé'", since),
+    one("SELECT COUNT(*) n, COALESCE(SUM(total),0) s FROM orders WHERE created_at>=? AND created_at<? AND status<>'Annulé'", prevSince, since),
+    all("SELECT path, COUNT(*) c FROM hits WHERE ts>=? AND type='pageview' AND path IS NOT NULL GROUP BY path ORDER BY c DESC LIMIT 8", since),
+    all('SELECT city, country, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? AND city IS NOT NULL GROUP BY city, country ORDER BY c DESC LIMIT 6', since),
+    all('SELECT device, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? GROUP BY device ORDER BY c DESC', since),
+    all("SELECT ref, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? AND ref IS NOT NULL AND ref<>'' GROUP BY ref ORDER BY c DESC LIMIT 6", since),
+    all("SELECT product, COUNT(*) c FROM hits WHERE ts>=? AND type='product' AND product IS NOT NULL GROUP BY product ORDER BY c DESC LIMIT 6", since),
+    all('SELECT type, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? GROUP BY type', since),
+    all(`SELECT substr(ts,1,${cut}) b, COUNT(DISTINCT sid) v FROM hits WHERE ts>=? GROUP BY b ORDER BY b`, since),
+    all(`SELECT substr(created_at,1,${cut}) b, COUNT(*) v FROM orders WHERE created_at>=? AND status<>'Annulé' GROUP BY b`, since),
+    all('SELECT lat, lon, city FROM hits WHERE ts>=? AND lat IS NOT NULL GROUP BY sid LIMIT 200', liveSince),
+    all("SELECT lat, lon, city, ts FROM hits WHERE ts>=? AND type='purchase' AND lat IS NOT NULL ORDER BY ts DESC LIMIT 40", since)
+  ]);
+  return { range, sessions: s.c || 0, live: live.c || 0, orders: ord.n || 0, sales: ord.s || 0, prev: { sessions: ps.c || 0, orders: pord.n || 0, sales: pord.s || 0 },
+    pages, locations: locs, devices: devs, refs, products: prods, funnel: Object.fromEntries(fun.map(f => [f.type, f.c])), series: ser, orderSeries: oser, livePoints: lp, orderPoints: op };
+}
+
+export async function system(env) {
+  const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
+  const one = async (sql, ...a) => (await q(sql, ...a).first()) || {};
+  const all = async (sql, ...a) => (await q(sql, ...a).all()).results || [];
+  const [byStatus, counter, notif, errors, hits, events] = await Promise.all([
+    all('SELECT status, COUNT(*) c, COALESCE(SUM(total),0) s FROM orders GROUP BY status'),
+    one("SELECT n FROM counter WHERE name='order'"),
+    one('SELECT COUNT(*) total, COALESCE(SUM(sent_at IS NULL),0) pending, MAX(sent_at) last_sent FROM notifications'),
+    all('SELECT order_id, last_error, last_try FROM notifications WHERE last_error IS NOT NULL ORDER BY last_try DESC LIMIT 5'),
+    one('SELECT COUNT(*) c, MIN(ts) first, MAX(ts) last FROM hits'),
+    all('SELECT order_id, at, type, note FROM events ORDER BY at DESC LIMIT 30')
+  ]);
+  return { byStatus, nextNumber: (counter.n || 0) + 1, notifications: { ...notif, errors }, hits, events };
+}
+
 async function api(req, env, url, auth) {
   const origin = req.headers.get('origin');
   if (req.method !== 'GET' && origin !== url.origin) return json({ error: 'Origine refusée.' }, 403);
@@ -69,10 +113,12 @@ async function api(req, env, url, auth) {
     if (!r[0].meta || r[0].meta.changes !== 1) return json({ error: 'Commande introuvable.' }, 404);
     return json({ ok: true });
   }
+  if (req.method === 'GET' && parts[0] === 'stats') return json(await stats(env, url.searchParams.get('range')));
+  if (req.method === 'GET' && parts[0] === 'system') return json({ ...(await system(env)), me: auth.email });
   return json({ error: 'Introuvable.' }, 404);
 }
 
-const HTML = __HTML__, APP_JS = __APP_JS__, APP_CSS = __APP_CSS__;
+const NAMES = __NAMES__, CAT = __CAT__, HTML = __HTML__, APP_JS = __APP_JS__, APP_CSS = __APP_CSS__, STATS_JS = __STATS_JS__, LAND_JS = __LAND_JS__;
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -82,9 +128,12 @@ export default {
       if (!auth.ok) return json({ error: 'Accès refusé.' }, 403);
       if (url.pathname.startsWith('/api/admin/')) return await api(req, env, url, auth);
       if (req.method !== 'GET') return json({ error: 'Méthode non permise.' }, 405);
-      if (url.pathname === '/' || url.pathname === '/commandes') return send(HTML, 200, 'text/html; charset=utf-8');
+      if (url.pathname === '/' || url.pathname === '/commandes' || url.pathname === '/stats' || url.pathname === '/systeme') return send(HTML, 200, 'text/html; charset=utf-8');
       if (url.pathname === '/app.js') return send(APP_JS, 200, 'application/javascript; charset=utf-8');
       if (url.pathname === '/app.css') return send(APP_CSS, 200, 'text/css; charset=utf-8');
+      if (url.pathname === '/stats.js') return send(STATS_JS, 200, 'application/javascript; charset=utf-8');
+      if (url.pathname === '/land.js') return send(LAND_JS, 200, 'application/javascript; charset=utf-8');
+      if (url.pathname === '/names.js') return send('window.__NAMES=' + JSON.stringify(NAMES) + ';window.__CAT=' + JSON.stringify(CAT) + ';', 200, 'application/javascript; charset=utf-8');
       return json({ error: 'Introuvable.' }, 404);
     } catch (e) { console.error('erreur', String(e && e.message).slice(0, 100)); return json({ error: 'Erreur du serveur.' }, 500); }
   }

@@ -37,4 +37,29 @@ await ok('changement de statut : exige l’origine du même site (CSRF)', async 
   assert.equal((await call(full, '/api/admin/orders/3001/status', { method: 'POST', body, headers: { ...h, origin: 'https://admin.test' } }, t)).status, 200);
   assert.equal(db.prepare("SELECT status FROM orders WHERE id='3001'").get().status, 'Payé (Interac)');
 });
+
+db.prepare("INSERT INTO hits(ts,sid,type,path,device,city,country) VALUES(?,?,?,?,?,?,?)").run(new Date().toISOString(), 's1', 'pageview', '/', 'mobile', 'Rimouski', 'CA');
+db.prepare("INSERT INTO counter(name,n) VALUES('order',3000) ON CONFLICT(name) DO UPDATE SET n=3000").run();
+await ok('page unique : /, /stats et /systeme servent la même page avec les 3 onglets', async () => {
+  const t = await token();
+  for (const p of ['/', '/stats', '/systeme']) { const r = await call(full, p, {}, t); assert.equal(r.status, 200); const h = await r.text(); assert.match(h, /data-tab="orders"/); assert.match(h, /data-tab="stats"/); assert.match(h, /data-tab="system"/); }
+});
+await ok('fichiers de l’interface (app, stats, globe, noms) exigent la connexion', async () => {
+  const t = await token();
+  for (const p of ['/app.js', '/app.css', '/stats.js', '/land.js', '/names.js', '/api/admin/stats', '/api/admin/system']) { assert.equal((await call(full, p)).status, 403, p); assert.equal((await call(full, p, {}, t)).status, 200, p); }
+});
+await ok('statistiques : sessions comptées, API sous /api/admin/stats, plus de /api/stats public', async () => {
+  const t = await token(), j = await (await call(full, '/api/admin/stats?range=24h', {}, t)).json();
+  assert.equal(j.sessions, 1); assert.equal(j.range, '24h'); assert.ok(Array.isArray(j.series));
+  assert.equal((await call(full, '/api/stats?range=24h', {}, t)).status, 404);
+});
+await ok('système : prochain numéro, notifications, visites, journal', async () => {
+  const j = await (await call(full, '/api/admin/system', {}, await token())).json();
+  assert.equal(j.nextNumber, 3001); assert.equal(j.hits.c, 1); assert.ok(j.byStatus.length >= 1); assert.equal(j.me, 'moi@test.ca'); assert.ok(Array.isArray(j.events));
+});
+await ok('le script des statistiques est adapté à l’onglet (API admin, pas de rafraîchissement caché)', async () => {
+  const js = await (await call(full, '/stats.js', {}, await token())).text();
+  assert.match(js, /\/api\/admin\/stats\?range=/); assert.match(js, /tab-stats'\)\.hidden\)return/); assert.ok(!js.includes("'/api/stats?range='"));
+});
+await ok('noms de produits fournis à l’interface', async () => { const t = await (await call(full, '/names.js', {}, await token())).text(); assert.match(t, /JAMAIS DEUX SANS TROIS 1608/); assert.match(t, /__CAT/); });
 console.log(n, 'tests admin réussis');
