@@ -2,11 +2,16 @@
    Données : window.STORE_VIEW360[id] = { frames:[url, …] } — des photos réelles prises
    en rotation (idéalement 24 ou 36 images, même cadrage, fond uni).
    Sans photos tournantes pour un modèle, le visualiseur fait pivoter en 3D les deux vraies
-   photos (devant / dos). Aucune image n'est générée ni inventée. */
+   photos (devant / dos). Aucune image n'est générée ni inventée.
+   Deux formats : { frames:[…] } = tour complet régulier ; { frames:[…], angles:[0, 28, …] } = « arc » de
+   vraies photos prises sous des angles connus (degrés, 0 = devant, 180 = dos), sans besoin de couvrir 360°. */
 window.STORE_VIEW360 = window.STORE_VIEW360 || Object.freeze({
-  /* exemple :
-  'orbite-noir': { frames: ['assets/360/orbite-noir-01.webp', 'assets/360/orbite-noir-02.webp', … ] }
-  */
+  /* JAMAIS DEUX SANS TROIS 1608 — noir : 8 vraies vues du mockup Tapstitch (devant -> dos -> ¾ arrière côté opposé) */
+  'jamais-noir': {
+    frames: ['00','01','02','03','04','05','06','07'].map(n=>'assets/360/jamais-noir-'+n+'.webp'),
+    angles: [0, 28, 48, 78, 96, 135, 180, 225],
+    bg: '#eaeaea'
+  }
 });
 (()=>{
 'use strict';
@@ -18,6 +23,46 @@ let dlg=null,stateRef=null;
 function framesFor(p){
   const m=(window.STORE_VIEW360||{})[p.id];
   return m&&Array.isArray(m.frames)&&m.frames.length>=8?m.frames:null;
+}
+function anglesFor(p){
+  const m=(window.STORE_VIEW360||{})[p.id],f=framesFor(p);
+  return f&&Array.isArray(m.angles)&&m.angles.length===f.length&&m.angles.every((a,i)=>typeof a==='number'&&(!i||a>m.angles[i-1]))?m.angles:null;
+}
+/* ===== Arc de vraies photos : chaque photo reste nette à son angle, fondu rapide entre deux photos voisines ===== */
+function makeArcRenderer(stage,cv,imgs,angles){
+  const ctx=cv.getContext('2d'),ss=x=>x*x*(3-2*x);let W=0,H=0,dpr=1,last=null;
+  // bords adoucis : la photo se fond dans le fond de la zone, sans cadre visible
+  const lay=imgs.map(img=>{
+    const n=img.naturalWidth||1100,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.drawImage(img,0,0,n,n);
+    g.globalCompositeOperation='destination-in';
+    {
+      const gr=g.createLinearGradient(0,0,n,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.08,'#000');gr.addColorStop(.92,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');
+      g.fillStyle=gr;g.fillRect(0,0,n,n);
+    }
+    return c;
+  });
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,2);W=stage.clientWidth;H=stage.clientHeight;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);if(last!==null)render(last);
+  }
+  function render(pos){
+    last=pos;
+    let i=0;while(i<angles.length-2&&pos>angles[i+1])i++;
+    const a0=angles[i],a1=angles[i+1],t=Math.max(0,Math.min(1,(pos-a0)/(a1-a0))),w=ss(Math.max(0,Math.min(1,(t-.41)/.18)));
+    const side=Math.min(H,W*1.15),x=(W-side)/2,y=(H-side)/2;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.imageSmoothingQuality='high';
+    ctx.globalAlpha=1;
+    if(w>=.995)ctx.drawImage(lay[i+1],x,y,side,side);
+    else{ctx.drawImage(lay[i],x,y,side,side);if(w>.004){ctx.globalAlpha=w;ctx.drawImage(lay[i+1],x,y,side,side);ctx.globalAlpha=1}}
+  }
+  // vitesse d'auto-rotation : lente sur les vues, plus vive pendant le fondu entre deux photos
+  function speed(pos){
+    let i=0;while(i<angles.length-2&&pos>angles[i+1])i++;
+    const t=Math.max(0,Math.min(1,(pos-angles[i])/(angles[i+1]-angles[i])));const k=Math.max(0,1-Math.abs(2*t-1)/.22);return .3+2.2*k*k;
+  }
+  size();
+  const ro=typeof ResizeObserver==='function'?new ResizeObserver(size):null;if(ro)ro.observe(stage);
+  return{render,speed,dispose(){if(ro)ro.disconnect()}};
 }
 /* ===== Relief 3D à partir des deux vraies photos (devant / dos) =====
    Les photos sont détourées dans le navigateur (fond uni -> transparent), puis enroulées sur une forme
@@ -177,15 +222,29 @@ function build(){
   return dlg;
 }
 function open(p){
-  const d=build();const frames=framesFor(p);
+  const d=build();const frames=framesFor(p),angles=anglesFor(p),arc=!!(frames&&angles);
   $('.v360-title',d).textContent=p.name+' — '+p.variant;
   const stage=$('.v360-stage',d),cvs=$('.v360-canvas',d),fr=$('.v360-frames',d),card=$('.v360-card',d),label=$('.v360-label',d),note=$('.v360-note',d),hint=$('.v360-hint',d);
-  hint.style.opacity='1';
-  let pos=0,vel=0,auto=false,raf=0,dragging=false,lastX=0,lastT=0;
+  hint.style.opacity='1';stage.style.background='';
+  let pos=0,vel=0,auto=false,raf=0,dragging=false,lastX=0,lastT=0,lo=0,hi=360,dir=1,hold=0,arcR=null;
   const autoBtn=$('[data-auto]',d);const token={};
   let N,render,labelFor,perPx,r3=null,tween=null;
   cvs.hidden=true;
-  if(frames){
+  if(arc){
+    const meta=window.STORE_VIEW360[p.id];
+    N=360;lo=angles[0];hi=angles[angles.length-1];pos=lo+20;fr.hidden=true;card.hidden=true;cvs.hidden=false;
+    stage.style.background=meta.bg||'#eaeaea';
+    $('.v360-mode',d).textContent='Rotation · '+frames.length+' photos réelles';
+    note.textContent='Photos réelles de la pièce, prises sous '+frames.length+' angles.';
+    perPx=240/Math.max(320,stage.clientWidth||600);
+    const lab=a=>{label.textContent=a<10?'DEVANT':a<70?'¾ AVANT':a<110?'CÔTÉ':a<168?'¾ ARRIÈRE':a<192?'DOS':'¾ ARRIÈRE'};
+    render=()=>{if(pos<lo||pos>hi){pos=Math.min(hi,Math.max(lo,pos));vel=0}if(arcR)arcR.render(pos);lab(pos)};
+    Promise.all(frames.map(u=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=u}))).then(imgs=>{
+      if(!dlg.open||stateRef===null||stateRef.token!==token)return;
+      if(imgs.some(i=>!i)){note.textContent='Les photos de rotation n’ont pas pu être chargées.';return}
+      arcR=makeArcRenderer(stage,cvs,imgs,angles);render();
+    });
+  }else if(frames){
     N=frames.length;fr.hidden=false;card.hidden=true;
     const img=$('.v360-frame',fr);img.alt=p.name+' — vue en rotation';
     frames.forEach(u=>{const i=new Image();i.src=u});
@@ -212,25 +271,30 @@ function open(p){
   const step=()=>{
     if(!dragging){
       if(tween){tween.t++;const u=Math.min(1,tween.t/28),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;pos=tween.from+(tween.to-tween.from)*e;if(u>=1)tween=null;vel=0}
-      else if(auto)pos+=frames?0.18:(r3?0.45+0.9*Math.abs(Math.sin(pos*Math.PI/180)):0.9);
+      else if(auto){
+        if(arc){
+          if(hold>0)hold--;
+          else if(arcR){pos+=dir*arcR.speed(pos);if(pos>=hi){pos=hi;dir=-1;hold=45}else if(pos<=lo){pos=lo;dir=1;hold=45}}
+        }else pos+=frames?0.18:(r3?0.45+0.9*Math.abs(Math.sin(pos*Math.PI/180)):0.9);
+      }
       if(Math.abs(vel)>0.01){pos+=vel;vel*=0.93}else vel=0;
       render();
     }
     raf=requestAnimationFrame(step);
   };
   const setAuto=v=>{auto=v;autoBtn.setAttribute('aria-pressed',String(v));autoBtn.textContent=v?'Pause':'Rotation auto'};
-  const nudge=dir=>{setAuto(false);pos+=dir*(frames?1:20);render()};
+  const nudge=d2=>{setAuto(false);pos+=arc?-d2*12:d2*(frames?1:20);render()};
   const down=e=>{dragging=true;lastX=e.clientX;lastT=performance.now();vel=0;setAuto(false);hint.style.opacity='0';stage.setPointerCapture(e.pointerId);stage.classList.add('is-drag')};
   const move=e=>{if(!dragging)return;const dx=e.clientX-lastX,now=performance.now();pos-=dx*perPx*(frames?1:-1);const dt=Math.max(1,now-lastT);vel=-dx*perPx*(frames?1:-1)/dt*14;lastX=e.clientX;lastT=now;render()};
-  const up=()=>{dragging=false;stage.classList.remove('is-drag');if(Math.abs(vel)>6)vel=Math.sign(vel)*6};
+  const up=()=>{dragging=false;stage.classList.remove('is-drag');const cap=arc?2.2:6;if(Math.abs(vel)>cap)vel=Math.sign(vel)*cap};
   stage.onpointerdown=down;stage.onpointermove=move;stage.onpointerup=up;stage.onpointercancel=up;
   stage.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();nudge(-1)}else if(e.key==='ArrowRight'){e.preventDefault();nudge(1)}else if(e.key===' '){e.preventDefault();setAuto(!auto)}};
   $('[data-left]',d).onclick=()=>nudge(-1);$('[data-right]',d).onclick=()=>nudge(1);
   autoBtn.onclick=()=>setAuto(!auto);
-  const snap=deg=>{setAuto(false);vel=0;const tgt=deg/360*N,cur=mod(pos,N);let dl=tgt-cur;if(dl>N/2)dl-=N;if(dl<-N/2)dl+=N;tween={from:pos,to:pos+dl,t:0}};
+  const snap=deg=>{setAuto(false);vel=0;if(arc){tween={from:pos,to:Math.min(hi,Math.max(lo,deg)),t:0};return}const tgt=deg/360*N,cur=mod(pos,N);let dl=tgt-cur;if(dl>N/2)dl-=N;if(dl<-N/2)dl+=N;tween={from:pos,to:pos+dl,t:0}};
   $('[data-reset]',d).onclick=()=>snap(0);$('[data-back]',d).onclick=()=>snap(180);
   if(!reduce){setAuto(true)}
-  stateRef={token,stop:()=>{cancelAnimationFrame(raf);if(r3)r3.dispose()},get pos(){return pos},set pos(v){pos=v;render()},get N(){return N},get is3D(){return !!r3}};
+  stateRef={token,stop:()=>{cancelAnimationFrame(raf);if(r3)r3.dispose();if(arcR)arcR.dispose()},get pos(){return pos},set pos(v){pos=v;render()},get N(){return N},get is3D(){return !!r3},get arc(){return arc}};
   window.__v360=stateRef;
   raf=requestAnimationFrame(step);
   d.showModal();stage.focus();
@@ -239,7 +303,7 @@ function inject(){
   const thumbs=$('.gallery-thumbs');if(!thumbs||$('.view360-btn'))return;
   const id=document.body.dataset.productId;const p=(window.STORE_PRODUCTS||[]).find(x=>x.id===id);if(!p)return;
   const b=document.createElement('button');b.type='button';b.className='view360-btn';
-  b.innerHTML='<span class="view360-ico" aria-hidden="true">360°</span><span><b>Voir en 3D</b><small>'+(framesFor(p)?'Rotation complète, photos réelles':'Faire tourner devant / dos')+'</small></span>';
+  b.innerHTML='<span class="view360-ico" aria-hidden="true">360°</span><span><b>Voir en 3D</b><small>'+(anglesFor(p)?'Photos réelles sous '+framesFor(p).length+' angles':framesFor(p)?'Rotation complète, photos réelles':'Faire tourner devant / dos')+'</small></span>';
   b.addEventListener('click',()=>open(p));
   thumbs.after(b);
 }
