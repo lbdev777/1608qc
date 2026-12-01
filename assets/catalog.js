@@ -129,7 +129,7 @@ window.STORE_BUNDLE_PRICING=Object.freeze({
     const subtotal=valid.reduce((total,line)=>total+catalog.find(p=>p.id===line.id).price*line.qty,0);
     const models=new Set(valid.map(line=>line.id)).size;
     const matchingLook=valid.some(x=>x.id==='uniforme-zip')&&valid.some(x=>x.id==='uniforme-jogger');
-    const percent=models>=3||matchingLook?15:models>=2?10:0;
+    const percent=0; // aucun rabais (retiré le 30 nov. 2026)
     const discount=Math.round(subtotal*percent/100);
     return {subtotal,discount,total:subtotal-discount,percent,models};
   }

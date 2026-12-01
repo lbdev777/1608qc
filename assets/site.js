@@ -35,7 +35,7 @@ const iconBag='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 1
 const iconMenu='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
 function header(){
 return `<a class="skip-link" href="#main">Aller au contenu</a>
-<div class="hm-bar" role="region" aria-label="Informations"><span>Commandes ouvertes · paiement par virement Interac</span><span>Duo −10 % · Trio −15 % sur des modèles différents</span><span>Aucune taxe de vente ajoutée</span><span>Imaginé au Québec</span></div>
+<div class="hm-bar" role="region" aria-label="Informations"><span>Commandes ouvertes · paiement par virement Interac</span><span>Aucune taxe de vente ajoutée</span><span>Imaginé au Québec</span></div>
 <header class="site-header"><div class="header-inner">
 <a class="wordmark" href="index.html" aria-label="1608, accueil"><span class="wordmark-number">1608</span><span class="wordmark-sub">MILLE-SIX-CENT-HUIT</span></a>
 <nav class="nav-main" aria-label="Navigation"><a href="index.html#collection">Tout voir</a><a href="index.html?cat=hoodies#collection">Cotons ouatés</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a></nav>
@@ -215,7 +215,7 @@ function renderProductOffer(p){
  const pricing=priceCart([{id:p.id,qty:1},{id:matching.id,qty:1}]);
  const pairName=matching.id==='uniforme-zip'?'ZIP':'JOGGER';
  return `<section class="outfit-offer" aria-label="Offre ensemble ${p.name} et ${matching.name}">
-  <div class="outfit-heading"><span>1608 / L'ENSEMBLE UNIFORME</span><strong>−${pricing.percent} % ENSEMBLE</strong></div>
+  <div class="outfit-heading"><span>1608 / L'ENSEMBLE UNIFORME</span><strong>${currency(pricing.total)} LES 2</strong></div>
   <div class="outfit-main">
    <a class="outfit-image" href="${productUrl(matching.id)}" aria-label="Voir ${matching.name}">
     <img src="${matching.photos[0]}" alt="${matching.name}, pièce assortie" loading="lazy" width="250" height="250">
@@ -367,7 +367,7 @@ $('[data-add-outfit]')?.addEventListener('click',()=>{
   $('[data-outfit-error]').textContent='Choisis la taille de la pièce assortie.';
   sizeControl?.focus();return;
  }
- if(addItemsToCart([{id:p.id,size:chosenSize,qty:1},{id:pair.id,size:pairSize,qty:1}],'Ensemble ajouté. Remise appliquée au panier.')){
+ if(addItemsToCart([{id:p.id,size:chosenSize,qty:1},{id:pair.id,size:pairSize,qty:1}],'Ensemble ajouté au panier.')){
   $('[data-outfit-error]').textContent='';
  }
 });

@@ -39,7 +39,7 @@ Le ZIP + JOGGER bénéficie de 15 % sur les articles lorsqu'ils sont tous les de
 - Avant : `assets/cb08506f9e9f4d24a062305fbe3a0427.webp`; dos : `assets/e07bf23c434a460b9634a7b5fd4fa1cb.webp`.
 - Prix affiché : 89 $ CAD, tarif de vente proposé à valider avec la marge finale.
 - Tailles affichées : S, M, L, XL (d'après les options visibles du fournisseur; disponibilité et mesures à confirmer).
-- Entre dans les offres duo / trio existantes, sans réduction additionnelle cumulable.
+- Aucun rabais duo / trio (retirés le 30 nov. 2026 : marges).
 - Aucune commande Interac n'est activée tant que les coordonnées de paiement ne sont pas confirmées.
 
 

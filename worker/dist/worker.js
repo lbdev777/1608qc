@@ -50,7 +50,7 @@ export function priceOrder(lines) {
   const subtotal = lines.reduce((t, l) => t + cat[l.id].price * l.qty, 0);
   const models = new Set(lines.map(l => l.id)).size;
   const look = lines.some(l => l.id === 'uniforme-zip') && lines.some(l => l.id === 'uniforme-jogger');
-  const percent = models >= 3 || look ? 15 : models >= 2 ? 10 : 0;
+  const percent = 0; // aucun rabais (retiré le 30 nov. 2026)
   const discount = Math.round(subtotal * percent / 100);
   return { subtotal, discount, total: subtotal - discount, percent, models };
 }

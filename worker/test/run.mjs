@@ -39,7 +39,7 @@ await ok('idempotence : même idem = même commande', async () => {
 await ok('prix recalculé côté serveur (prix client ignoré)', async () => {
   const b = good({ items: [{ id: ids[0], size: cat[ids[0]].sizes[0], qty: 2, price: 1 }, { id: ids[1], size: cat[ids[1]].sizes[0], qty: 1 }], total: 1 });
   const j = await (await post(b)).json(); const sub = cat[ids[0]].price * 2 + cat[ids[1]].price;
-  assert.equal(j.subtotal, sub); assert.equal(j.percent, 10); assert.equal(j.total, sub - Math.round(sub * .1));
+  assert.equal(j.subtotal, sub); assert.equal(j.percent, 0); assert.equal(j.total, sub);
 });
 await ok('refus : article inconnu, taille invalide, qty négative', async () => {
   for (const it of [{ id: 'nope', size: 'M', qty: 1 }, { id: ids[0], size: 'ZZ', qty: 1 }, { id: ids[0], size: cat[ids[0]].sizes[0], qty: -1 }, { id: ids[0], size: cat[ids[0]].sizes[0], qty: 99 }])
