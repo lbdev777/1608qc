@@ -13,7 +13,7 @@ const MAX_BODY = 8192;
 const ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
 const te = new TextEncoder(), td = new TextDecoder();
 const nowIso = () => new Date().toISOString();
-const catalog = () => globalThis.CATALOG || (typeof CATALOG !== 'undefined' ? CATALOG : {});
+const catalog = () => Object.assign(Object.create(null), globalThis.CATALOG || (typeof CATALOG !== 'undefined' ? CATALOG : {})); // sans prototype : '__proto__', 'constructor'… ne sont pas des produits
 
 /* ---------- utilitaires ---------- */
 const CTRL = new RegExp('[\\u0000-\\u001F\\u007F\\u200B-\\u200F\\u2028\\u2029\\uFEFF]', 'g');

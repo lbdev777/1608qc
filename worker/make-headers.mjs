@@ -8,7 +8,7 @@ for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
   const html = fs.readFileSync(path.join(root, f), 'utf8');
   const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
   const csp = ["default-src 'self'", `script-src 'self' ${hashes.join(' ')}`.trim(), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
-    "connect-src 'self' https://*.workers.dev https://api.1608qc.com https://api.github.com", "font-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self' mailto:", "frame-ancestors 'none'"].join('; ');
+    "connect-src 'self' https://*.workers.dev https://api.1608qc.com", "font-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self' mailto:", "frame-ancestors 'none'"].join('; ');
   const p = f === 'index.html' ? ['/', '/index.html'] : ['/' + f, '/' + f.replace(/\.html$/, '')];
   for (const x of p) out += `${x}\n  Content-Security-Policy: ${csp}\n`;
 }
