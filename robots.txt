@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+Disallow: /commande.html
+
+Sitemap: https://1608qc.com/sitemap.xml
