@@ -19,6 +19,132 @@ function framesFor(p){
   const m=(window.STORE_VIEW360||{})[p.id];
   return m&&Array.isArray(m.frames)&&m.frames.length>=8?m.frames:null;
 }
+/* ===== Relief 3D à partir des deux vraies photos (devant / dos) =====
+   Les photos sont détourées dans le navigateur (fond uni -> transparent), puis enroulées sur une forme
+   ovale (devant d'un côté, dos de l'autre) et projetées en vue orthographique : aucune déformation de
+   perspective, la pièce garde ses proportions pendant toute la rotation.
+   Rien n'est inventé : seules les deux photos du modèle servent de texture. */
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function makeCutout(img,size){
+  const c=document.createElement('canvas');c.width=c.height=size;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  const iw=img.naturalWidth,ih=img.naturalHeight,sc=Math.min(size/iw,size/ih),w=iw*sc,h=ih*sc;
+  g.fillStyle='#fff';g.fillRect(0,0,size,size);g.imageSmoothingQuality='high';g.drawImage(img,(size-w)/2,(size-h)/2,w,h);
+  const d=g.getImageData(0,0,size,size),px=d.data,n=size*size;
+  const at=(x,y)=>(y*size+x)*4,cs=[[2,2],[size-3,2],[2,size-3],[size-3,size-3]].map(([x,y])=>{const k=at(x,y);return[px[k],px[k+1],px[k+2]]});
+  const bg=[0,1,2].map(j=>Math.round(cs.reduce((a,v)=>a+v[j],0)/4));
+  if(cs.some(v=>Math.hypot(v[0]-bg[0],v[1]-bg[1],v[2]-bg[2])>24))return null; // fond non uni : pas de détourage fiable
+  const tol2=30*30,isBg=i=>{const k=i*4,a=px[k]-bg[0],b=px[k+1]-bg[1],e=px[k+2]-bg[2];return a*a+b*b+e*e<tol2};
+  const out=new Uint8Array(n),q=new Int32Array(n);let qh=0,qt=0;
+  const push=i=>{if(!out[i]&&isBg(i)){out[i]=1;q[qt++]=i}};
+  for(let x=0;x<size;x++){push(x);push((size-1)*size+x)}for(let y=0;y<size;y++){push(y*size);push(y*size+size-1)}
+  while(qh<qt){const i=q[qh++],x=i%size;if(x>0)push(i-1);if(x<size-1)push(i+1);if(i>=size)push(i-size);if(i<n-size)push(i+size)}
+  // érosion d'un pixel : retire le liséré clair laissé par l'anti-crénelage
+  const edge=new Uint8Array(n);
+  for(let y=1;y<size-1;y++)for(let x=1;x<size-1;x++){const i=y*size+x;if(!out[i]&&(out[i-1]||out[i+1]||out[i-size]||out[i+size]))edge[i]=1}
+  let cnt=0,minx=size,maxx=0,miny=size,maxy=0,sr=0,sg=0,sb=0,sn=0;
+  for(let i=0;i<n;i++){
+    if(out[i]||edge[i]){px[i*4+3]=0;continue}
+    cnt++;const x=i%size,y=(i/size)|0;if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;
+    if(i%5===0){sr+=px[i*4];sg+=px[i*4+1];sb+=px[i*4+2];sn++}
+  }
+  const cov=cnt/n;if(cov<.04||cov>.8||!sn)return null;
+  g.putImageData(d,0,0);
+  // largeur du buste rangée par rangée (pas de 4 px, bande continue autour de l'axe central) :
+  // sert à remplir l'épaisseur entre devant et dos sans combler les vides entre manches et corps
+  const rows=[],cx=(minx+maxx)/2,xc=Math.round(cx);
+  for(let y=miny;y<=maxy;y+=4){
+    if(px[(y*size+xc)*4+3]<=128)continue;
+    let L=xc,R=xc;
+    while(L>minx&&px[(y*size+L-1)*4+3]>128)L--;
+    while(R<maxx&&px[(y*size+R+1)*4+3]>128)R++;
+    rows.push([y,Math.max(cx-L,R-cx)]);
+  }
+  return{canvas:c,size,bbox:{minx,maxx,miny,maxy},mean:[sr/sn,sg/sn,sb/sn],rows};
+}
+async function build3D(p){
+  try{
+    const a=await loadImg(p.photos[0]),b=await loadImg(p.photos[1]||p.photos[0]);
+    const SZ=800,f=makeCutout(a,SZ),k=makeCutout(b,SZ);if(!f||!k)return null;
+    return{f,k};
+  }catch(_){return null}
+}
+function make3DRenderer(stage,cv,data){
+  const {f,k}=data,ctx=cv.getContext('2d'),tmp=document.createElement('canvas'),tg=tmp.getContext('2d');
+  const wf=f.bbox.maxx-f.bbox.minx,wk=k.bbox.maxx-k.bbox.minx,hf=f.bbox.maxy-f.bbox.miny,hk=k.bbox.maxy-k.bbox.miny;
+  const Hg=Math.max(hf,hk),Wmax=Math.max(wf,wk),B=Wmax*.17; // B = demi-épaisseur de la pièce
+  const NS=56;let W=0,H=0,dpr=1,S=1;
+  function size(){
+    dpr=Math.min(devicePixelRatio||1,1.5);W=stage.clientWidth;H=stage.clientHeight;
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);tmp.width=cv.width;tmp.height=cv.height;
+    S=Math.min(H*.76/Hg,W*.9/Wmax);
+  }
+  size();
+  const ro=typeof ResizeObserver==='function'?new ResizeObserver(size):null;if(ro)ro.observe(stage);
+  const rgb=(m,t)=>'rgb('+m.map(v=>Math.round(v*t)).join(',')+')';
+  // étendue horizontale (en px source) d'une rangée de demi-largeur ar pour un angle donné
+  function span(A,ar,c,s){
+    const pr=Math.asin(Math.min(1,ar/A)),xs=ph=>A*Math.sin(ph)*c+B*Math.cos(ph)*s;
+    let lo=Math.min(xs(-pr),xs(pr)),hi=Math.max(xs(-pr),xs(pr));
+    let p0=Math.atan2(A*c,B*s);if(p0>Math.PI/2)p0-=Math.PI;if(p0<-Math.PI/2)p0+=Math.PI;
+    if(Math.abs(p0)<=pr){const v=xs(p0);if(v<lo)lo=v;if(v>hi)hi=v}
+    return[Math.min(lo,-hi),Math.max(hi,-lo)];
+  }
+  // remplit l'épaisseur de la pièce (vue de côté, on ne voit pas qu'un « ruban »)
+  function core(img,c,s,X0,Y0){
+    const bb=img.bbox,A=(bb.maxx-bb.minx)/2,cy=(bb.miny+bb.maxy)/2;
+    tg.fillStyle=rgb(img.mean,.5);
+    for(const [y,ar] of img.rows){const [lo,hi]=span(A,ar,c,s);tg.fillRect(X0+lo*S,Y0+(y-cy)*S,(hi-lo)*S,4*S+.8)}
+  }
+  // dessine une face enroulée ; retourne les crans d'ombrage [x, assombrissement]
+  function face(img,front,c,s,X0,Y0,stops){
+    const bb=img.bbox,A=(bb.maxx-bb.minx)/2,cx=(bb.minx+bb.maxx)/2,cy=(bb.miny+bb.maxy)/2,sg=front?1:-1;
+    const proj=u=>{const ph=Math.asin(Math.max(-1,Math.min(1,u/A)));return{x:sg*A*Math.sin(ph)*c+sg*B*Math.cos(ph)*s,ph}};
+    let prev=proj(-A);
+    for(let i=0;i<NS;i++){
+      const u0=-A+2*A*i/NS,u1=-A+2*A*(i+1)/NS,p0=i?prev:proj(u0),p1=proj(u1);prev=p1;
+      const da=p0.x,db=p1.x;
+      // visibilité : la bande regarde vers l'observateur quand son bord droit est à droite du gauche
+      const mid=(p0.ph+p1.ph)/2,sm=Math.sin(mid),cm=Math.cos(mid);
+      const zn=front?(cm/B)*c-(sm/A)*s:(sm/A)*s-(cm/B)*c,nn=Math.hypot(sm/A,cm/B)||1,facing=zn/nn;
+      if(facing<=0.01)continue;
+      const dx=db-da;if(dx<=0)continue;
+      const sx=cx+u0,sw=2*A/NS,sy=0,sh=img.size;
+      const x0=X0+da*S,wd=dx*S+.9;
+      tg.drawImage(img.canvas,sx,sy,sw+.2,sh,x0,Y0+(0-cy)*S,wd,sh*S);
+      stops.push([x0+wd/2,facing]);
+    }
+  }
+  function render(deg){
+    const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    const X0=W/2,Y0=H*.47;
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    // ombre au sol
+    const sw=Math.max(10,Math.sqrt(Math.pow(Wmax/2*c,2)+B*B*s*s)*S*1.05),sy=Y0+Hg*S/2+H*.015;
+    const gr=ctx.createRadialGradient(X0,sy,2,X0,sy,sw);
+    gr.addColorStop(0,'rgba(30,24,18,.24)');gr.addColorStop(1,'rgba(30,24,18,0)');
+    ctx.save();ctx.translate(0,sy);ctx.scale(1,.1);ctx.translate(0,-sy);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(X0,sy,sw,0,6.2832);ctx.fill();ctx.restore();
+    tg.setTransform(dpr,0,0,dpr,0,0);tg.clearRect(0,0,W,H);tg.globalCompositeOperation='source-over';tg.imageSmoothingQuality='high';
+    const stops=[];
+    core(k,c,s,X0,Y0);core(f,c,s,X0,Y0);
+    face(k,false,c,s,X0,Y0,stops);
+    face(f,true,c,s,X0,Y0,stops);
+    // ombrage : plus sombre là où la surface regarde de côté, léger reflet qui glisse avec la rotation
+    if(stops.length>1){
+      stops.sort((u,v)=>u[0]-v[0]);
+      const x0=stops[0][0],x1=stops[stops.length-1][0],span=Math.max(1,x1-x0);
+      const gd=tg.createLinearGradient(x0,0,x1,0);
+      for(const [x,fc] of stops){gd.addColorStop(Math.min(1,Math.max(0,(x-x0)/span)),'rgba(14,11,9,'+(.55*(1-Math.pow(fc,.55))).toFixed(3)+')')}
+      tg.globalCompositeOperation='source-atop';tg.fillStyle=gd;tg.fillRect(0,0,W,H);
+      const gx=X0+Math.sin(a*1.0-.6)*W*.18,gl=tg.createLinearGradient(gx-W*.18,0,gx+W*.18,0);
+      gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.5,'rgba(255,255,255,.07)');gl.addColorStop(1,'rgba(255,255,255,0)');
+      tg.fillStyle=gl;tg.fillRect(0,0,W,H);tg.globalCompositeOperation='source-over';
+    }
+    ctx.drawImage(tmp,0,0,W,H);
+  }
+  return{render,dispose(){if(ro)ro.disconnect()}};
+}
 function build(){
   if(dlg)return dlg;
   dlg=document.createElement('dialog');dlg.className='v360';dlg.setAttribute('aria-label','Vue 360° de la pièce');
@@ -26,6 +152,7 @@ function build(){
     <header class="v360-head"><div><b class="v360-title"></b><span class="v360-mode"></span></div><button type="button" class="v360-close" data-close aria-label="Fermer la vue 360°">Fermer ✕</button></header>
     <div class="v360-stage" tabindex="0" role="application" aria-label="Zone de rotation. Glisse ou utilise les flèches gauche et droite pour tourner la pièce.">
       <div class="v360-frames" hidden><img class="v360-frame" alt="" draggable="false"></div>
+      <canvas class="v360-canvas" hidden></canvas>
       <div class="v360-card" hidden><div class="v360-card-in"><img class="v360-face v360-front" alt="" draggable="false"><img class="v360-face v360-back" alt="" draggable="false"></div></div>
       <span class="v360-hint" aria-hidden="true">← Glisse pour tourner →</span>
       <span class="v360-label" aria-live="polite"></span>
@@ -35,6 +162,7 @@ function build(){
       <button type="button" class="v360-btn v360-play" data-auto aria-pressed="false">Rotation auto</button>
       <button type="button" class="v360-btn" data-right aria-label="Tourner vers la droite">▶</button>
       <button type="button" class="v360-btn v360-reset" data-reset>Face avant</button>
+      <button type="button" class="v360-btn" data-back>Dos</button>
     </footer>
     <p class="v360-note"></p></div>`;
   document.body.appendChild(dlg);
@@ -45,11 +173,12 @@ function build(){
 function open(p){
   const d=build();const frames=framesFor(p);
   $('.v360-title',d).textContent=p.name+' — '+p.variant;
-  const stage=$('.v360-stage',d),fr=$('.v360-frames',d),card=$('.v360-card',d),label=$('.v360-label',d),note=$('.v360-note',d),hint=$('.v360-hint',d);
+  const stage=$('.v360-stage',d),cvs=$('.v360-canvas',d),fr=$('.v360-frames',d),card=$('.v360-card',d),label=$('.v360-label',d),note=$('.v360-note',d),hint=$('.v360-hint',d);
   hint.style.opacity='1';
   let pos=0,vel=0,auto=false,raf=0,dragging=false,lastX=0,lastT=0;
-  const autoBtn=$('[data-auto]',d);
-  let N,render,labelFor,perPx;
+  const autoBtn=$('[data-auto]',d);const token={};
+  let N,render,labelFor,perPx,r3=null,tween=null;
+  cvs.hidden=true;
   if(frames){
     N=frames.length;fr.hidden=false;card.hidden=true;
     const img=$('.v360-frame',fr);img.alt=p.name+' — vue en rotation';
@@ -59,18 +188,25 @@ function open(p){
     perPx=N/Math.max(320,stage.clientWidth||600)*1.15;
     render=()=>{const i=mod(Math.round(pos),N);img.src=frames[i];const deg=Math.round(i/N*360);label.textContent=deg+'°'};
   }else{
-    N=360;fr.hidden=true;card.hidden=false;
+    N=360;fr.hidden=true;card.hidden=true;
     const f=$('.v360-front',card),b=$('.v360-back',card),inn=$('.v360-card-in',card);
     f.src=p.photos[0];f.alt=p.name+' — devant';b.src=p.photos[1]||p.photos[0];b.alt=p.name+' — dos';
     $('.v360-mode',d).textContent='Rotation devant / dos';
-    note.textContent='Les deux vraies photos du modèle pivotent en 3D. La vue 360° complète sera disponible dès que des photos en rotation auront été ajoutées pour cette pièce.';
+    note.textContent='Relief construit à partir des deux vraies photos du modèle (devant et dos). Une vue 360° en photos réelles sera ajoutée plus tard.';
     perPx=360/Math.max(320,stage.clientWidth||600)*1.1;
-    render=()=>{const a=mod(pos,360);inn.style.transform='rotateY('+a+'deg)';const front=a<90||a>270;label.textContent=Math.abs(a-180)<35?'DOS':(a<35||a>325)?'DEVANT':front?'¾ AVANT':'¾ ARRIÈRE'};
+    const lab=a=>{const front=a<90||a>270;label.textContent=Math.abs(a-180)<12?'DOS':(a<12||a>348)?'DEVANT':(Math.abs(a-90)<10||Math.abs(a-270)<10)?'CÔTÉ':front?'¾ AVANT':'¾ ARRIÈRE'};
+    render=()=>{const a=mod(pos,360);if(r3)r3.render(a);else inn.style.transform='rotateY('+a+'deg)';lab(a)};
+    build3D(p).then(data=>{
+      if(!dlg.open||stateRef===null||stateRef.token!==token)return;
+      if(data){r3=make3DRenderer(stage,cvs,data);cvs.hidden=false;card.hidden=true}else card.hidden=false;
+      render();
+    });
   }
   render();
   const step=()=>{
     if(!dragging){
-      if(auto)pos+=frames?0.18:0.9;
+      if(tween){tween.t++;const u=Math.min(1,tween.t/28),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;pos=tween.from+(tween.to-tween.from)*e;if(u>=1)tween=null;vel=0}
+      else if(auto)pos+=frames?0.18:(r3?0.45+0.9*Math.abs(Math.sin(pos*Math.PI/180)):0.9);
       if(Math.abs(vel)>0.01){pos+=vel;vel*=0.93}else vel=0;
       render();
     }
@@ -85,9 +221,10 @@ function open(p){
   stage.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();nudge(-1)}else if(e.key==='ArrowRight'){e.preventDefault();nudge(1)}else if(e.key===' '){e.preventDefault();setAuto(!auto)}};
   $('[data-left]',d).onclick=()=>nudge(-1);$('[data-right]',d).onclick=()=>nudge(1);
   autoBtn.onclick=()=>setAuto(!auto);
-  $('[data-reset]',d).onclick=()=>{setAuto(false);vel=0;pos=0;render()};
+  const snap=deg=>{setAuto(false);vel=0;const tgt=deg/360*N,cur=mod(pos,N);let dl=tgt-cur;if(dl>N/2)dl-=N;if(dl<-N/2)dl+=N;tween={from:pos,to:pos+dl,t:0}};
+  $('[data-reset]',d).onclick=()=>snap(0);$('[data-back]',d).onclick=()=>snap(180);
   if(!reduce){setAuto(true)}
-  stateRef={stop:()=>cancelAnimationFrame(raf),get pos(){return pos},get N(){return N}};
+  stateRef={token,stop:()=>{cancelAnimationFrame(raf);if(r3)r3.dispose()},get pos(){return pos},set pos(v){pos=v;render()},get N(){return N},get is3D(){return !!r3}};
   window.__v360=stateRef;
   raf=requestAnimationFrame(step);
   d.showModal();stage.focus();

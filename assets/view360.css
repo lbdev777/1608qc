@@ -7,10 +7,12 @@ dialog.v360::backdrop{background:rgba(10,12,10,.72)}
 .v360-box{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;max-height:96vh}
 .v360-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #d9dbd5}
 .v360-head b{display:block;font:900 20px/1.1 Impact,"Arial Narrow",Arial,sans-serif;text-transform:uppercase}.v360-mode{font-size:12px;color:#5c635b}
-.v360-close{min-height:38px;padding:0 14px;border:1px solid #121311;background:#121311;color:#fff;font-weight:700;cursor:pointer}
-.v360-stage{position:relative;height:min(64vh,640px);background:#fff;touch-action:pan-y;cursor:grab;overflow:hidden;perspective:1400px;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+.v360-close{white-space:nowrap;min-height:38px;padding:0 14px;border:1px solid #121311;background:#121311;color:#fff;font-weight:700;cursor:pointer}
+.v360-stage{position:relative;height:min(64vh,640px);background:#fff;touch-action:pan-y;cursor:grab;overflow:hidden;perspective:3600px;user-select:none;-webkit-user-select:none;outline-offset:-3px}
 .v360-stage.is-drag{cursor:grabbing}
 .v360-frames,.v360-card{position:absolute;inset:0;display:grid;place-items:center}
+.v360-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.v360-canvas[hidden]{display:none}
 .v360-frames[hidden],.v360-card[hidden]{display:none}
 .v360-frame{max-width:92%;max-height:92%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
 .v360-card-in{position:relative;width:min(78%,560px);aspect-ratio:1;transform-style:preserve-3d}
@@ -22,5 +24,5 @@ dialog.v360::backdrop{background:rgba(10,12,10,.72)}
 .v360-btn{min-height:42px;min-width:48px;padding:0 16px;border:1px solid #d9dbd5;background:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .v360-btn:hover{border-color:#121311}.v360-btn[aria-pressed="true"]{background:#121311;color:#fff;border-color:#121311}
 .v360-note{margin:0;padding:0 18px 14px;text-align:center;font-size:12px;color:#5c635b}
-@media(max-width:700px){.v360-stage{height:min(58vh,460px)}.v360-head b{font-size:17px}.v360-btn{flex:1 1 auto}.v360-card-in{width:88%}}
+@media(max-width:700px){.v360-box{grid-template-rows:auto auto auto auto;overflow-y:auto}.v360-stage{height:clamp(240px,46vh,460px)}.v360-head b{font-size:17px}.v360-btn{flex:1 1 auto}.v360-card-in{width:88%}}
 @media(prefers-reduced-motion:reduce){.view360-btn,.v360-hint{transition:none}}
