@@ -40,3 +40,73 @@
  .wn-p1{width:44%;left:-6%;top:24%}.wn-p2{width:54%;left:23%;top:4%}.wn-p3{width:44%;right:-7%;top:26%}
  .wn-btn{flex:1 1 auto;justify-content:center}
 }
+
+/* ===== Décor des fêtes (édition hiver 2026) ===== */
+.hm-bar{background:#14261d}
+.ed-footer,.site-footer{background:#1c1510}
+/* Guirlande lumineuse */
+.wn-lights{position:absolute;left:0;right:0;top:0;height:34px;z-index:4;pointer-events:none;overflow:hidden}
+.wn-lights::before,.wn-lights::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;background-size:120px 34px}
+.wn-lights::before{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2234%22 viewBox=%220 0 120 34%22%3E%3Cpath d=%22M0 3 Q60 24 120 3%22 fill=%22none%22 stroke=%22%236b5240%22 stroke-width=%221.4%22/%3E%3Ccircle cx=%2220%22 cy=%2214.8%22 r=%2211%22 fill=%22%23ffc765%22 opacity=%22.28%22/%3E%3Ccircle cx=%2220%22 cy=%2214.8%22 r=%224.2%22 fill=%22%23ffc765%22/%3E%3Crect x=%2218.5%22 y=%227.8%22 width=%223%22 height=%224%22 fill=%22%236b5240%22/%3E%3Ccircle cx=%2280%22 cy=%2218.3%22 r=%2211%22 fill=%22%238fd3a0%22 opacity=%22.28%22/%3E%3Ccircle cx=%2280%22 cy=%2218.3%22 r=%224.2%22 fill=%22%238fd3a0%22/%3E%3Crect x=%2278.5%22 y=%2211.3%22 width=%223%22 height=%224%22 fill=%22%236b5240%22/%3E%3C/svg%3E");animation:wn-tw 2.6s ease-in-out infinite alternate}
+.wn-lights::after{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2234%22 viewBox=%220 0 120 34%22%3E%3Ccircle cx=%2250%22 cy=%2219.2%22 r=%2211%22 fill=%22%23ff9a6b%22 opacity=%22.28%22/%3E%3Ccircle cx=%2250%22 cy=%2219.2%22 r=%224.2%22 fill=%22%23ff9a6b%22/%3E%3Crect x=%2248.5%22 y=%2212.2%22 width=%223%22 height=%224%22 fill=%22%236b5240%22/%3E%3Ccircle cx=%22110%22 cy=%2212.2%22 r=%2211%22 fill=%22%23fff1c9%22 opacity=%22.28%22/%3E%3Ccircle cx=%22110%22 cy=%2212.2%22 r=%224.2%22 fill=%22%23fff1c9%22/%3E%3Crect x=%22108.5%22 y=%225.2%22 width=%223%22 height=%224%22 fill=%22%236b5240%22/%3E%3C/svg%3E");animation:wn-tw 2.6s ease-in-out infinite alternate-reverse}
+@keyframes wn-tw{from{opacity:.45}to{opacity:1}}
+/* Forêt enneigée au bas de la scène */
+.wn-trees{position:absolute;left:0;right:0;bottom:0;height:clamp(90px,16vw,200px);z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22360%22 height=%22120%22 viewBox=%220 0 360 120%22%3E%3Cpath fill=%22%234a3626%22 d=%22M19.6 52.9 L30.0 34.0 L40.4 52.9 Z M15.0 75.3 L30.0 51.2 L45.0 75.3 Z M10.4 97.6 L30.0 68.4 L49.5 97.6 Z M5.8 120.0 L30.0 85.6 L54.2 120.0 Z M27.7 120.0 L27.7 111.4 L32.3 111.4 L32.3 120.0 Z M69.9 70.1 L78.0 56.0 L86.1 70.1 Z M66.3 86.7 L78.0 68.8 L89.7 86.7 Z M62.7 103.4 L78.0 81.6 L93.3 103.4 Z M59.1 120.0 L78.0 94.4 L96.9 120.0 Z M76.2 120.0 L76.2 113.6 L79.8 113.6 L79.8 120.0 Z M106.3 42.0 L118.0 20.0 L129.7 42.0 Z M101.1 68.0 L118.0 40.0 L134.9 68.0 Z M95.9 94.0 L118.0 60.0 L140.1 94.0 Z M90.7 120.0 L118.0 80.0 L145.3 120.0 Z M115.4 120.0 L115.4 110.0 L120.6 110.0 L120.6 120.0 Z M161.0 65.4 L170.0 50.0 L179.0 65.4 Z M157.0 83.6 L170.0 64.0 L183.0 83.6 Z M153.0 101.8 L170.0 78.0 L187.0 101.8 Z M149.0 120.0 L170.0 92.0 L191.0 120.0 Z M168.0 120.0 L168.0 113.0 L172.0 113.0 L172.0 120.0 Z M203.2 48.2 L214.0 28.0 L224.8 48.2 Z M198.4 72.2 L214.0 46.4 L229.6 72.2 Z M193.6 96.1 L214.0 64.8 L234.4 96.1 Z M188.8 120.0 L214.0 83.2 L239.2 120.0 Z M211.6 120.0 L211.6 110.8 L216.4 110.8 L216.4 120.0 Z M254.3 73.2 L262.0 60.0 L269.6 73.2 Z M250.9 88.8 L262.0 72.0 L273.1 88.8 Z M247.6 104.4 L262.0 84.0 L276.4 104.4 Z M244.2 120.0 L262.0 96.0 L279.9 120.0 Z M260.3 120.0 L260.3 114.0 L263.7 114.0 L263.7 120.0 Z M294.1 54.5 L304.0 36.0 L313.9 54.5 Z M289.7 76.3 L304.0 52.8 L318.3 76.3 Z M285.3 98.2 L304.0 69.6 L322.7 98.2 Z M280.9 120.0 L304.0 86.4 L327.1 120.0 Z M301.8 120.0 L301.8 111.6 L306.2 111.6 L306.2 120.0 Z M335.2 76.3 L342.0 64.0 L348.8 76.3 Z M332.2 90.9 L342.0 75.2 L351.8 90.9 Z M329.2 105.4 L342.0 86.4 L354.8 105.4 Z M326.2 120.0 L342.0 97.6 L357.8 120.0 Z M340.5 120.0 L340.5 114.4 L343.5 114.4 L343.5 120.0 Z %22/%3E%3C/svg%3E");background-repeat:repeat-x;background-size:auto 100%;background-position:bottom;opacity:.34}
+.wn-ground{position:absolute;left:0;right:0;bottom:0;height:clamp(26px,4vw,56px);z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(251,247,240,0),#fbf7f0 85%)}
+.wn-copy{padding-top:clamp(48px,6vw,96px)}
+.wn-snow{background-size:340px 240px,340px 240px,340px 240px,340px 240px,340px 240px;opacity:.7}
+/* Bandeau défilant : la tournée */
+.wt-ticker{background:#14261d;color:#efe3cf;overflow:hidden;border-top:1px solid #2a4034;border-bottom:1px solid #2a4034}
+.wt-track{display:flex;width:max-content;animation:wt-roll 46s linear infinite}
+.wt-track span{display:inline-flex;align-items:center;gap:14px;padding:13px 22px 13px 0;font-size:12px;font-weight:800;letter-spacing:.14em;white-space:nowrap}
+.wt-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:#d9b88f;margin-left:8px}
+.wt-track b{color:#d9b88f;font-weight:800}
+@keyframes wt-roll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.wt-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.wt-track [aria-hidden="true"]{display:none}.wn-lights::before,.wn-lights::after{animation:none}}
+/* Section : la tournée des fêtes */
+.wt{background:#efe6d8;color:#2a1d15;position:relative}
+.wt-in{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(40px,6vw,96px) clamp(20px,4.2vw,76px)}
+.wt-art{position:relative;display:block}
+.wt-art img{display:block;width:100%;height:auto;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.22,.8,.24,1)}
+.wt-art:hover img{transform:rotate(-2deg) scale(1.03)}
+.wt-eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:#8a6a4c;display:flex;align-items:center;gap:12px}
+.wt-eyebrow::before{content:"";width:30px;height:1px;background:#8a6a4c}
+.wt h2{margin:14px 0 6px;font:900 clamp(40px,5.4vw,92px)/.9 Impact,"Arial Narrow",Arial,sans-serif;text-transform:uppercase}
+.wt h2 em{display:block;font:italic 400 clamp(20px,2.2vw,34px)/1.2 Georgia,"Times New Roman",serif;text-transform:none;color:#8a6a4c;margin-top:.35em}
+.wt-list{list-style:none;margin:22px 0 26px;padding:0;border-top:1px solid #cdbba2}
+.wt-list li{display:grid;grid-template-columns:clamp(108px,10vw,150px) 1fr;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px solid #cdbba2}
+.wt-list b{white-space:nowrap;font:900 clamp(20px,2vw,30px)/1 Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.wt-list span{font-size:clamp(13px,1.1vw,16px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#4a382b}
+.wt-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.wt-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;background:#2a1d15;color:#f4ece0;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:background .25s,transform .25s}
+.wt-btn:hover{background:#4a3626;transform:translateY(-2px)}
+.wt-dots{display:flex;gap:10px}.wt-dots a{width:26px;height:26px;border-radius:50%;border:2px solid #efe6d8;box-shadow:0 0 0 1px #8a6a4c;display:block}
+/* Section : chasse-galerie */
+.wc{background:#14261d;color:#efe3cf;position:relative;overflow:hidden;isolation:isolate}
+.wc .wn-snow{opacity:.5}
+.wc-in{position:relative;z-index:2;max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,.5fr);gap:clamp(24px,4vw,72px);align-items:center;padding:clamp(40px,6vw,96px) clamp(20px,4.2vw,76px)}
+.wc-stage{position:relative;background:radial-gradient(70% 70% at 50% 42%,#f6eddb 0,#e6d8bf 60%,#cdbb9b 100%);aspect-ratio:1/1;overflow:hidden}
+.wc-moon{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;right:10%;top:8%;background:radial-gradient(circle at 38% 34%,#fffaf0,#f1e4c8 70%);box-shadow:0 0 0 14px rgba(255,250,235,.45),0 0 70px 20px rgba(255,244,214,.7)}
+.wc-art{position:absolute;inset:6% 8% 2%;display:block}
+.wc-art img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .7s cubic-bezier(.22,.8,.24,1)}
+.wc-art:hover img{transform:scale(1.04) rotate(1deg)}
+.wc-eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:#d9b88f;display:flex;align-items:center;gap:12px}
+.wc-eyebrow::before{content:"";width:30px;height:1px;background:#d9b88f}
+.wc h2{margin:14px 0 8px;font:italic 400 clamp(46px,6.2vw,108px)/.95 Georgia,"Times New Roman",serif;color:#f7efe3;letter-spacing:-.01em}
+.wc-quote{margin:0 0 18px;font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:#d9cdbd;max-width:460px}
+.wc-count{display:inline-grid;grid-auto-flow:column;gap:18px;margin:0 0 24px;padding:14px 20px;border:1px solid rgba(239,227,207,.28);background:rgba(255,255,255,.04)}
+.wc-count div{display:grid;gap:2px;text-align:center;min-width:46px}
+.wc-count b{font:900 clamp(26px,3vw,40px)/1 Impact,"Arial Narrow",Arial,sans-serif;color:#f7efe3}
+.wc-count small{font-size:9.5px;letter-spacing:.14em;font-weight:800;color:#d9b88f;text-transform:uppercase}
+.wc-count-label{display:block;font-size:11px;letter-spacing:.12em;font-weight:800;color:#bfb2a0;margin-bottom:8px}
+.wc-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;background:#f4ece0;color:#14261d;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:background .25s,transform .25s}
+.wc-btn:hover{background:#d9b88f;transform:translateY(-2px)}
+.ship-progress{margin:6px 0 0;font-size:12.5px;font-weight:700;color:#2d5a3d}
+.drawer-ship{font-size:12.5px;font-weight:700;color:#2d5a3d}
+@media(max-width:860px){
+ .wt-in,.wc-in{grid-template-columns:1fr}
+ .wc-stage{order:-1;aspect-ratio:1/.9}
+ .wt-art{max-width:420px;margin:0 auto}
+ .wt-btn,.wc-btn{flex:1 1 auto;justify-content:center}
+ .wn-lights{height:30px}
+}

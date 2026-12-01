@@ -121,7 +121,9 @@ window.STORE_PRODUCTS = Object.freeze([
 ]);
 window.STORE_CURRENCY = cents => new Intl.NumberFormat('fr-CA',{style:'currency',currency:'CAD',maximumFractionDigits:2}).format(cents/100);
 
-/* Ensembles 1608 — calcul partagé par panier et caisse. */
+/* Livraison : prix fixe, gratuite dès 150 $ d'articles (mêmes valeurs que le serveur de commandes). */
+window.STORE_SHIPPING_FLAT=1499;window.STORE_FREE_SHIPPING_FROM=15000;
+/* Calcul partagé par panier et caisse. */
 window.STORE_BUNDLE_PRICING=Object.freeze({
   calculate(lines){
     const catalog=window.STORE_PRODUCTS||[];
@@ -131,6 +133,7 @@ window.STORE_BUNDLE_PRICING=Object.freeze({
     const matchingLook=valid.some(x=>x.id==='uniforme-zip')&&valid.some(x=>x.id==='uniforme-jogger');
     const percent=0; // aucun rabais (retiré le 30 nov. 2026)
     const discount=Math.round(subtotal*percent/100);
-    return {subtotal,discount,total:subtotal-discount,percent,models};
+    const shipping=valid.length&&subtotal-discount<window.STORE_FREE_SHIPPING_FROM?window.STORE_SHIPPING_FLAT:0;
+    return {subtotal,discount,shipping,total:subtotal-discount,grand:subtotal-discount+shipping,percent,models};
   }
 });

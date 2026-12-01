@@ -35,7 +35,7 @@ const iconBag='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 1
 const iconMenu='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
 function header(){
 return `<a class="skip-link" href="#main">Aller au contenu</a>
-<div class="hm-bar" role="region" aria-label="Informations"><span>Commandes ouvertes · paiement par virement Interac</span><span>Aucune taxe de vente ajoutée</span><span>Imaginé au Québec</span></div>
+<div class="hm-bar" role="region" aria-label="Informations"><span>Commandes ouvertes · paiement par virement Interac</span><span>Livraison 14,99 $ · gratuite dès 150 $</span><span>Aucune taxe de vente ajoutée</span><span>Imaginé au Québec</span></div>
 <header class="site-header"><div class="header-inner">
 <a class="wordmark" href="index.html" aria-label="1608, accueil"><span class="wordmark-number">1608</span><span class="wordmark-sub">MILLE-SIX-CENT-HUIT</span></a>
 <nav class="nav-main" aria-label="Navigation"><a href="index.html#collection">Tout voir</a><a href="index.html?cat=hoodies#collection">Cotons ouatés</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a></nav>
@@ -82,7 +82,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-heading">
  <div class="drawer-head"><h2 id="cart-heading">Votre panier <span data-drawer-count></span></h2><button type="button" data-overlay-close aria-label="Fermer le panier">×</button></div>
  <div class="drawer-body" data-cart-lines></div>
- <div class="drawer-footer"><div class="drawer-subtotal"><span>ARTICLES</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>RABAIS ENSEMBLE</span><b data-cart-discount>−0 $</b></div><div class="drawer-total"><span>TOTAL DES ARTICLES</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Voir le récapitulatif <span class="button-arrow">↗</span></button><p>Collection en prévisualisation. Aucune commande ni aucun paiement n’est accepté actuellement. Frais et délais à confirmer au lancement.</p></div>
+ <div class="drawer-footer"><div class="drawer-subtotal"><span>ARTICLES</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>RABAIS ENSEMBLE</span><b data-cart-discount>−0 $</b></div><div class="drawer-promo" data-cart-ship-row><span>LIVRAISON</span><b data-cart-shipping>—</b></div><div class="drawer-total"><span>TOTAL</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Voir le récapitulatif <span class="button-arrow">↗</span></button><p class="drawer-ship" data-cart-ship-note></p></div>
 </aside>
 <div class="search-panel" data-search-panel role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recherche de produits"><div class="search-head"><input type="search" data-search-input placeholder="Rechercher une pièce…" aria-label="Rechercher une pièce" autocomplete="off"><button type="button" data-overlay-close aria-label="Fermer la recherche">×</button></div><div class="search-results" data-search-results></div></div>
 <div class="toast" data-toast role="status" aria-live="polite"></div>`);
@@ -95,7 +95,8 @@ const pricing=priceCart(cart);
 $$('[data-cart-count]').forEach(el=>{const n=cartCount();el.textContent=n;el.hidden=n===0});
 const n=$('[data-drawer-count]');if(n)n.textContent='('+cartCount()+')';
 const el=$('[data-cart-lines]');if(!el)return;
-$('[data-cart-total]').textContent=currency(pricing.total);
+$('[data-cart-total]').textContent=currency(pricing.grand);
+{const sh=$('[data-cart-shipping]');if(sh)sh.textContent=cart.length?(pricing.shipping?currency(pricing.shipping):'Gratuite'):'—';const nt=$('[data-cart-ship-note]');if(nt){const left=window.STORE_FREE_SHIPPING_FROM-pricing.total;nt.textContent=!cart.length?'Livraison '+currency(window.STORE_SHIPPING_FLAT)+' · gratuite dès '+currency(window.STORE_FREE_SHIPPING_FROM)+'.':(pricing.shipping&&left>0?'Plus que '+currency(left)+' pour la livraison gratuite.':'Livraison gratuite sur cette commande.')}}
 $('[data-cart-subtotal]').textContent=currency(pricing.subtotal);
 $('[data-cart-promo]').hidden=!pricing.percent;
 $('[data-cart-promo-label]').textContent='ENSEMBLE 1608 / −'+pricing.percent+' %';

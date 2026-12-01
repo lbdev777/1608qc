@@ -87,7 +87,9 @@ function render(){
  }
  const pricing=priceCart(cart);
  $('[data-subtotal]').textContent=money(pricing.subtotal);
- $('[data-items-total]').textContent=money(pricing.total);
+ $('[data-items-total]').textContent=money(pricing.grand);
+ $('[data-shipping]').textContent=cart.length?(pricing.shipping?money(pricing.shipping):'Gratuite'):'—';
+ {const sp=$('[data-ship-progress]');if(sp){const left=window.STORE_FREE_SHIPPING_FROM-pricing.total;if(cart.length&&pricing.shipping&&left>0){sp.hidden=false;sp.textContent='Plus que '+money(left)+' pour la livraison gratuite.'}else{sp.hidden=true}}}
  $('[data-bundle-discount-row]').hidden=!pricing.percent;
  $('[data-bundle-discount-label]').textContent='Rabais ensemble / −'+pricing.percent+' %';
  $('[data-bundle-discount-value]').textContent='−'+money(pricing.discount);
@@ -180,8 +182,8 @@ function prepareRequest(){
   ...lines,
   '',
   'SOUS-TOTAL DES ARTICLES : '+money(priceCart(cart).subtotal),
-  'TOTAL DES ARTICLES : '+money(priceCart(cart).total),
-  'Livraison : selon les conditions de vente',
+  'LIVRAISON : '+(priceCart(cart).shipping?money(priceCart(cart).shipping):'gratuite'),
+  'TOTAL À VIRER : '+money(priceCart(cart).grand),
   '',
   'Nom : '+contact.name,
   'Courriel : '+contact.email,

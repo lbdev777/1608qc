@@ -44,6 +44,7 @@ function corsFor(req, env) {
 }
 
 /* ---------- prix : même règle que le site (assets/catalog.js) ---------- */
+const SHIP_FLAT = 1499, FREE_SHIP_FROM = 15000; // livraison fixe 14,99 $, gratuite dès 150 $ d'articles
 export function priceOrder(lines) {
   const cat = catalog();
   const subtotal = lines.reduce((t, l) => t + cat[l.id].price * l.qty, 0);
@@ -51,7 +52,8 @@ export function priceOrder(lines) {
   const look = lines.some(l => l.id === 'uniforme-zip') && lines.some(l => l.id === 'uniforme-jogger');
   const percent = 0; // aucun rabais (retiré le 30 nov. 2026)
   const discount = Math.round(subtotal * percent / 100);
-  return { subtotal, discount, total: subtotal - discount, percent, models };
+  const shipping = subtotal - discount >= FREE_SHIP_FROM ? 0 : SHIP_FLAT;
+  return { subtotal, discount, shipping, total: subtotal - discount + shipping, percent, models };
 }
 
 /* ---------- validation de la commande ---------- */
@@ -138,7 +140,7 @@ function orderMessage(env, o, pii) {
   const n = items.reduce((t, i) => t + i.qty, 0);
   const lines = items.map(i => `• ${esc(cat[i.id]?.name || i.id)} — ${esc(i.size)} ×${i.qty}`).join('\n');
   let t = `🆕 <b>Commande #${esc(o.id)}</b>\n${n} article${n > 1 ? 's' : ''} · <b>${money(o.total)}</b>` +
-    (o.discount ? ` (rabais −${money(o.discount)})` : '') + `\n${lines}\n👤 ${esc(o.first_name)} · ${esc(o.city)}\n` +
+    (o.total - o.subtotal + o.discount > 0 ? ` (dont livraison ${money(o.total - o.subtotal + o.discount)})` : ' (livraison gratuite)') + `\n${lines}\n👤 ${esc(o.first_name)} · ${esc(o.city)}\n` +
     `⏳ En attente du virement Interac.`;
   if (env.NOTIFY_DETAILS === 'full' && pii) {
     t += `\n\n${esc(pii.name)}\n${esc(pii.email)}${pii.phone ? '\n' + esc(pii.phone) : ''}\n${esc(pii.street)}, ${esc(pii.city)} ${esc(pii.postal)}${pii.note ? '\n📝 ' + esc(pii.note) : ''}`;
@@ -207,7 +209,7 @@ async function createOrder(req, env, ctx) {
 
   // Doublon (même identifiant de demande) : on renvoie la commande déjà enregistrée.
   const dup = await env.DB.prepare('SELECT id,total,subtotal,discount,percent FROM orders WHERE idem=?').bind(v.idem).first();
-  if (dup) return json({ ok: true, duplicate: true, id: dup.id, subtotal: dup.subtotal, discount: dup.discount, total: dup.total, percent: dup.percent }, 200, cors);
+  if (dup) return json({ ok: true, duplicate: true, id: dup.id, subtotal: dup.subtotal, discount: dup.discount, shipping: dup.total - dup.subtotal + dup.discount, total: dup.total, percent: dup.percent }, 200, cors);
 
   const ipHash = (await sha256hex(ip + '|' + (env.IP_SALT || '1608'))).slice(0, 24);
   const since10 = new Date(Date.now() - 600e3).toISOString(), since1h = new Date(Date.now() - 3600e3).toISOString();
@@ -227,7 +229,7 @@ async function createOrder(req, env, ctx) {
   for (const c of chatIds(env)) stmts.push(env.DB.prepare('INSERT INTO notifications(order_id,chat_id) VALUES(?,?)').bind(id, c));
   await env.DB.batch(stmts);                       // atomique : tout ou rien, AVANT la notification
   ctx.waitUntil(sendPending(env, id));
-  return json({ ok: true, id, subtotal: price.subtotal, discount: price.discount, total: price.total, percent: price.percent }, 201, cors);
+  return json({ ok: true, id, subtotal: price.subtotal, discount: price.discount, shipping: price.shipping, total: price.total, percent: price.percent }, 201, cors);
 }
 
 /* ---------- suivi par le client : courriel + numéro de commande (aucune coordonnée renvoyée) ---------- */

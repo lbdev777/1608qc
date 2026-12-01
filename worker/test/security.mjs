@@ -56,4 +56,16 @@ await ok('mauvaises méthodes / routes inconnues : pas de fuite', async () => {
     assert.ok(!(await r.text()).includes('Tremblay'));
   }
 });
+await ok('livraison : 14,99 $ sous 150 $, gratuite dès 150 $, calculée par le serveur', async () => {
+  const P = b => post(b, { 'cf-connecting-ip': '8.8.' + Math.floor(Math.random() * 250) + '.' + Math.floor(Math.random() * 250) });
+  const one = await (await P(good({ items: [{ id: ids[0], size: cat[ids[0]].sizes[0], qty: 1 }], shipping: 0, total: 1 }))).json();
+  assert.equal(one.shipping, 1499); assert.equal(one.total, cat[ids[0]].price + 1499);
+  const two = await (await P(good({ items: [{ id: ids[0], size: cat[ids[0]].sizes[0], qty: 2 }] }))).json();
+  assert.equal(two.shipping, 0); assert.equal(two.total, cat[ids[0]].price * 2);
+  const cheap = ids.find(i => cat[i].price === 6900); assert.ok(cheap);
+  const edge = await (await P(good({ items: [{ id: cheap, size: cat[cheap].sizes[0], qty: 2 }] }))).json(); // 138 $ : sous le seuil
+  assert.equal(edge.shipping, 1499); assert.equal(edge.total, 13800 + 1499);
+  const t3 = await (await P(good({ items: [{ id: cheap, size: cat[cheap].sizes[0], qty: 3 }] }))).json(); // 207 $
+  assert.equal(t3.shipping, 0);
+});
 console.log(n + ' tests sécurité réussis');
