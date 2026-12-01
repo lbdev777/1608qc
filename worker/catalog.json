@@ -1,4 +1,37 @@
 {
+ "chasse-noir": {
+  "name": "CHASSE-GALERIE 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "chasse-brun": {
+  "name": "CHASSE-GALERIE 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "chasse-vert": {
+  "name": "CHASSE-GALERIE 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
  "tournee-noir": {
   "name": "TOURNÉE 1608",
   "price": 8900,

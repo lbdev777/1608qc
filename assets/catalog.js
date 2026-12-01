@@ -1,6 +1,30 @@
 /* 1608 — catalogue vivant. Prix en cents CAD, visuels des produits fournis par la marque. */
 window.STORE_PRODUCTS = Object.freeze([
   {
+    id:'chasse-noir', name:'CHASSE-GALERIE 1608', variant:'NOIR / 31 DÉC · MINUIT', category:'hoodies',
+    price:8900, fit:'COUPE BOXY', material:'MOLLETON',
+    photos:['assets/chasse-noir-avant.webp','assets/chasse-noir-dos.webp'],
+    description:"Devant, la signature 1608 en script blanc. Au dos, « chasse-galerie » : le canot volant au-dessus des clochers et des sapins, « 31 décembre · minuit — Pas de sacres. Pas de clochers. »",
+    features:['Hoodie noir coupe boxy oversized','Signature 1608 en script blanc sur la poitrine','Dos « chasse-galerie » : canot volant, clochers et sapins, blanc sur noir','Poche kangourou'],
+    ref:'RW0041', sizes:['S','M','L','XL','2XL'], isNew:true
+  },
+  {
+    id:'chasse-brun', name:'CHASSE-GALERIE 1608', variant:'BRUN / 31 DÉC · MINUIT', category:'hoodies',
+    price:8900, fit:'COUPE BOXY', material:'MOLLETON',
+    photos:['assets/chasse-brun-avant.webp','assets/chasse-brun-dos.webp'],
+    description:"Devant, la signature 1608 en script blanc. Au dos, « chasse-galerie » : le canot volant au-dessus des clochers et des sapins, « 31 décembre · minuit — Pas de sacres. Pas de clochers. »",
+    features:['Hoodie brun coupe boxy oversized','Signature 1608 en script blanc sur la poitrine','Dos « chasse-galerie » : canot volant, clochers et sapins, blanc sur brun','Poche kangourou'],
+    ref:'RW0041', sizes:['S','M','L','XL','2XL'], isNew:true
+  },
+  {
+    id:'chasse-vert', name:'CHASSE-GALERIE 1608', variant:'VERT FORÊT / 31 DÉC · MINUIT', category:'hoodies',
+    price:8900, fit:'COUPE BOXY', material:'MOLLETON',
+    photos:['assets/chasse-vert-avant.webp','assets/chasse-vert-dos.webp'],
+    description:"Devant, la signature 1608 en script blanc. Au dos, « chasse-galerie » : le canot volant au-dessus des clochers et des sapins, « 31 décembre · minuit — Pas de sacres. Pas de clochers. »",
+    features:['Hoodie vert forêt coupe boxy oversized','Signature 1608 en script blanc sur la poitrine','Dos « chasse-galerie » : canot volant, clochers et sapins, blanc sur vert forêt','Poche kangourou'],
+    ref:'RW0041', sizes:['S','M','L','XL','2XL'], isNew:true
+  },
+  {
     id:'tournee-noir', name:'TOURNÉE 1608', variant:'NOIR / ÉDITION 2026', category:'hoodies',
     price:8900, fit:'COUPE BOXY', material:'MOLLETON',
     photos:['assets/tournee-noir-avant.webp','assets/tournee-noir-dos.webp'],
