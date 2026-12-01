@@ -468,7 +468,7 @@ try{sid=sessionStorage.getItem('1608-sid')||'';if(!/^[a-z0-9]{12,32}$/.test(sid)
 const device=/ipad|tablet/i.test(navigator.userAgent)?'tablet':/mobi|android|iphone/i.test(navigator.userAgent)?'mobile':'desktop';
 const path=()=>location.pathname.replace(/^\/1608qc(?=\/)/,'')||'/';
 function send(events){
- const base=(window.STORE_MANUAL_PAYMENT||{}).trackUrl||'https://1608-track.louisbeaulieu33.workers.dev';if(typeof base!=='string'||!/^https:\/\//.test(base))return;
+ const base=(window.STORE_MANUAL_PAYMENT||{}).trackUrl||'https://1608-track.1608qc.workers.dev';if(typeof base!=='string'||!/^https:\/\//.test(base))return;
  try{fetch(base.replace(/\/$/,'')+'/api/t',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sid,device,events}),keepalive:true,mode:'cors',credentials:'omit'}).catch(()=>{})}catch(_){}
 }
 document.addEventListener('DOMContentLoaded',()=>{

@@ -4,8 +4,8 @@ window.STORE_MANUAL_PAYMENT = Object.freeze({
   interacEmail: 'paiementsmillesixcenthuit@gmail.com',
   ordersEmail: 'paiementsmillesixcenthuit@gmail.com',
   // URL HTTPS publique du Worker de commandes (voir CLOUDFLARE-COMMANDES.md). Vide = ancien mode courriel.
-  apiUrl: 'https://1608-orders.louisbeaulieu33.workers.dev',
+  apiUrl: 'https://1608-orders.1608qc.workers.dev',
   // Collecte de statistiques de visite (sans cookie ni IP). Vide = aucune statistique.
-  trackUrl: 'https://1608-track.louisbeaulieu33.workers.dev',
+  trackUrl: 'https://1608-track.1608qc.workers.dev',
   enabled: true
 });

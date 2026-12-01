@@ -6,7 +6,7 @@ for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
   html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/g, '');
   const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
   const csp = ["default-src 'self'", `script-src 'self' ${hashes.join(' ')}`.trim(), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
-    "connect-src 'self' https://*.workers.dev", "font-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self' mailto:"].join('; ');
+    "connect-src 'self' https://1608-orders.1608qc.workers.dev https://1608-track.1608qc.workers.dev", "font-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'self' mailto:"].join('; ');
   html = html.replace(/(<meta charset="utf-8">)/i, `$1\n<meta http-equiv="Content-Security-Policy" content="${csp}">`);
   fs.writeFileSync(path.join(root, f), html);
 }
