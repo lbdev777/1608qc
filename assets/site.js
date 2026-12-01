@@ -51,10 +51,12 @@ return `<a class="skip-link" href="#main">Aller au contenu</a>
 }
 function footer(){
 return `<footer class="site-footer ed-footer">
+<div class="fx-hills" aria-hidden="true"></div>
 <div class="ed-footer-main">
 <div><a class="ed-footer-logo" href="index.html" aria-label="1608, retour à l'accueil">1608.</a><p>Mille-Six-Cent-Huit<br>Une marque indépendante du Québec.</p></div>
 <nav aria-label="Pied de page"><a href="index.html#collection">Collection</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a><a href="index.html#questions">Informations</a><a href="commande.html">Suivre ma commande</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d'utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
 </div>
+<div class="fx-greet">Joyeuses fêtes de la part de 1608.<span>Couvrez-vous. Prenez soin de vous.</span></div>
 <div class="ed-footer-bottom"><span>© 2026 1608QC. Tous droits réservés. <a href="conditions.html#propriete-intellectuelle" style="text-decoration:underline">Propriété intellectuelle</a></span><span>QUÉBEC, CANADA</span><span>Paiement par virement Interac</span></div></footer>`;
 }
 function wishList(){try{return JSON.parse(localStorage.getItem('1608-wish')||'[]')}catch(_){return []}}
@@ -82,7 +84,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-heading">
  <div class="drawer-head"><h2 id="cart-heading">Votre panier <span data-drawer-count></span></h2><button type="button" data-overlay-close aria-label="Fermer le panier">×</button></div>
  <div class="drawer-body" data-cart-lines></div>
- <div class="drawer-footer"><div class="drawer-subtotal"><span>ARTICLES</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>RABAIS ENSEMBLE</span><b data-cart-discount>−0 $</b></div><div class="drawer-promo" data-cart-ship-row><span>LIVRAISON</span><b data-cart-shipping>—</b></div><div class="drawer-total"><span>TOTAL</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Voir le récapitulatif <span class="button-arrow">↗</span></button><p class="drawer-ship" data-cart-ship-note></p></div>
+ <div class="drawer-footer"><div class="gift-meter" data-gift-meter><div class="gm-track"><i></i></div><svg class="gm-gift" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="18" width="28" height="18" rx="2" fill="currentColor"/><rect x="18" y="18" width="4" height="18" fill="#e8b64c"/><g class="lid"><rect x="4" y="12" width="32" height="8" rx="2" fill="currentColor"/><rect x="4" y="12" width="32" height="8" rx="2" fill="#000" opacity=".15"/><rect x="18" y="12" width="4" height="8" fill="#e8b64c"/><path d="M20 12C14 3 6 7 12 12ZM20 12C26 3 34 7 28 12Z" fill="#e8b64c"/></g><g class="spark" fill="#e8b64c"><path d="M33 4l1.2 3 3 1.2-3 1.2L33 12.4l-1.2-3-3-1.2 3-1.2z"/><circle cx="6" cy="6" r="1.6"/></g></svg></div><div class="drawer-subtotal"><span>ARTICLES</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>RABAIS ENSEMBLE</span><b data-cart-discount>−0 $</b></div><div class="drawer-promo" data-cart-ship-row><span>LIVRAISON</span><b data-cart-shipping>—</b></div><div class="drawer-total"><span>TOTAL</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Voir le récapitulatif <span class="button-arrow">↗</span></button><p class="drawer-ship" data-cart-ship-note></p></div>
 </aside>
 <div class="search-panel" data-search-panel role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recherche de produits"><div class="search-head"><input type="search" data-search-input placeholder="Rechercher une pièce…" aria-label="Rechercher une pièce" autocomplete="off"><button type="button" data-overlay-close aria-label="Fermer la recherche">×</button></div><div class="search-results" data-search-results></div></div>
 <div class="toast" data-toast role="status" aria-live="polite"></div>`);
@@ -96,7 +98,7 @@ $$('[data-cart-count]').forEach(el=>{const n=cartCount();el.textContent=n;el.hid
 const n=$('[data-drawer-count]');if(n)n.textContent='('+cartCount()+')';
 const el=$('[data-cart-lines]');if(!el)return;
 $('[data-cart-total]').textContent=currency(pricing.grand);
-{const sh=$('[data-cart-shipping]');if(sh)sh.textContent=cart.length?(pricing.shipping?currency(pricing.shipping):'Gratuite'):'—';const nt=$('[data-cart-ship-note]');if(nt){const left=window.STORE_FREE_SHIPPING_FROM-pricing.total;nt.textContent=!cart.length?'Livraison '+currency(window.STORE_SHIPPING_FLAT)+' · gratuite dès '+currency(window.STORE_FREE_SHIPPING_FROM)+'.':(pricing.shipping&&left>0?'Plus que '+currency(left)+' pour la livraison gratuite.':'Livraison gratuite sur cette commande.')}}
+{const gm=$('[data-gift-meter]');if(gm){const ratio=cart.length?Math.min(1,pricing.total/window.STORE_FREE_SHIPPING_FROM):0;gm.style.setProperty('--gm',String(ratio));gm.classList.toggle('done',ratio>=1)}const sh=$('[data-cart-shipping]');if(sh)sh.textContent=cart.length?(pricing.shipping?currency(pricing.shipping):'Gratuite'):'—';const nt=$('[data-cart-ship-note]');if(nt){const left=window.STORE_FREE_SHIPPING_FROM-pricing.total;nt.textContent=!cart.length?'Livraison '+currency(window.STORE_SHIPPING_FLAT)+' · gratuite dès '+currency(window.STORE_FREE_SHIPPING_FROM)+'.':(pricing.shipping&&left>0?'Plus que '+currency(left)+' pour la livraison gratuite.':'Livraison gratuite sur cette commande.')}}
 $('[data-cart-subtotal]').textContent=currency(pricing.subtotal);
 $('[data-cart-promo]').hidden=!pricing.percent;
 $('[data-cart-promo-label]').textContent='ENSEMBLE 1608 / −'+pricing.percent+' %';
