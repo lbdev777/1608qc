@@ -110,3 +110,6 @@
 }
 .after-steps [data-interac-address],.done-steps .done-email{overflow-wrap:anywhere;word-break:normal}
 @media(max-width:560px){.after-steps [data-interac-address],.done-steps .done-email{display:block}}
+/* Question de sécurité Interac (si la banque la demande) */
+.interac-q{display:block;margin-top:7px;font-size:12px;line-height:1.55;font-weight:400;color:#4f544d}
+.interac-q b{font-weight:750;color:#121311}
