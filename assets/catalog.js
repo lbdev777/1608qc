@@ -1,6 +1,30 @@
 /* 1608 — catalogue vivant. Prix en cents CAD, visuels des produits fournis par la marque. */
 window.STORE_PRODUCTS = Object.freeze([
   {
+    id:'tournee-noir', name:'TOURNÉE 1608', variant:'NOIR / ÉDITION 2026', category:'hoodies',
+    price:8900, fit:'COUPE BOXY', material:'MOLLETON',
+    photos:['assets/tournee-noir-avant.webp','assets/tournee-noir-dos.webp'],
+    description:"Devant, la signature 1608 en script blanc. Au dos, « tournée des fêtes — édition 2026 » : 24 déc chez ma tante, 25 déc chez grand-maman, 26 déc les restes, 27 déc les restes des restes, 31 déc le sous-sol de mon oncle, 1er janv le divan.",
+    features:['Hoodie noir coupe boxy oversized','Signature 1608 en script blanc sur la poitrine','Dos « tournée des fêtes — édition 2026 » avec les dates de la tournée','Poche kangourou'],
+    ref:'RW0041', sizes:['S','M','L','XL','2XL'], isNew:true
+  },
+  {
+    id:'tournee-brun', name:'TOURNÉE 1608', variant:'BRUN / ÉDITION 2026', category:'hoodies',
+    price:8900, fit:'COUPE BOXY', material:'MOLLETON',
+    photos:['assets/tournee-brun-avant.webp','assets/tournee-brun-dos.webp'],
+    description:"Devant, la signature 1608 en script blanc. Au dos, « tournée des fêtes — édition 2026 » : 24 déc chez ma tante, 25 déc chez grand-maman, 26 déc les restes, 27 déc les restes des restes, 31 déc le sous-sol de mon oncle, 1er janv le divan.",
+    features:['Hoodie brun coupe boxy oversized','Signature 1608 en script blanc sur la poitrine','Dos « tournée des fêtes — édition 2026 » avec les dates de la tournée','Poche kangourou'],
+    ref:'RW0041', sizes:['S','M','L','XL','2XL'], isNew:true
+  },
+  {
+    id:'tournee-vert', name:'TOURNÉE 1608', variant:'VERT FORÊT / ÉDITION 2026', category:'hoodies',
+    price:8900, fit:'COUPE BOXY', material:'MOLLETON',
+    photos:['assets/tournee-vert-avant.webp','assets/tournee-vert-dos.webp'],
+    description:"Devant, la signature 1608 en script blanc. Au dos, « tournée des fêtes — édition 2026 » : 24 déc chez ma tante, 25 déc chez grand-maman, 26 déc les restes, 27 déc les restes des restes, 31 déc le sous-sol de mon oncle, 1er janv le divan.",
+    features:['Hoodie vert forêt coupe boxy oversized','Signature 1608 en script blanc sur la poitrine','Dos « tournée des fêtes — édition 2026 » avec les dates de la tournée','Poche kangourou'],
+    ref:'RW0041', sizes:['S','M','L','XL','2XL'], isNew:true
+  },
+  {
     id:'orbite-noir', name:'ORBITE 1608', variant:'NOIR / QC·CA', category:'hoodies',
     price:8900, fit:'COUPE OVERSIZED', material:'MOLLETON NOIR',
     photos:['assets/cb08506f9e9f4d24a062305fbe3a0427.webp','assets/e07bf23c434a460b9634a7b5fd4fa1cb.webp'],

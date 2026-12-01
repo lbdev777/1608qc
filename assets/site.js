@@ -20,6 +20,7 @@ const productStories={
 };
 productStories['uniforme-zip']={title:'LE ZIP. LA SIGNATURE.',copy:'Un effet délavé, une signature manuscrite et un grand 1608 au dos. Combine-le au jogger coordonné pour faire le look complet.'};
 productStories['uniforme-jogger']={title:'LA SILHOUETTE COMPLÈTE.',copy:'Une jambe ample, une signature discrète et les bons détails. Le jogger vient compléter le zip UNIFORME 1608.'};
+productStories['tournee-noir']=productStories['tournee-brun']=productStories['tournee-vert']={title:'LA TOURNÉE DES FÊTES.',copy:'Une signature 1608 devant. Derrière, la tournée du temps des fêtes : chez ma tante, chez grand-maman, les restes, le sous-sol de mon oncle et le divan.'};
 let cart=[];
 try {
   const saved=JSON.parse(localStorage.getItem('1608-cart-v2')||'[]');

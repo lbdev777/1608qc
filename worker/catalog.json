@@ -1,4 +1,37 @@
 {
+ "tournee-noir": {
+  "name": "TOURNÉE 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "tournee-brun": {
+  "name": "TOURNÉE 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "tournee-vert": {
+  "name": "TOURNÉE 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
  "orbite-noir": {
   "name": "ORBITE 1608",
   "price": 8900,
