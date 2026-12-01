@@ -7,7 +7,7 @@ const money=c=>(c/100).toFixed(2).replace('.',',')+' $';
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const when=s=>new Date(s).toLocaleString('fr-CA',{dateStyle:'long',timeStyle:'short'});
 const LABEL={'Commande reçue':'Commande reçue','Total confirmé':'Montant confirmé','Payé (Interac)':'Paiement reçu','En production':'En production','Expédié':'Expédiée','Livré':'Livrée','Annulé':'Annulée'};
-const NEXT={'Commande reçue':'Nous vous écrivons le montant exact à virer par Interac.','Total confirmé':'Faites votre virement Interac. La commande est confirmée dès sa réception.','Payé (Interac)':'Virement reçu : votre commande est confirmée.','En production':'Votre commande est en production.','Expédié':'Votre commande est en route.','Livré':'Merci ! Votre commande est livrée.','Annulé':'Cette commande est annulée.'};
+const NEXT={'Commande reçue':'Envoyez votre virement Interac pour confirmer la commande.','Total confirmé':'Envoyez votre virement Interac. La commande est préparée dès sa réception.','Payé (Interac)':'Virement reçu : votre commande est confirmée.','En production':'Votre commande est en production.','Expédié':'Votre commande est en route.','Livré':'Merci ! Votre commande est livrée.','Annulé':'Cette commande est annulée.'};
 function show(j){
  const r=$('#sv-result');r.hidden=false;r.textContent='';
  r.append(el('h2','Commande #'+j.id));
@@ -16,7 +16,7 @@ function show(j){
  const ul=el('ul');ul.style.cssText='margin:12px 0;padding-left:18px';
  j.items.forEach(i=>ul.append(el('li',i.name+' — taille '+i.size+' × '+i.qty)));r.append(ul);
  if(j.discount)r.append(el('p','Rabais ensemble : −'+money(j.discount),'manual-helper'));
- r.append(el('p','Total des articles : '+money(j.total)+' (livraison et taxes confirmées par courriel)','manual-helper'));
+ r.append(el('p','Total des articles : '+money(j.total)+'','manual-helper'));
  r.append(el('p','Passée le '+when(j.created_at),'manual-helper'));
  if(j.history&&j.history.length){const h=el('ul');h.style.cssText='margin:8px 0;padding-left:18px;font-size:13px';j.history.forEach(e=>h.append(el('li',when(e.at)+' · '+(LABEL[e.status]||e.status))));r.append(h)}
 }

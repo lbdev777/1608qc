@@ -139,7 +139,7 @@ function orderMessage(env, o, pii) {
   const lines = items.map(i => `• ${esc(cat[i.id]?.name || i.id)} — ${esc(i.size)} ×${i.qty}`).join('\n');
   let t = `🆕 <b>Commande #${esc(o.id)}</b>\n${n} article${n > 1 ? 's' : ''} · <b>${money(o.total)}</b>` +
     (o.discount ? ` (rabais −${money(o.discount)})` : '') + `\n${lines}\n👤 ${esc(o.first_name)} · ${esc(o.city)}\n` +
-    `⚠️ Total, livraison et taxes à confirmer avant le paiement Interac.`;
+    `⏳ En attente du virement Interac.`;
   if (env.NOTIFY_DETAILS === 'full' && pii) {
     t += `\n\n${esc(pii.name)}\n${esc(pii.email)}${pii.phone ? '\n' + esc(pii.phone) : ''}\n${esc(pii.street)}, ${esc(pii.city)} ${esc(pii.postal)}${pii.note ? '\n📝 ' + esc(pii.note) : ''}`;
   }

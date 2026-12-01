@@ -1,8 +1,4 @@
 # Généré par worker/make-headers.mjs — ne pas modifier à la main.
-/accessibilite.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-j066jg89mNA7/IR42T4q0zsXElaMzjE+xSxjxg2TiKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://api.1608qc.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-ancestors 'none'
-/accessibilite
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-j066jg89mNA7/IR42T4q0zsXElaMzjE+xSxjxg2TiKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://api.1608qc.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-ancestors 'none'
 /checkout.html
   Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-j066jg89mNA7/IR42T4q0zsXElaMzjE+xSxjxg2TiKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev https://api.1608qc.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:; frame-ancestors 'none'
 /checkout

@@ -35,7 +35,7 @@ const iconBag='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 1
 const iconMenu='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
 function header(){
 return `<a class="skip-link" href="#main">Aller au contenu</a>
-<div class="hm-bar" role="region" aria-label="Informations"><span>Commandes ouvertes · confirmées dès réception du virement Interac</span><span>Duo −10 % · Trio −15 % sur des modèles différents</span><span>Total, livraison et taxes confirmés avant de payer</span><span>Imaginé au Québec</span></div>
+<div class="hm-bar" role="region" aria-label="Informations"><span>Commandes ouvertes · paiement par virement Interac</span><span>Duo −10 % · Trio −15 % sur des modèles différents</span><span>Aucune taxe de vente ajoutée</span><span>Imaginé au Québec</span></div>
 <header class="site-header"><div class="header-inner">
 <a class="wordmark" href="index.html" aria-label="1608, accueil"><span class="wordmark-number">1608</span><span class="wordmark-sub">MILLE-SIX-CENT-HUIT</span></a>
 <nav class="nav-main" aria-label="Navigation"><a href="index.html#collection">Tout voir</a><a href="index.html?cat=hoodies#collection">Cotons ouatés</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a></nav>
@@ -53,9 +53,9 @@ function footer(){
 return `<footer class="site-footer ed-footer">
 <div class="ed-footer-main">
 <div><a class="ed-footer-logo" href="index.html" aria-label="1608, retour à l'accueil">1608.</a><p>Mille-Six-Cent-Huit<br>Une marque indépendante du Québec.</p></div>
-<nav aria-label="Pied de page"><a href="index.html#collection">Collection</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a><a href="index.html#questions">Informations</a><a href="commande.html">Suivre ma commande</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d'utilisation</a><a href="politique-confidentialite.html">Confidentialité</a><a href="accessibilite.html">Accessibilité</a></nav>
+<nav aria-label="Pied de page"><a href="index.html#collection">Collection</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a><a href="index.html#questions">Informations</a><a href="commande.html">Suivre ma commande</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d'utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
 </div>
-<div class="ed-footer-bottom"><span>© 2026 1608QC. Tous droits réservés. <a href="conditions.html#propriete-intellectuelle" style="text-decoration:underline">Propriété intellectuelle</a></span><span>QUÉBEC, CANADA</span><span>Paiement par Interac après confirmation du total</span></div></footer>`;
+<div class="ed-footer-bottom"><span>© 2026 1608QC. Tous droits réservés. <a href="conditions.html#propriete-intellectuelle" style="text-decoration:underline">Propriété intellectuelle</a></span><span>QUÉBEC, CANADA</span><span>Paiement par virement Interac</span></div></footer>`;
 }
 function wishList(){try{return JSON.parse(localStorage.getItem('1608-wish')||'[]')}catch(_){return []}}
 function saveWish(list){try{localStorage.setItem('1608-wish',JSON.stringify(list))}catch(_){}}

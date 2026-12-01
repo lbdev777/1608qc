@@ -52,7 +52,7 @@ function showConfirmation(res){
  const st=$('[data-pay-status]');
  st.innerHTML='';
  const b=document.createElement('strong');b.textContent='Commande reçue ✓ Numéro #'+res.id;
- const p=document.createElement('span');p.textContent=' Gardez ce numéro. Nous vous écrivons le montant exact à virer par Interac. Votre commande est confirmée dès réception du virement.';
+ const p=document.createElement('span');p.textContent=res.total!=null?' Gardez ce numéro. Pour confirmer votre commande, envoyez maintenant un virement Interac de '+money(res.total)+' à '+config.interacEmail+', en inscrivant le numéro #'+res.id+' dans le message. Une commande non payée est annulée.':' Gardez ce numéro. Pour confirmer votre commande, envoyez maintenant votre virement Interac à '+config.interacEmail+', en inscrivant le numéro #'+res.id+' dans le message. Une commande non payée est annulée.';
  const l=document.createElement('a');l.href='commande.html';l.textContent=' Suivre ma commande →';l.style.cssText='display:block;margin-top:8px;font-weight:700';st.append(b,p,l);
 }
 
@@ -95,7 +95,7 @@ function render(){
  $('[data-pay-button]').disabled=!canRequest||cart.length===0;
  $('[data-pay-button]').textContent=cart.length===0?'AJOUTER UN ARTICLE':canRequest?'COMMANDER ↗':'ADRESSE DE PAIEMENT À CONFIGURER';
  $('[data-pay-status]').textContent=canRequest
- ?'Nous vous écrivons le montant exact à virer (livraison et taxes incluses). Commande confirmée dès réception du virement Interac.'
+ ?'Votre commande est enregistrée à la caisse. Vous payez ensuite par virement Interac, et elle est préparée dès la réception du paiement.'
  :'La réception des commandes n’est pas encore activée. Vous pouvez consulter le panier sans effectuer de paiement.';
 }
 function showRecipient(){
@@ -174,7 +174,7 @@ function prepareRequest(){
  const body=[
   'Bonjour 1608,',
   '',
-  'Je passe cette commande. Merci de m’écrire le montant exact à virer (livraison et taxes incluses).',
+  'Je passe cette commande.',
   'RÉFÉRENCE DE COMMANDE : '+reference,
   '',
   ...lines,
@@ -182,15 +182,15 @@ function prepareRequest(){
   'SOUS-TOTAL DES ARTICLES : '+money(priceCart(cart).subtotal),
   'RABAIS ENSEMBLE ('+priceCart(cart).percent+' %) : −'+money(priceCart(cart).discount),
   'TOTAL DES ARTICLES APRÈS RABAIS : '+money(priceCart(cart).total),
-  'Livraison et taxes applicables : À CONFIRMER AVANT PAIEMENT',
+  'Livraison : selon les conditions de vente',
   '',
   'Nom : '+contact.name,
   'Courriel : '+contact.email,
   'Ville : '+contact.city,
   'Code postal : '+contact.postal.toUpperCase(),
   '',
-  'Je ferai mon virement Interac dès que j’aurai reçu le montant exact.',
-  'Je comprends que ma commande est confirmée dès réception de mon virement Interac.'
+  'Je ferai mon virement Interac du total ci-dessus.',
+  'Je comprends que ma commande est préparée dès réception de mon virement Interac.'
  ].join('\n');
  const draft=$('[data-manual-draft]');draft.hidden=true;
  $('[data-order-summary]').value=body;

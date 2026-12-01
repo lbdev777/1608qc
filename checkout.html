@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j066jg89mNA7/IR42T4q0zsXElaMzjE+xSxjxg2TiKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.workers.dev; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0e0f0e">
-<meta name="description" content="Préparez votre commande 1608. Paiement par virement Interac après confirmation du total par courriel.">
+<meta name="description" content="Préparez votre commande 1608. Paiement par virement Interac au moment de la commande.">
 <meta name="robots" content="noindex">
 <title>Passage en caisse — 1608</title>
 <script>document.documentElement.classList.add("qc-js")</script>
@@ -26,7 +26,7 @@
 <main id="main" class="checkout-main">
  <div class="container">
   <nav class="breadcrumbs" aria-label="Fil d'Ariane"><a href="index.html">ACCUEIL</a><span>/</span><a href="index.html#collection">COLLECTION</a><span>/</span><span>CAISSE</span></nav>
-  <div class="checkout-intro"><div><span class="eyebrow">1608 / PASSAGE EN CAISSE</span><h1 class="display">PRESQUE FINI.</h1><p>4 champs, 1 bouton. Votre commande est confirmée dès réception de votre virement Interac.</p></div></div>
+  <div class="checkout-intro"><div><span class="eyebrow">1608 / PASSAGE EN CAISSE</span><h1 class="display">PRESQUE FINI.</h1><p>4 champs, 1 bouton. Vous payez ensuite par virement Interac.</p></div></div>
     <div class="checkout-layout">
    <div class="checkout-left">
     <section class="checkout-section" aria-labelledby="review-title"><div class="checkout-section-head"><span>01</span><h2 id="review-title">VOTRE SÉLECTION</h2><a href="index.html#collection">Continuer à magasiner ↗</a></div><div id="checkout-items" data-checkout-items aria-live="polite"></div></section>
@@ -45,8 +45,8 @@
       <p class="manual-helper" data-mail-only>Votre adresse de livraison vous sera demandée dans notre réponse.</p>
     </section>
     <section class="checkout-section checkout-after" aria-labelledby="payment-title"><div class="checkout-section-head"><span>03</span><h2 id="payment-title">ET ENSUITE ?</h2></div>
-      <ol class="after-steps"><li><b>On vous écrit</b> le montant exact à virer (livraison et taxes incluses).</li><li><b>Vous payez par Interac</b> à <span data-interac-address>…</span> <button type="button" class="manual-copy" data-copy-interac disabled>Copier</button></li><li><b>Commande confirmée dès réception du virement.</b> On la prépare et on l'expédie.</li></ol>
-      <p class="payment-trust-note">Rien à payer maintenant. Pas de carte, pas de mot de passe.</p>
+      <ol class="after-steps"><li><b>Vous commandez</b> : le total est affiché à la caisse et votre commande reçoit un numéro.</li><li><b>Vous payez par Interac</b> le total, tout de suite, à <span data-interac-address>…</span> <button type="button" class="manual-copy" data-copy-interac disabled>Copier</button></li><li><b>Commande confirmée dès réception du virement.</b> On la prépare et on l'expédie.</li></ol>
+      <p class="payment-trust-note">Pas de carte, pas de mot de passe : seulement un virement Interac.</p>
     </section>
    </div>
    <aside class="checkout-summary" aria-labelledby="summary-heading">
@@ -60,7 +60,7 @@
     <p class="legal-consent">En commandant, tu confirmes avoir lu les <a href="conditions-de-vente.html" target="_blank" rel="noopener">conditions de vente</a> (vente finale, sauf article défectueux ou non conforme) et la <a href="politique-confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>. Tes renseignements servent uniquement à traiter ta commande.</p>
     <button type="button" class="button dark checkout-pay" data-pay-button disabled>COMMANDER <span aria-hidden="true">↗</span></button>
     <div class="manual-draft" data-manual-draft hidden><p>Copiez ce texte et envoyez-le à <b data-draft-to></b>.</p><textarea data-order-summary readonly rows="7" aria-label="Résumé de votre commande"></textarea><button type="button" data-copy-summary class="manual-copy">Copier le résumé</button></div>
-    <p class="checkout-under-button" data-pay-status>Aucun virement avant de recevoir votre total confirmé.</p>
+    <p class="checkout-under-button" data-pay-status>Après avoir commandé, envoyez votre virement Interac pour confirmer la commande.</p>
     <div class="mail-help" data-mail-help hidden><a data-gmail-link target="_blank" rel="noopener">Ouvrir dans Gmail ↗</a><button type="button" data-open-draft>Copier le message</button></div>
     <a class="checkout-back" href="index.html#collection">← Retour à la collection</a>
    </aside>
