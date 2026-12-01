@@ -77,6 +77,49 @@ return `<article class="product-card" data-category="${p.category}" data-id="${p
 <div class="quick-panel" role="group" aria-label="Choisir une taille pour ${p.name}"><span class="quick-title">Ajout rapide · taille</span><div class="quick-sizes">${p.sizes.map(z=>`<button type="button" data-quick-size="${p.id}:${z}" aria-label="Ajouter ${p.name} en taille ${z} au panier">${z}</button>`).join('')}</div></div>
 </div></article>`;
 }
+/* ===== Grille boutique : une carte par modèle, couleurs au choix, style des fêtes ===== */
+const SWATCH={'NOIR':'#16161a','BRUN':'#4a2c22','VERT FORÊT':'#2c4a3e'};
+const TINT_COLOR={'NOIR':'#dfe3e8','BRUN':'#ecd8c2','VERT FORÊT':'#d3e3d7'};
+const TINTS=['#f4e6d2','#f6dfe0','#dcebe0','#dde8f0','#f4ecd2'];
+const colorKey=v=>String(v.variant||'').split(' / ')[0].trim();
+const cap=t=>t.charAt(0)+t.slice(1).toLowerCase();
+const groupOf=p=>P.filter(x=>x.name===p.name);
+const isNew=p=>/^(tournee|chasse)-/.test(p.id);
+const quickSizesHtml=v=>`<span class="quick-title">Ajout rapide · taille</span><div class="quick-sizes">${v.sizes.map(z=>`<button type="button" data-quick-size="${v.id}:${z}" aria-label="Ajouter ${v.name} en taille ${z} au panier">${z}</button>`).join('')}</div>`;
+function shopCard(p,i){
+ const g=groupOf(p),multi=g.length>1,liked=wishList().includes(p.id),ck=colorKey(p);
+ const tint=multi?(TINT_COLOR[ck]||TINTS[0]):TINTS[i%TINTS.length];
+ const sub=String(p.variant||'').split(' / ');
+ const sw=multi?`<div class="swatches" role="group" aria-label="Couleur de ${p.name}">${g.map(v=>`<button type="button" class="sw" data-swatch="${v.id}" aria-pressed="${v.id===p.id}" aria-label="${cap(colorKey(v))}" title="${cap(colorKey(v))}" style="--sw:${SWATCH[colorKey(v)]||'#999'}"></button>`).join('')}<span class="sw-name" data-sw-name>${cap(ck)}</span></div>`:'';
+ return `<article class="product-card${multi?' is-feature':''}" data-category="${p.category}" data-id="${p.id}" data-group="${p.name}" style="--tint:${tint}">
+<a class="card-link" href="${productUrl(p.id)}" aria-label="Découvrir ${p.name}, ${p.variant}, ${currency(p.price)}">
+<div class="product-visual">${isNew(p)?'<span class="card-badge">NOUVEAU</span>':''}
+<img class="product-primary" src="${p.photos[0]}" alt="${p.name} — devant" loading="lazy" decoding="async" width="900" height="900">
+<img class="product-alt" src="${p.photos[1]}" alt="${multi?p.name+' — dos':''}" loading="lazy" decoding="async" width="900" height="900"></div>
+<div class="card-copy">${multi?`<span class="card-eyebrow" data-card-eyebrow>${sub[1]||''}</span>`:''}<div class="card-title"><h3>${p.name.replace(' 1608','')}</h3><b data-card-price>${currency(p.price)}</b></div>
+<p class="card-sub" data-card-sub>${multi?'Coton ouaté boxy · molleton':p.variant.toLowerCase()}</p></div></a>${sw}
+<button class="wish" type="button" data-wish="${p.id}" aria-pressed="${liked}" aria-label="${liked?'Retirer des favoris':'Ajouter aux favoris'} : ${p.name}">${iconHeart}</button>
+<div class="quick" data-quick="${p.id}">
+<button class="quick-toggle" type="button" data-quick-toggle aria-expanded="false" aria-label="Ajout rapide : ${p.name}"><span aria-hidden="true">+</span></button>
+<div class="quick-panel" role="group" aria-label="Choisir une taille pour ${p.name}" data-quick-panel>${quickSizesHtml(p)}</div>
+</div></article>`;
+}
+function applyVariant(art,v){
+ const liked=wishList().includes(v.id),ck=colorKey(v),sub=String(v.variant||'').split(' / ');
+ art.dataset.id=v.id;art.style.setProperty('--tint',TINT_COLOR[ck]||TINTS[0]);
+ const a=art.querySelector('.card-link');a.href=productUrl(v.id);a.setAttribute('aria-label',`Découvrir ${v.name}, ${v.variant}, ${currency(v.price)}`);
+ const im=art.querySelectorAll('.product-visual img');if(im[0])im[0].src=v.photos[0];if(im[1])im[1].src=v.photos[1];
+ const pr=art.querySelector('[data-card-price]');if(pr)pr.textContent=currency(v.price);
+ const ey=art.querySelector('[data-card-eyebrow]');if(ey)ey.textContent=sub[1]||'';
+ const w=art.querySelector('.wish');if(w){w.dataset.wish=v.id;w.setAttribute('aria-pressed',String(liked));w.setAttribute('aria-label',(liked?'Retirer des favoris':'Ajouter aux favoris')+' : '+v.name)}
+ const q=art.querySelector('.quick');if(q){q.dataset.quick=v.id;q.classList.remove('is-open');q.querySelector('[data-quick-toggle]')?.setAttribute('aria-expanded','false');const pn=q.querySelector('[data-quick-panel]');if(pn)pn.innerHTML=quickSizesHtml(v)}
+ art.querySelectorAll('[data-swatch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.swatch===v.id)));
+ const nm=art.querySelector('[data-sw-name]');if(nm)nm.textContent=cap(ck);
+}
+function promoTile(cells){
+ const rem=(4-cells%4)%4,m=cells%2?1:2;if(!rem)return '';const fs=Math.round(window.STORE_FREE_SHIPPING_FROM/100)+' $';
+ return `<div class="promo-tile" style="--span:${rem};--m:${m}"><svg class="promo-gift" viewBox="0 0 120 122" aria-hidden="true"><rect x="14" y="54" width="92" height="64" rx="4" fill="#b3261e"/><rect x="6" y="38" width="108" height="22" rx="4" fill="#b3261e"/><rect x="6" y="38" width="108" height="22" rx="4" fill="#000" opacity=".14"/><rect x="52" y="38" width="16" height="80" fill="#e8b64c"/><path d="M60 38C40 10 14 22 34 38ZM60 38C80 10 106 22 86 38Z" fill="#e8b64c"/><circle cx="60" cy="38" r="8" fill="#e8b64c"/></svg><div><b>Livraison gratuite dès ${fs}</b><span>Dès ${fs} d’articles, le transport est pour nous. Sinon ${currency(window.STORE_SHIPPING_FLAT)} par commande, peu importe le nombre d’articles.</span></div></div>`;
+}
 function mountShell(){
 const h=$('[data-site-header]'),f=$('[data-site-footer]');if(h)h.innerHTML=header();if(f)f.innerHTML=footer();
 document.body.insertAdjacentHTML('beforeend',`
@@ -161,7 +204,7 @@ if(gallery){
  }))).then(()=>{gallery.hidden=false}).catch(()=>{gallery.hidden=true});
 }
 const grid=$('[data-product-grid]');if(!grid)return;
-const count=$('[data-collection-count]');if(count)count.textContent=String(P.length).padStart(2,'0')+' PIÈCES';
+const count=$('[data-collection-count]');const modelCount=l=>new Set(l.map(p=>p.name)).size;if(count)count.textContent=String(modelCount(P)).padStart(2,'0')+' MODÈLES';
 const state={cat:'all',sort:'default',sizes:[]};
 const params=new URLSearchParams(location.search);
 if(['hoodies','denim','pants','wish'].includes(params.get('cat')))state.cat=params.get('cat');
@@ -170,12 +213,14 @@ function visible(){
  if(state.sizes.length)list=list.filter(p=>state.sizes.some(z=>p.sizes.includes(z)));
  if(state.sort==='asc')list=[...list].sort((x,y)=>x.price-y.price);
  if(state.sort==='desc')list=[...list].sort((x,y)=>y.price-x.price);
- return list;
+ const seen=new Set();
+ return list.filter(p=>seen.has(p.name)?false:(seen.add(p.name),true));
 }
 function draw(){
  const list=visible();
- grid.innerHTML=list.length?list.map(card).join(''):'<p class="grid-empty">'+(state.cat==='wish'?'Aucun favori pour l’instant. Touche le cœur sur une pièce pour la garder ici.':'Aucune pièce ne correspond à ces filtres.')+'</p>';
- if(count)count.textContent=String(list.length).padStart(2,'0')+(list.length>1?' PIÈCES':' PIÈCE');
+ const nFeat=list.filter(p=>groupOf(p).length>1).length;
+ grid.innerHTML=list.length?list.map(shopCard).join('')+(state.cat==='all'&&!state.sizes.length?promoTile(nFeat*2+(list.length-nFeat)):''):'<p class="grid-empty">'+(state.cat==='wish'?'Aucun favori pour l’instant. Touche le cœur sur une pièce pour la garder ici.':'Aucune pièce ne correspond à ces filtres.')+'</p>';
+ if(count)count.textContent=String(list.length).padStart(2,'0')+(list.length>1?' MODÈLES':' MODÈLE');
  $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===state.cat)));
  $$('[data-size-filter]').forEach(b=>b.setAttribute('aria-pressed',String(state.sizes.includes(b.dataset.sizeFilter))));
  const w=$('[data-wish-count]');if(w)w.textContent=wishList().length?'('+wishList().length+')':'';
@@ -186,6 +231,8 @@ $$('[data-size-filter]').forEach(btn=>btn.addEventListener('click',()=>{const z=
 $('[data-sort]')?.addEventListener('change',e=>{state.sort=e.target.value;draw()});
 $('[data-clear-filters]')?.addEventListener('click',()=>{state.cat='all';state.sort='default';state.sizes=[];const so=$('[data-sort]');if(so)so.value='default';draw()});
 grid.addEventListener('click',e=>{
+ const swb=e.target.closest('[data-swatch]');
+ if(swb){const v=P.find(x=>x.id===swb.dataset.swatch);const art=swb.closest('.product-card');if(v&&art)applyVariant(art,v);return}
  const wish=e.target.closest('[data-wish]');
  if(wish){const id=wish.dataset.wish;let l=wishList();const on=!l.includes(id);l=on?[...l,id]:l.filter(x=>x!==id);saveWish(l);
   wish.setAttribute('aria-pressed',String(on));toast(on?'Ajouté aux favoris.':'Retiré des favoris.');
