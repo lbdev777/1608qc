@@ -1,0 +1,42 @@
+/* Bannière d'accueil — Hiver 2026 */
+.wn{position:relative;display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,.54fr);max-width:1920px;margin:0 auto;background:#241912;color:#f4ece0;overflow:hidden;isolation:isolate}
+.wn-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,1.6vw,22px);padding:clamp(34px,5vw,84px) clamp(22px,4.2vw,76px)}
+.wn-eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;color:#d9b88f;display:flex;align-items:center;gap:12px}
+.wn-eyebrow::before{content:"";width:30px;height:1px;background:#d9b88f}
+.wn h2{margin:0;font:900 clamp(54px,7.6vw,138px)/.86 Impact,"Arial Narrow",Arial,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:#f7efe3}
+.wn h2 em{display:block;font:italic 400 clamp(26px,3.2vw,56px)/1.1 Georgia,"Times New Roman",serif;text-transform:none;letter-spacing:0;color:#d9b88f;margin-top:.28em}
+.wn-lead{margin:0;max-width:430px;font-size:clamp(14px,1.15vw,17px);line-height:1.6;color:#d9cdbd}
+.wn-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.wn-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 28px;background:#f4ece0;color:#241912;font-size:13px;font-weight:800;letter-spacing:.04em;text-decoration:none;transition:background .25s,transform .25s}
+.wn-btn:hover{background:#d9b88f;transform:translateY(-2px)}
+.wn-btn.ghost{background:transparent;color:#f4ece0;border:1px solid rgba(244,236,224,.45)}
+.wn-btn.ghost:hover{background:rgba(244,236,224,.1);border-color:#f4ece0}
+.wn-swatches{display:flex;align-items:center;gap:14px;margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.06em;color:#bfb2a0}
+.wn-swatches a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.wn-swatches a:hover{color:#fff}
+.wn-swatches i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:block}
+.wn-deal{margin:0;font-size:12px;letter-spacing:.06em;color:#bfb2a0;border-top:1px solid rgba(244,236,224,.18);padding-top:14px;max-width:430px}
+.wn-deal b{color:#f4ece0}
+/* Scène : trois pièces sur fond chaud */
+.wn-stage{position:relative;min-height:clamp(420px,40vw,640px);background:radial-gradient(120% 90% at 55% 40%,#efe5d6 0%,#e2d3bd 55%,#cdb89a 100%)}
+.wn-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#241912 0,rgba(36,25,18,0) 14%);pointer-events:none}
+.wn-piece{position:absolute;display:block;mix-blend-mode:multiply;transition:transform .6s cubic-bezier(.22,.8,.24,1)}
+.wn-piece img{display:block;width:100%;height:auto}
+.wn-p1{width:40%;left:-1%;top:24%;transform:rotate(-6deg)}
+.wn-p2{width:46%;left:27%;top:6%;z-index:2}
+.wn-p3{width:40%;right:-2%;top:26%;transform:rotate(6deg)}
+.wn-piece:hover{transform:translateY(-8px) rotate(0)}
+.wn-p2:hover{transform:translateY(-8px) scale(1.02)}
+.wn-cap{position:absolute;z-index:3;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,26px);font:italic 400 clamp(13px,1.2vw,17px)/1.3 Georgia,"Times New Roman",serif;color:#4a382b}
+/* Neige discrète */
+.wn-snow{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 120px,#fff,transparent),radial-gradient(1.5px 1.5px at 150px 60px,#fff,transparent),radial-gradient(2.5px 2.5px at 230px 190px,#fff,transparent),radial-gradient(1.5px 1.5px at 310px 100px,#fff,transparent);background-size:340px 240px;animation:wn-snow 22s linear infinite}
+@keyframes wn-snow{to{background-position:-60px 240px}}
+@media(prefers-reduced-motion:reduce){.wn-snow{animation:none}.wn-piece{transition:none}}
+@media(max-width:860px){
+ .wn{grid-template-columns:1fr}
+ .wn-copy{padding:34px 20px 26px}
+ .wn-stage{min-height:0;height:min(92vw,460px)}
+ .wn-stage::after{background:linear-gradient(180deg,#241912 0,rgba(36,25,18,0) 12%)}
+ .wn-p1{width:44%;left:-6%;top:24%}.wn-p2{width:54%;left:23%;top:4%}.wn-p3{width:44%;right:-7%;top:26%}
+ .wn-btn{flex:1 1 auto;justify-content:center}
+}
