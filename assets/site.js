@@ -295,7 +295,7 @@ function renderProductOffer(p){
 function initProduct(){
 const id=document.body.dataset.productId || new URLSearchParams(location.search).get('id');
 const p=productById(id);
-if(!p){$('#main').innerHTML='<div class="container" style="padding:100px 0 180px"><span class="eyebrow">1608 / 404</span><h1 class="display" style="font-size:clamp(55px,8vw,110px)">PIÈCE INTROUVABLE.</h1><p>Cette fiche n’existe pas dans notre collection.</p><a class="button dark" href="index.html#collection">VOIR LA COLLECTION →</a></div>';document.title='Pièce introuvable — 1608';return;}
+if(!p){$('#main').innerHTML='<div class="container" style="padding:100px 0 180px"><span class="eyebrow">1608 / 404</span><h1 class="display" style="font-size:clamp(36px,10.5vw,110px);overflow-wrap:anywhere">PIÈCE INTROUVABLE.</h1><p>Cette fiche n’existe pas dans notre collection.</p><a class="button dark" href="index.html#collection">VOIR LA COLLECTION →</a></div>';document.title='Pièce introuvable — 1608';return;}
 selectedProduct=p;chosenSize=null;quantity=1;
 document.title=`${p.name} — ${p.variant} | 1608`;
 const meta=$('meta[name="description"]');if(meta)meta.content=p.description;
