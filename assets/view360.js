@@ -72,7 +72,7 @@ async function build3D(p){
 function make3DRenderer(stage,cv,data){
   const {f,k}=data,ctx=cv.getContext('2d'),tmp=document.createElement('canvas'),tg=tmp.getContext('2d');
   const wf=f.bbox.maxx-f.bbox.minx,wk=k.bbox.maxx-k.bbox.minx,hf=f.bbox.maxy-f.bbox.miny,hk=k.bbox.maxy-k.bbox.miny;
-  const Hg=Math.max(hf,hk),Wmax=Math.max(wf,wk),B=Wmax*.17; // B = demi-épaisseur de la pièce
+  const Hg=Math.max(hf,hk),Wmax=Math.max(wf,wk),B=Wmax*.12; // B = demi-épaisseur de la pièce
   const NS=56;let W=0,H=0,dpr=1,S=1;
   function size(){
     dpr=Math.min(devicePixelRatio||1,1.5);W=stage.clientWidth;H=stage.clientHeight;
@@ -82,37 +82,43 @@ function make3DRenderer(stage,cv,data){
   size();
   const ro=typeof ResizeObserver==='function'?new ResizeObserver(size):null;if(ro)ro.observe(stage);
   const rgb=(m,t)=>'rgb('+m.map(v=>Math.round(v*t)).join(',')+')';
-  // étendue horizontale (en px source) d'une rangée de demi-largeur ar pour un angle donné
+  // coupe de la pièce : ovale « carré » (n=3) -> le devant reste plat, les côtés s'enroulent vite
+  const NP=3,zOf=(u,A)=>B*Math.pow(Math.max(0,1-Math.pow(Math.min(1,Math.abs(u)/A),NP)),1/NP);
+  const lum=m=>.299*m[0]+.587*m[1]+.114*m[2],dark=lum(f.mean)<80;
+  // demi-étendue horizontale (px source) d'une rangée de demi-largeur ar : symétrique car devant + dos
   function span(A,ar,c,s){
-    const pr=Math.asin(Math.min(1,ar/A)),xs=ph=>A*Math.sin(ph)*c+B*Math.cos(ph)*s;
-    let lo=Math.min(xs(-pr),xs(pr)),hi=Math.max(xs(-pr),xs(pr));
-    let p0=Math.atan2(A*c,B*s);if(p0>Math.PI/2)p0-=Math.PI;if(p0<-Math.PI/2)p0+=Math.PI;
-    if(Math.abs(p0)<=pr){const v=xs(p0);if(v<lo)lo=v;if(v>hi)hi=v}
-    return[Math.min(lo,-hi),Math.max(hi,-lo)];
+    let M=0;for(let k=0;k<=12;k++){const u=-ar+2*ar*k/12,v=Math.abs(u*c+zOf(u,A)*s);if(v>M)M=v}
+    return M;
   }
-  // remplit l'épaisseur de la pièce (vue de côté, on ne voit pas qu'un « ruban »)
+  // remplit l'épaisseur de la pièce : polygone lisse (bords anticrénelés), couleur tirée de la photo
   function core(img,c,s,X0,Y0){
-    const bb=img.bbox,A=(bb.maxx-bb.minx)/2,cy=(bb.miny+bb.maxy)/2;
-    tg.fillStyle=rgb(img.mean,.5);
-    for(const [y,ar] of img.rows){const [lo,hi]=span(A,ar,c,s);tg.fillRect(X0+lo*S,Y0+(y-cy)*S,(hi-lo)*S,4*S+.8)}
+    const bb=img.bbox,A=(bb.maxx-bb.minx)/2,cy=(bb.miny+bb.maxy)/2,R=img.rows;if(R.length<2)return;
+    const L=[],H=[];
+    for(const [y,ar] of R){const M=span(A,ar,c,s),yy=Y0+(y+2-cy)*S;L.push([X0-M*S,yy]);H.push([X0+M*S,yy])}
+    tg.beginPath();tg.moveTo(L[0][0],L[0][1]-2*S);
+    for(const q of L)tg.lineTo(q[0],q[1]);
+    tg.lineTo(L[L.length-1][0],L[L.length-1][1]+2*S);tg.lineTo(H[H.length-1][0],H[H.length-1][1]+2*S);
+    for(let i=H.length-1;i>=0;i--)tg.lineTo(H[i][0],H[i][1]);
+    tg.lineTo(H[0][0],H[0][1]-2*S);tg.closePath();
+    const m=img.mean;
+    tg.fillStyle=dark?'rgb('+m.map(v=>Math.round(v*.5+22)).join(',')+')':rgb(m,.66);tg.fill();
   }
-  // dessine une face enroulée ; retourne les crans d'ombrage [x, assombrissement]
+  // dessine une face (bandes verticales, plus serrées vers les bords) ; remplit les crans d'ombrage [x, orientation]
   function face(img,front,c,s,X0,Y0,stops){
-    const bb=img.bbox,A=(bb.maxx-bb.minx)/2,cx=(bb.minx+bb.maxx)/2,cy=(bb.miny+bb.maxy)/2,sg=front?1:-1;
-    const proj=u=>{const ph=Math.asin(Math.max(-1,Math.min(1,u/A)));return{x:sg*A*Math.sin(ph)*c+sg*B*Math.cos(ph)*s,ph}};
-    let prev=proj(-A);
-    for(let i=0;i<NS;i++){
-      const u0=-A+2*A*i/NS,u1=-A+2*A*(i+1)/NS,p0=i?prev:proj(u0),p1=proj(u1);prev=p1;
-      const da=p0.x,db=p1.x;
-      // visibilité : la bande regarde vers l'observateur quand son bord droit est à droite du gauche
-      const mid=(p0.ph+p1.ph)/2,sm=Math.sin(mid),cm=Math.cos(mid);
-      const zn=front?(cm/B)*c-(sm/A)*s:(sm/A)*s-(cm/B)*c,nn=Math.hypot(sm/A,cm/B)||1,facing=zn/nn;
-      if(facing<=0.01)continue;
-      const dx=db-da;if(dx<=0)continue;
-      const sx=cx+u0,sw=2*A/NS,sy=0,sh=img.size;
-      const x0=X0+da*S,wd=dx*S+.9;
-      tg.drawImage(img.canvas,sx,sy,sw+.2,sh,x0,Y0+(0-cy)*S,wd,sh*S);
-      stops.push([x0+wd/2,facing]);
+    const bb=img.bbox,A=(bb.maxx-bb.minx)/2,cx=(bb.minx+bb.maxx)/2,cy=(bb.miny+bb.maxy)/2,cf=front?c:-c,sf=front?s:-s;
+    const xs=u=>u*cf+zOf(u,A)*sf;
+    let u0=-A,x0=xs(u0);
+    for(let i=1;i<=NS;i++){
+      const u1=A*Math.sin(-Math.PI/2+Math.PI*i/NS),x1=xs(u1),dx=x1-x0,du=u1-u0;
+      if(dx>0&&du>0){
+        const zp=(zOf(u1,A)-zOf(u0,A))/du,fc=(cf+zp*sf)/Math.hypot(1,zp);
+        if(fc>0.005){
+          const xd=X0+x0*S,wd=dx*S+.9;
+          tg.drawImage(img.canvas,cx+u0,0,du+.25,img.size,xd,Y0+(0-cy)*S,wd,img.size*S);
+          stops.push([xd+wd/2,fc]);
+        }
+      }
+      u0=u1;x0=x1;
     }
   }
   function render(deg){
@@ -121,7 +127,7 @@ function make3DRenderer(stage,cv,data){
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
     ctx.setTransform(dpr,0,0,dpr,0,0);
     // ombre au sol
-    const sw=Math.max(10,Math.sqrt(Math.pow(Wmax/2*c,2)+B*B*s*s)*S*1.05),sy=Y0+Hg*S/2+H*.015;
+    const sw=Math.max(10,span(Wmax/2,Wmax/2,c,s)*S*1.02),sy=Y0+Hg*S/2+H*.015;
     const gr=ctx.createRadialGradient(X0,sy,2,X0,sy,sw);
     gr.addColorStop(0,'rgba(30,24,18,.24)');gr.addColorStop(1,'rgba(30,24,18,0)');
     ctx.save();ctx.translate(0,sy);ctx.scale(1,.1);ctx.translate(0,-sy);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(X0,sy,sw,0,6.2832);ctx.fill();ctx.restore();
@@ -135,7 +141,7 @@ function make3DRenderer(stage,cv,data){
       stops.sort((u,v)=>u[0]-v[0]);
       const x0=stops[0][0],x1=stops[stops.length-1][0],span=Math.max(1,x1-x0);
       const gd=tg.createLinearGradient(x0,0,x1,0);
-      for(const [x,fc] of stops){gd.addColorStop(Math.min(1,Math.max(0,(x-x0)/span)),'rgba(14,11,9,'+(.55*(1-Math.pow(fc,.55))).toFixed(3)+')')}
+      for(const [x,fc] of stops){gd.addColorStop(Math.min(1,Math.max(0,(x-x0)/span)),dark?'rgba(168,170,188,'+(.2*(1-Math.pow(fc,.5))).toFixed(3)+')':'rgba(14,11,9,'+(.36*(1-Math.pow(fc,.7))).toFixed(3)+')')}
       tg.globalCompositeOperation='source-atop';tg.fillStyle=gd;tg.fillRect(0,0,W,H);
       const gx=X0+Math.sin(a*1.0-.6)*W*.18,gl=tg.createLinearGradient(gx-W*.18,0,gx+W*.18,0);
       gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(.5,'rgba(255,255,255,.07)');gl.addColorStop(1,'rgba(255,255,255,0)');
