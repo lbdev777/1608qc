@@ -60,3 +60,53 @@
 .mail-help{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
 .mail-help a,.mail-help button{flex:1;min-width:130px;text-align:center;border:1px solid #181a18;background:#fff;color:#181a18;padding:12px;font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
 .checkout-intro{margin-bottom:18px}
+/* ===== Écran « Commande reçue » (après l'envoi) ===== */
+.checkout-done{padding:0 0 8px}
+.checkout-done .checkout-intro{margin:30px 0 28px}
+.checkout-done .checkout-intro h1{font-size:clamp(50px,7vw,112px)}
+.checkout-done .checkout-intro p{font-size:16px;line-height:1.55;color:#2c2f2b;max-width:640px}
+.done-layout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(300px,.86fr);gap:clamp(30px,6vw,95px);align-items:start}
+.done-number{border:1px solid #181a18;background:#fff;padding:20px 22px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:0 0 30px}
+.done-number>span{flex:0 0 100%;font-size:10px;font-weight:800;letter-spacing:.12em;color:#5e625c}
+.done-number>strong{font-size:clamp(36px,9vw,58px);letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere}
+.done-number .manual-copy{margin:0}
+.done-block{border-top:1px solid #c6cbc3;padding:22px 0 8px;margin-bottom:10px}
+.done-block h2{font-size:14px;letter-spacing:.08em;margin:0 0 16px}
+.done-steps{font-size:15px;line-height:1.55;gap:14px}
+.done-steps li b{font-weight:750}
+.done-steps .done-email{word-break:break-all}
+.done-note{font-size:13px;color:#4f544d;margin:16px 0 0}
+.done-trust{list-style:none;margin:0;padding:0;display:grid;gap:13px;font-size:14px;line-height:1.6}
+.done-trust li{position:relative;padding-left:24px}
+.done-trust li::before{content:"✓";position:absolute;left:0;top:0;font-weight:800}
+.done-trust a{text-decoration:underline;text-underline-offset:3px}
+.done-recap{position:static}
+.done-actions{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 16px}
+.done-actions .button{flex:0 1 auto}
+.done-help{font-size:13px;line-height:1.7;color:#4f544d;margin:0 0 30px}
+.done-help a{text-decoration:underline;text-underline-offset:3px}
+.done-new{display:inline;border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:13px;color:#4f544d;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.done-new:hover{color:#121311}
+@media(max-width:860px){.done-layout{grid-template-columns:minmax(0,1fr);gap:26px}.done-actions .button{flex:1 1 100%}}
+@media(max-width:420px){.checkout-done .checkout-intro h1{font-size:clamp(38px,12.5vw,60px);overflow-wrap:anywhere}.done-number{padding:18px}.done-number .manual-copy{width:100%}}
+.done-steps li>span{min-width:0;flex:0 1 auto}
+@media(max-width:560px){.done-steps li>.manual-copy{margin-left:36px}}
+/* Bloc « Pourquoi un virement Interac ? » */
+.why-interac{margin:16px 0 0;border:1px solid #c9cdc5;background:#fff}
+.why-interac summary{cursor:pointer;padding:14px 16px;font-size:13px;font-weight:750;letter-spacing:.02em;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.why-interac summary::-webkit-details-marker{display:none}
+.why-interac summary::after{content:"+";font-size:18px;font-weight:700;line-height:1}
+.why-interac[open] summary::after{content:"−"}
+.why-interac summary:focus-visible{outline:2px solid #181a18;outline-offset:-2px}
+.why-interac ul{margin:0;padding:2px 16px 16px;list-style:none;display:grid;gap:11px;font-size:13px;line-height:1.6;color:#2c2f2b}
+.why-interac li{position:relative;padding-left:20px}
+.why-interac li::before{content:"✓";position:absolute;left:0;top:0;font-weight:800}
+/* Étapes numérotées : le texte reste à côté du rond, même sur mobile */
+.after-steps li>span{min-width:0;flex:0 1 auto}
+@media(max-width:560px){
+ .after-steps li{align-items:flex-start}
+ .after-steps li>span{flex:1 1 calc(100% - 40px)}
+ .after-steps li>.manual-copy{margin-left:36px}
+}
+.after-steps [data-interac-address],.done-steps .done-email{overflow-wrap:anywhere;word-break:normal}
+@media(max-width:560px){.after-steps [data-interac-address],.done-steps .done-email{display:block}}

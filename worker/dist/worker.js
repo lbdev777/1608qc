@@ -1,4 +1,4 @@
-const CATALOG={"jamais-noir":{"name":"JAMAIS DEUX SANS TROIS 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-bleu":{"name":"JAMAIS DEUX SANS TROIS 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-brun":{"name":"JAMAIS DEUX SANS TROIS 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-vert":{"name":"JAMAIS DEUX SANS TROIS 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-prune":{"name":"JAMAIS DEUX SANS TROIS 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"chasse-noir":{"name":"CHASSE-GALERIE 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"chasse-brun":{"name":"CHASSE-GALERIE 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"chasse-vert":{"name":"CHASSE-GALERIE 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"tournee-noir":{"name":"TOURNÉE 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"tournee-brun":{"name":"TOURNÉE 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"tournee-vert":{"name":"TOURNÉE 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"orbite-noir":{"name":"ORBITE 1608","price":8900,"sizes":["S","M","L","XL"]},"terrain-camo":{"name":"TERRAIN 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"horizon-noir":{"name":"HORIZON 1608","price":6900,"sizes":["S","M","L","XL","2XL"]},"signature-brode":{"name":"SIGNATURE 1608","price":6900,"sizes":["S","M","L","XL","2XL"]},"contraste-marine":{"name":"CONTRASTE 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"archive-denim":{"name":"ARCHIVE 1608","price":6900,"sizes":["S","M","L","XL","2XL"]},"heritage-noir":{"name":"HÉRITAGE 1608","price":9900,"sizes":["S","M","L","XL","2XL"]},"uniforme-zip":{"name":"UNIFORME ZIP 1608","price":8900,"sizes":["S","M","L","XL","2XL"]},"uniforme-jogger":{"name":"UNIFORME JOGGER 1608","price":6900,"sizes":["S","M","L","XL","2XL"]}};
+const CATALOG={"jamais-noir":{"name":"JAMAIS DEUX SANS TROIS 1608","variant":"NOIR / À LA PROCHAINE","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-bleu":{"name":"JAMAIS DEUX SANS TROIS 1608","variant":"BLEU ROYAL / À LA PROCHAINE","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-brun":{"name":"JAMAIS DEUX SANS TROIS 1608","variant":"BRUN / À LA PROCHAINE","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-vert":{"name":"JAMAIS DEUX SANS TROIS 1608","variant":"VERT FORÊT / À LA PROCHAINE","price":8900,"sizes":["S","M","L","XL","2XL"]},"jamais-prune":{"name":"JAMAIS DEUX SANS TROIS 1608","variant":"PRUNE / À LA PROCHAINE","price":8900,"sizes":["S","M","L","XL","2XL"]},"chasse-noir":{"name":"CHASSE-GALERIE 1608","variant":"NOIR / 31 DÉC · MINUIT","price":8900,"sizes":["S","M","L","XL","2XL"]},"chasse-brun":{"name":"CHASSE-GALERIE 1608","variant":"BRUN / 31 DÉC · MINUIT","price":8900,"sizes":["S","M","L","XL","2XL"]},"chasse-vert":{"name":"CHASSE-GALERIE 1608","variant":"VERT FORÊT / 31 DÉC · MINUIT","price":8900,"sizes":["S","M","L","XL","2XL"]},"tournee-noir":{"name":"TOURNÉE 1608","variant":"NOIR / ÉDITION 2026","price":8900,"sizes":["S","M","L","XL","2XL"]},"tournee-brun":{"name":"TOURNÉE 1608","variant":"BRUN / ÉDITION 2026","price":8900,"sizes":["S","M","L","XL","2XL"]},"tournee-vert":{"name":"TOURNÉE 1608","variant":"VERT FORÊT / ÉDITION 2026","price":8900,"sizes":["S","M","L","XL","2XL"]},"orbite-noir":{"name":"ORBITE 1608","variant":"NOIR / QC·CA","price":8900,"sizes":["S","M","L","XL"]},"terrain-camo":{"name":"TERRAIN 1608","variant":"CAMOUFLAGE FORÊT","price":8900,"sizes":["S","M","L","XL","2XL"]},"horizon-noir":{"name":"HORIZON 1608","variant":"NOIR INTÉGRAL","price":6900,"sizes":["S","M","L","XL","2XL"]},"signature-brode":{"name":"SIGNATURE 1608","variant":"BRODERIE / NOIR","price":6900,"sizes":["S","M","L","XL","2XL"]},"contraste-marine":{"name":"CONTRASTE 1608","variant":"MARINE / IVOIRE","price":8900,"sizes":["S","M","L","XL","2XL"]},"archive-denim":{"name":"ARCHIVE 1608","variant":"DENIM DÉLAVÉ","price":6900,"sizes":["S","M","L","XL","2XL"]},"heritage-noir":{"name":"HÉRITAGE 1608","variant":"NOIR / GRAPHISME","price":9900,"sizes":["S","M","L","XL","2XL"]},"uniforme-zip":{"name":"UNIFORME ZIP 1608","variant":"NOIR DÉLAVÉ / SIGNATURE","price":8900,"sizes":["S","M","L","XL","2XL"]},"uniforme-jogger":{"name":"UNIFORME JOGGER 1608","variant":"NOIR / SIGNATURE","price":6900,"sizes":["S","M","L","XL","2XL"]}};
 /* 1608 / API des commandes : Cloudflare Worker + D1.
    Principes :
    1. Une commande est écrite dans D1 AVANT toute notification (rien ne se perd si Telegram est en panne).
@@ -81,7 +81,9 @@ export function validateOrder(body) {
   };
   if (customer.name.length < 2) return err('Nom requis.');
   if (!/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(customer.email)) return err('Courriel invalide.');
-  if (customer.phone && !/^[0-9+().\-\s]{7,30}$/.test(customer.phone)) return err('Téléphone invalide.');
+  const phoneDigits = customer.phone.replace(/\D/g, '');
+  if (!/^[0-9+().\-\s]{7,30}$/.test(customer.phone) || phoneDigits.length < 10 || phoneDigits.length > 15)
+    return err('Téléphone requis : entrez un numéro valide (10 chiffres) pour que le livreur puisse vous joindre.');
   if (customer.street.length < 3) return err('Adresse requise.');
   if (customer.city.length < 2) return err('Ville requise.');
   if (!/^[A-Z]\d[A-Z][ -]?\d[A-Z]\d$/.test(customer.postal)) return err('Code postal invalide.');
@@ -135,17 +137,56 @@ export async function verifyAccess(req, env) {
 
 /* ---------- notifications Telegram ---------- */
 function chatIds(env) { return String(env.TELEGRAM_CHAT_IDS || '').split(',').map(s => s.trim()).filter(Boolean); }
-function orderMessage(env, o, pii) {
+const SITE = 'https://1608qc.com';
+const PROVINCES = { A: 'T.-N.-L.', B: 'N.-É.', C: 'Î.-P.-É.', E: 'N.-B.', G: 'QC', H: 'QC', J: 'QC', K: 'ON', L: 'ON', M: 'ON', N: 'ON', P: 'ON', R: 'MB', S: 'SK', T: 'AB', V: 'C.-B.', X: 'T.N.-O./NU', Y: 'YT' };
+const longDate = iso => { try { return new Intl.DateTimeFormat('fr-CA', { timeZone: 'America/Toronto', dateStyle: 'long', timeStyle: 'short' }).format(new Date(iso)); } catch (_) { return String(iso); } };
+/* Contexte de la commande pour l'alerte : client récurrent ? combien de commandes à encaisser ? */
+async function orderStats(env, o) {
+  const prior = o.email_hash
+    ? (await env.DB.prepare('SELECT COUNT(*) c FROM orders WHERE email_hash=? AND id<>? AND created_at<?').bind(o.email_hash, o.id, o.created_at).first()).c : 0;
+  const open = await env.DB.prepare("SELECT COUNT(*) c, COALESCE(SUM(total),0) s FROM orders WHERE status IN ('Commande reçue','Total confirmé')").first();
+  return { prior, open: open.c, openTotal: open.s };
+}
+function orderMessage(env, o, pii, extra = {}, stats = null) {
   const items = JSON.parse(o.items_json);
   const cat = catalog();
   const n = items.reduce((t, i) => t + i.qty, 0);
-  const lines = items.map(i => `• ${esc(cat[i.id]?.name || i.id)} — ${esc(i.size)} ×${i.qty}`).join('\n');
-  let t = `🆕 <b>Commande #${esc(o.id)}</b>\n${n} article${n > 1 ? 's' : ''} · <b>${money(o.total)}</b>` +
-    (o.total - o.subtotal + o.discount > 0 ? ` (dont livraison ${money(o.total - o.subtotal + o.discount)})` : ' (livraison gratuite)') + `\n${lines}\n👤 ${esc(o.first_name)} · ${esc(o.city)}\n` +
-    `⏳ En attente du virement Interac.`;
-  if (env.NOTIFY_DETAILS === 'full' && pii) {
-    t += `\n\n${esc(pii.name)}\n${esc(pii.email)}${pii.phone ? '\n' + esc(pii.phone) : ''}\n${esc(pii.street)}, ${esc(pii.city)} ${esc(pii.postal)}${pii.note ? '\n📝 ' + esc(pii.note) : ''}`;
+  const ship = o.total - o.subtotal + o.discount;
+  if (!(env.NOTIFY_DETAILS === 'full' && pii)) {
+    // Mode minimal : prénom, ville, articles et total seulement.
+    const lines = items.map(i => `• ${esc(cat[i.id]?.name || i.id)} — ${esc(i.size)} ×${i.qty}`).join('\n');
+    return `🆕 <b>Commande #${esc(o.id)}</b>\n${n} article${n > 1 ? 's' : ''} · <b>${money(o.total)}</b>` +
+      (ship > 0 ? ` (dont livraison ${money(ship)})` : ' (livraison gratuite)') + `\n${lines}\n👤 ${esc(o.first_name)} · ${esc(o.city)}\n⏳ En attente du virement Interac.`;
   }
+  // Mode complet : tout ce qu'il faut pour préparer, vérifier et expédier sans ouvrir l'admin.
+  const lineSum = items.reduce((t, i) => t + (cat[i.id]?.price || 0) * i.qty, 0);
+  const priced = lineSum === o.subtotal;           // prix par ligne affichés seulement s'ils concordent avec la commande
+  const compact = items.length > 6;                // évite de dépasser la limite de 4096 caractères de Telegram
+  const lines = items.map(i => {
+    const p = cat[i.id] || {};
+    const price = priced && p.price ? ` · ${money(p.price * i.qty)}${i.qty > 1 ? ` (${money(p.price)} chacun)` : ''}` : '';
+    let l = `• <b>${esc(p.name || i.id)}</b>${p.variant ? ' — ' + esc(p.variant) : ''}\n   Taille <b>${esc(i.size)}</b> × ${i.qty}${price}`;
+    if (!compact) l += `\n   <a href="${esc(SITE + '/produit-' + i.id + '.html')}">fiche produit</a>`;
+    return l;
+  }).join('\n');
+  const prov = PROVINCES[String(pii.postal || '').charAt(0)] || '';
+  const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([pii.street, pii.city, pii.postal, 'Canada'].filter(Boolean).join(', '));
+  let t = `🆕 <b>NOUVELLE COMMANDE #${esc(o.id)}</b>\n🕒 ${esc(longDate(o.created_at))}\n⏳ En attente du virement Interac\n\n` +
+    `🛍 <b>ARTICLES (${n})</b>\n${lines}\n\n` +
+    `💰 Sous-total : ${money(o.subtotal)}\n` + (o.discount ? `🏷 Rabais : −${money(o.discount)}\n` : '') +
+    `🚚 Livraison : ${ship > 0 ? money(ship) : 'gratuite'}\n` +
+    `✅ <b>TOTAL À RECEVOIR : ${money(o.total)}</b>\n` +
+    `🔎 Dans l’avis Interac, cherche <code>#${esc(o.id)}</code> et <code>${money(o.total)}</code>\n\n` +
+    `👤 <b>CLIENT</b>\n<b>${esc(pii.name)}</b>\n📧 ${esc(pii.email)}\n` + (pii.phone ? `📞 ${esc(pii.phone)}\n` : '') +
+    `📍 ${esc(pii.street)}\n   ${esc(pii.city)}${prov ? ' (' + prov + ')' : ''} ${esc(pii.postal)}\n` +
+    `🗺 <a href="${esc(map)}">Voir l’adresse sur la carte</a>` + (pii.note ? `\n📝 Note du client : ${esc(pii.note)}` : '');
+  const info = [];
+  if (stats) info.push(stats.prior > 0 ? `Client : ${stats.prior + 1}e commande avec ce courriel` : 'Client : nouveau (1re commande)');
+  const conn = [extra.device, extra.geo].filter(Boolean).join(' · ');
+  if (conn) info.push(`Connexion : ${esc(conn)}`);
+  if (extra.origin) { let h = ''; try { h = new URL(extra.origin).host; } catch (_) {} if (h) info.push(`Site : ${esc(h)}${/github\.io$/.test(h) ? ' ⚠ aperçu de test, pas le vrai site' : ''}`); }
+  if (stats) info.push(`À encaisser : ${stats.open} commande${stats.open > 1 ? 's' : ''} · ${money(stats.openTotal)}`);
+  if (info.length) t += '\n\n📊 <b>CONTEXTE</b>\n' + info.join('\n');
   return t;
 }
 async function tgSend(env, chat, text, withButton) {
@@ -156,7 +197,7 @@ async function tgSend(env, chat, text, withButton) {
   if (!r.ok || !j.ok) throw new Error('Telegram ' + r.status + ' ' + (j.description || '').slice(0, 120));
 }
 /* Envoie les notifications en attente (une commande ou toutes). Verrou de 30 s par ligne. */
-export async function sendPending(env, orderId) {
+export async function sendPending(env, orderId, extra = {}) {
   if (!env.TELEGRAM_BOT_TOKEN) return { sent: 0, pending: 0, configured: false };
   const lease = new Date(Date.now() - 30e3).toISOString();
   const q = orderId
@@ -171,7 +212,8 @@ export async function sendPending(env, orderId) {
     try {
       const o = await env.DB.prepare('SELECT * FROM orders WHERE id=?').bind(row.order_id).first();
       const pii = env.NOTIFY_DETAILS === 'full' ? await decryptPII(env, o.pii_enc) : null;
-      await tgSend(env, row.chat_id, orderMessage(env, o, pii), true);
+      let stats = null; if (pii) { try { stats = await orderStats(env, o); } catch (_) { /* contexte facultatif */ } }
+      await tgSend(env, row.chat_id, orderMessage(env, o, pii, extra, stats), true);
       await env.DB.prepare('UPDATE notifications SET sent_at=?, last_error=NULL WHERE order_id=? AND chat_id=?').bind(nowIso(), row.order_id, row.chat_id).run();
       sent++;
     } catch (e) {
@@ -229,7 +271,13 @@ async function createOrder(req, env, ctx) {
   ];
   for (const c of chatIds(env)) stmts.push(env.DB.prepare('INSERT INTO notifications(order_id,chat_id) VALUES(?,?)').bind(id, c));
   await env.DB.batch(stmts);                       // atomique : tout ou rien, AVANT la notification
-  ctx.waitUntil(sendPending(env, id));
+  const cf = req.cf || {}, ua = req.headers.get('user-agent') || '';
+  const extra = {                                   // contexte technique pour l'alerte seulement : jamais stocké
+    origin: origin || '',
+    device: /iPad|Tablet/i.test(ua) ? 'Tablette' : /Mobi|iPhone|Android/i.test(ua) ? 'Téléphone' : 'Ordinateur',
+    geo: [cf.city, cf.regionCode || cf.region, cf.country].filter(Boolean).join(', ')
+  };
+  ctx.waitUntil(sendPending(env, id, extra));
   return json({ ok: true, id, subtotal: price.subtotal, discount: price.discount, shipping: price.shipping, total: price.total, percent: price.percent }, 201, cors);
 }
 
@@ -346,9 +394,13 @@ export default {
       const r = await sendPending(env);
       // Rappel : demande sans réponse depuis plus d'une heure.
       const old = new Date(Date.now() - 3600e3).toISOString();
-      const stale = (await env.DB.prepare("SELECT id,first_name,total FROM orders WHERE status='Commande reçue' AND reminded_at IS NULL AND created_at<? LIMIT 10").bind(old).all()).results || [];
+      const stale = (await env.DB.prepare("SELECT id,first_name,total,pii_enc FROM orders WHERE status='Commande reçue' AND reminded_at IS NULL AND created_at<? LIMIT 10").bind(old).all()).results || [];
       for (const o of stale) {
-        await broadcast(env, `⏰ <b>#${esc(o.id)}</b> (${esc(o.first_name)}, ${money(o.total)}) attend toujours une réponse.`);
+        let who = esc(o.first_name), contact = '';
+        if (env.NOTIFY_DETAILS === 'full') {
+          try { const p = await decryptPII(env, o.pii_enc); who = esc(p.name); contact = `\n📧 ${esc(p.email)}${p.phone ? '\n📞 ' + esc(p.phone) : ''}`; } catch (_) { /* sans coordonnées */ }
+        }
+        await broadcast(env, `⏰ <b>#${esc(o.id)}</b> — ${who}, ${money(o.total)} : toujours au statut « Commande reçue » après plus d’une heure (virement à vérifier).${contact}`);
         await env.DB.prepare('UPDATE orders SET reminded_at=? WHERE id=?').bind(nowIso(), o.id).run();
       }
       if (event.cron === '0 12 * * *') {

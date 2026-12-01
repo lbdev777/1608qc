@@ -39,21 +39,77 @@ async function flushPending(){
  const done=[];let list=readPending();
  for(const e of list.slice()){
   const res=await sendOrder(e);
-  if(res.ok){saveLast(res.id,e.payload&&e.payload.customer&&e.payload.customer.email);done.push({id:res.id,total:res.total});list=readPending().filter(x=>x.idem!==e.idem);writePending(list)}
+  if(res.ok){
+   saveLast(res.id,e.payload&&e.payload.customer&&e.payload.customer.email);
+   const items=(e.payload&&e.payload.items)||[];
+   done.push({id:res.id,total:res.total,items});
+   list=readPending().filter(x=>x.idem!==e.idem);writePending(list);
+   // même contenu que le panier actuel : la commande est passée, on le vide (évite un doublon)
+   const key2=a=>JSON.stringify(a.map(i=>[i.id,i.size,i.qty]));
+   if(cart.length&&key2(cart)===key2(items)){cart=[];save();render()}
+  }
   else if(res.final){list=readPending().filter(x=>x.idem!==e.idem);writePending(list)}
  }
  return done;
 }
 function saveLast(id,email){try{localStorage.setItem('1608-last-order',JSON.stringify({id:String(id),email:email||''}))}catch(_){}}
-function showConfirmation(res){
- try{window.dispatchEvent(new Event('1608:purchase'))}catch(_){}
- const draft=$('[data-manual-draft]');
- if(draft)draft.hidden=true;
- const st=$('[data-pay-status]');
- st.innerHTML='';
- const b=document.createElement('strong');b.textContent='Commande reçue ✓ Numéro #'+res.id;
- const p=document.createElement('span');p.textContent=res.total!=null?' Gardez ce numéro. Pour confirmer votre commande, envoyez maintenant un virement Interac de '+money(res.total)+' à '+config.interacEmail+', en inscrivant le numéro #'+res.id+' dans le message. Une commande non payée est annulée.':' Gardez ce numéro. Pour confirmer votre commande, envoyez maintenant votre virement Interac à '+config.interacEmail+', en inscrivant le numéro #'+res.id+' dans le message. Une commande non payée est annulée.';
- const l=document.createElement('a');l.href='commande.html';l.textContent=' Suivre ma commande →';l.style.cssText='display:block;margin-top:8px;font-weight:700';st.append(b,p,l);
+/* Écran « COMMANDE REÇUE » : remplace la caisse après l'envoi. Rien d'inventé : mêmes conditions que les conditions de vente. */
+const DONE='1608-confirmation-v1',DONE_TTL=7*24*3600*1000;
+let currentDone=null;
+function saveDone(d){try{localStorage.setItem(DONE,JSON.stringify({id:String(d.id),total:d.total,items:d.items,at:Date.now()}))}catch(_){}}
+function readDone(){try{const v=JSON.parse(localStorage.getItem(DONE)||'null');if(v&&v.id&&Array.isArray(v.items)&&Date.now()-v.at<DONE_TTL)return v}catch(_){}return null}
+function clearDone(){try{localStorage.removeItem(DONE)}catch(_){}}
+function snapshotOf(items){
+ const lines=[];
+ for(const i of items){const p=find(i.id);if(p&&Number.isInteger(i.qty)&&i.qty>=1)lines.push({name:p.name,variant:p.variant,size:i.size,qty:i.qty,amount:p.price*i.qty,photo:p.photos[0]})}
+ let pr=null;try{pr=priceCart(items.filter(i=>find(i.id)))}catch(_){}
+ return{lines,shipping:pr?pr.shipping:null,discount:pr?pr.discount:0,percent:pr?pr.percent:0,grand:pr?pr.grand:null};
+}
+function showConfirmation(d,fresh){
+ const box=$('[data-confirmation]'),flow=$('[data-checkout-flow]');
+ if(!box||!flow)return;
+ currentDone=d;
+ const total=typeof d.total==='number'?d.total:null;
+ const snap=snapshotOf(Array.isArray(d.items)?d.items:[]);
+ const num='#'+d.id;
+ const setAll=(sel,txt)=>document.querySelectorAll(sel).forEach(e=>{e.textContent=txt});
+ setAll('[data-done-number]',num);setAll('[data-done-number-inline]',num);
+ setAll('[data-done-total]',total!=null?money(total):'le total de votre commande');
+ setAll('[data-done-total-big]',total!=null?money(total):'—');
+ setAll('[data-done-email]',config.interacEmail);
+ const lines=$('[data-done-lines]');lines.textContent='';
+ for(const l of snap.lines){
+  const row=document.createElement('div');row.className='summary-line';
+  const img=document.createElement('img');img.src=l.photo;img.alt='';img.loading='lazy';
+  const info=document.createElement('div');
+  const b=document.createElement('b');b.textContent=l.name;
+  const p=document.createElement('p');p.textContent=l.variant+' · '+l.size+' · QTÉ '+l.qty;
+  info.append(b,p);
+  const st=document.createElement('strong');st.textContent=money(l.amount);
+  row.append(img,info,st);lines.append(row);
+ }
+ // livraison / rabais : seulement si le calcul local concorde avec le total confirmé par le serveur
+ const same=snap.grand!=null&&total!=null&&snap.grand===total;
+ $('[data-done-ship-row]').hidden=!same;
+ if(same)$('[data-done-ship]').textContent=snap.shipping?money(snap.shipping):'Gratuite';
+ $('[data-done-discount-row]').hidden=!(same&&snap.percent);
+ if(same&&snap.percent){$('[data-done-discount-label]').textContent='Rabais ensemble / −'+snap.percent+' %';$('[data-done-discount-value]').textContent='−'+money(snap.discount)}
+ const help=$('[data-done-help]'),mail=$('[data-done-mail]');
+ const contact=validEmail(config.ordersEmail)?config.ordersEmail:'';
+ if(help&&mail){help.hidden=!contact;if(contact){mail.href='mailto:'+contact;mail.textContent=contact}}
+ flow.hidden=true;box.hidden=false;
+ document.title='Commande reçue '+num+' — 1608';
+ if(fresh){
+  try{window.dispatchEvent(new Event('1608:purchase'))}catch(_){}
+  window.scrollTo(0,0);
+  const h=$('#done-title');if(h){try{h.focus({preventScroll:true})}catch(_){}}
+ }
+}
+function hideConfirmation(){
+ const box=$('[data-confirmation]'),flow=$('[data-checkout-flow]');
+ if(!box||!flow)return;
+ clearDone();currentDone=null;box.hidden=true;flow.hidden=false;
+ document.title='Passage en caisse — 1608';render();window.scrollTo(0,0);
 }
 
 function save(){
@@ -122,6 +178,7 @@ const FIELD_RULES={
  email:{label:'courriel',test:v=>/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v)&&!/\.\./.test(v),msg:'Entrez un courriel valide, par exemple prenom@exemple.ca.'},
  street:{label:'adresse',test:v=>v.length>=5&&/\d/.test(v),msg:'Entrez votre adresse complète avec le numéro civique.'},
  city:{label:'ville',test:v=>v.length>=2,msg:'Entrez votre ville.'},
+ phone:{label:'téléphone',test:v=>{const d=v.replace(/\D/g,'');return /^[0-9+().\-\s]{7,30}$/.test(v)&&d.length>=10&&d.length<=15},msg:'Entrez un numéro de téléphone valide (10 chiffres), par exemple 418 555-0100.'},
  postal:{label:'code postal',test:v=>/^[A-Z]\d[A-Z][ -]?\d[A-Z]\d$/i.test(v.replace(/\s+/g,'')),msg:'Entrez un code postal canadien valide, par exemple G5L 1A1.'}
 };
 function fieldError(input,message){
@@ -134,7 +191,7 @@ function fieldError(input,message){
  }
 }
 function getContact(){
- const ids=['name','email',...(apiUrl?['street']:[]),'city','postal'];
+ const ids=['name','email',...(apiUrl?['street','phone']:[]),'city','postal'];
  const values={};let first=null;
  for(const id of ids){
   const input=document.getElementById('manual-'+id);if(!input)continue;
@@ -145,8 +202,7 @@ function getContact(){
   if(msg&&!first)first=input;
  }
  if(first){first.focus();first.scrollIntoView({block:'center',behavior:'smooth'});return null}
- const phone=($('#manual-phone')||{}).value||'';
- return {name:values.name,email:values.email.toLowerCase(),city:values.city,postal:values.postal.toUpperCase(),phone:phone.trim(),street:values.street||''};
+ return {name:values.name,email:values.email.toLowerCase(),city:values.city,postal:values.postal.toUpperCase(),phone:values.phone||'',street:values.street||''};
 }
 async function submitToApi(contact){
  const btn=$('[data-pay-button]'),st=$('[data-pay-status]');
@@ -158,7 +214,9 @@ async function submitToApi(contact){
  if(!res.ok&&!res.final){await new Promise(r=>setTimeout(r,2500));res=await sendOrder(entry)}
  if(res.ok){
   writePending(readPending().filter(x=>x.idem!==entry.idem));
-  saveLast(res.id,contact.email);cart=[];save();render();showConfirmation(res);return;
+  saveLast(res.id,contact.email);
+  const d={id:res.id,total:res.total,items:cart.map(i=>({id:i.id,size:i.size,qty:i.qty}))};
+  cart=[];save();render();saveDone(d);showConfirmation(d,true);return;
  }
  if(res.final){writePending(readPending().filter(x=>x.idem!==entry.idem));btn.disabled=false;st.textContent='Commande refusée : '+res.error+' Vérifiez vos informations.';return}
  btn.disabled=false;
@@ -215,9 +273,10 @@ function copyText(text,button){
 }
 document.addEventListener('DOMContentLoaded',()=>{
  showRecipient();render();
+ {const prev=readDone();if(prev&&cart.length===0)showConfirmation(prev,false)}
  document.querySelectorAll('.manual-fields input').forEach(i=>{i.addEventListener('input',()=>{if(i.getAttribute('aria-invalid'))fieldError(i,'')});});
  const reveal=()=>{document.querySelectorAll('[data-api-only]').forEach(e=>e.hidden=!apiUrl);document.querySelectorAll('[data-mail-only]').forEach(e=>e.hidden=!!apiUrl)};reveal();
- const retry=()=>flushPending().then(d=>{if(d.length&&$('[data-pay-status]'))showConfirmation(d[d.length-1])});
+ const retry=()=>flushPending().then(d=>{if(d.length&&$('[data-confirmation]')){const x=d[d.length-1];saveDone(x);showConfirmation(x,true)}});
  retry();window.addEventListener('online',retry);setInterval(()=>{if(readPending().length)retry()},30000);
  document.addEventListener('click',event=>{
   const q=event.target.closest('[data-cqty]');
@@ -229,6 +288,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   const remove=event.target.closest('[data-cremove]');
   if(remove){cart.splice(Number(remove.dataset.cremove),1);save();render();return}
   if(event.target.closest('[data-pay-button]')){prepareRequest();return}
+  const cn=event.target.closest('[data-copy-done-number]');
+  if(cn&&currentDone){copyText(String(currentDone.id),cn);return}
+  const ce=event.target.closest('[data-copy-done-email]');
+  if(ce){copyText(config.interacEmail,ce);return}
+  if(event.target.closest('[data-done-new]')){hideConfirmation();return}
   const address=event.target.closest('[data-copy-interac]');
   if(address&&canRequest){copyText(config.interacEmail,address);return}
   if(event.target.closest('[data-open-draft]')){const d=$('[data-manual-draft]');d.hidden=false;copyText($('[data-order-summary]').value,event.target.closest('[data-open-draft]'));return}

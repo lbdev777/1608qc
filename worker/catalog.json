@@ -1,6 +1,7 @@
 {
  "jamais-noir": {
   "name": "JAMAIS DEUX SANS TROIS 1608",
+  "variant": "NOIR / À LA PROCHAINE",
   "price": 8900,
   "sizes": [
    "S",
@@ -12,6 +13,7 @@
  },
  "jamais-bleu": {
   "name": "JAMAIS DEUX SANS TROIS 1608",
+  "variant": "BLEU ROYAL / À LA PROCHAINE",
   "price": 8900,
   "sizes": [
    "S",
@@ -23,6 +25,7 @@
  },
  "jamais-brun": {
   "name": "JAMAIS DEUX SANS TROIS 1608",
+  "variant": "BRUN / À LA PROCHAINE",
   "price": 8900,
   "sizes": [
    "S",
@@ -34,6 +37,7 @@
  },
  "jamais-vert": {
   "name": "JAMAIS DEUX SANS TROIS 1608",
+  "variant": "VERT FORÊT / À LA PROCHAINE",
   "price": 8900,
   "sizes": [
    "S",
@@ -45,6 +49,7 @@
  },
  "jamais-prune": {
   "name": "JAMAIS DEUX SANS TROIS 1608",
+  "variant": "PRUNE / À LA PROCHAINE",
   "price": 8900,
   "sizes": [
    "S",
@@ -56,6 +61,7 @@
  },
  "chasse-noir": {
   "name": "CHASSE-GALERIE 1608",
+  "variant": "NOIR / 31 DÉC · MINUIT",
   "price": 8900,
   "sizes": [
    "S",
@@ -67,6 +73,7 @@
  },
  "chasse-brun": {
   "name": "CHASSE-GALERIE 1608",
+  "variant": "BRUN / 31 DÉC · MINUIT",
   "price": 8900,
   "sizes": [
    "S",
@@ -78,6 +85,7 @@
  },
  "chasse-vert": {
   "name": "CHASSE-GALERIE 1608",
+  "variant": "VERT FORÊT / 31 DÉC · MINUIT",
   "price": 8900,
   "sizes": [
    "S",
@@ -89,6 +97,7 @@
  },
  "tournee-noir": {
   "name": "TOURNÉE 1608",
+  "variant": "NOIR / ÉDITION 2026",
   "price": 8900,
   "sizes": [
    "S",
@@ -100,6 +109,7 @@
  },
  "tournee-brun": {
   "name": "TOURNÉE 1608",
+  "variant": "BRUN / ÉDITION 2026",
   "price": 8900,
   "sizes": [
    "S",
@@ -111,6 +121,7 @@
  },
  "tournee-vert": {
   "name": "TOURNÉE 1608",
+  "variant": "VERT FORÊT / ÉDITION 2026",
   "price": 8900,
   "sizes": [
    "S",
@@ -122,6 +133,7 @@
  },
  "orbite-noir": {
   "name": "ORBITE 1608",
+  "variant": "NOIR / QC·CA",
   "price": 8900,
   "sizes": [
    "S",
@@ -132,6 +144,7 @@
  },
  "terrain-camo": {
   "name": "TERRAIN 1608",
+  "variant": "CAMOUFLAGE FORÊT",
   "price": 8900,
   "sizes": [
    "S",
@@ -143,6 +156,7 @@
  },
  "horizon-noir": {
   "name": "HORIZON 1608",
+  "variant": "NOIR INTÉGRAL",
   "price": 6900,
   "sizes": [
    "S",
@@ -154,6 +168,7 @@
  },
  "signature-brode": {
   "name": "SIGNATURE 1608",
+  "variant": "BRODERIE / NOIR",
   "price": 6900,
   "sizes": [
    "S",
@@ -165,6 +180,7 @@
  },
  "contraste-marine": {
   "name": "CONTRASTE 1608",
+  "variant": "MARINE / IVOIRE",
   "price": 8900,
   "sizes": [
    "S",
@@ -176,6 +192,7 @@
  },
  "archive-denim": {
   "name": "ARCHIVE 1608",
+  "variant": "DENIM DÉLAVÉ",
   "price": 6900,
   "sizes": [
    "S",
@@ -187,6 +204,7 @@
  },
  "heritage-noir": {
   "name": "HÉRITAGE 1608",
+  "variant": "NOIR / GRAPHISME",
   "price": 9900,
   "sizes": [
    "S",
@@ -198,6 +216,7 @@
  },
  "uniforme-zip": {
   "name": "UNIFORME ZIP 1608",
+  "variant": "NOIR DÉLAVÉ / SIGNATURE",
   "price": 8900,
   "sizes": [
    "S",
@@ -209,6 +228,7 @@
  },
  "uniforme-jogger": {
   "name": "UNIFORME JOGGER 1608",
+  "variant": "NOIR / SIGNATURE",
   "price": 6900,
   "sizes": [
    "S",

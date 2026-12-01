@@ -24,13 +24,13 @@ const tables = () => db.prepare("SELECT name FROM sqlite_master WHERE type='tabl
 const before = tables();
 await ok('XSS : <script> dans nom/note → stocké, échappé dans Telegram', async () => {
   const x = '<script>alert(1)</script><img src=x onerror=alert(2)>';
-  const r = await post(good({ customer: { name: x, email: 'a@b.ca', phone: '', street: x, city: x, postal: 'G5L1A1', note: x } }));
+  const r = await post(good({ customer: { name: x, email: 'a@b.ca', phone: '418 555-0100', street: x, city: x, postal: 'G5L1A1', note: x } }));
   assert.equal(r.status, 201); await Promise.all(waits);
   const t = sent[sent.length - 1].text; assert.ok(!t.includes('<script>') && !t.includes('<img'), 'balise brute dans Telegram'); assert.ok(t.includes('&lt;script&gt;'));
 });
 await ok('SQL injection : DROP TABLE dans nom, note, numéro de suivi', async () => {
   const x = "Robert'); DROP TABLE orders;--";
-  const r = await post(good({ customer: { name: x, email: 'a@b.ca', phone: '', street: x, city: x, postal: 'G5L1A1', note: x } })); assert.equal(r.status, 201);
+  const r = await post(good({ customer: { name: x, email: 'a@b.ca', phone: '418 555-0100', street: x, city: x, postal: 'G5L1A1', note: x } })); assert.equal(r.status, 201);
   for (const number of ["3001' OR '1'='1", "3001; DROP TABLE orders", "1 UNION SELECT * FROM orders"]) {
     const s = await W.default.fetch(new Request('https://api/api/order-status', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://1608qc.com', 'cf-connecting-ip': '9.9.9.9' }, body: JSON.stringify({ email: "x'@y.ca", number }) }), env, ctx);
     assert.ok([400, 404, 429].includes(s.status), 'statut ' + s.status);

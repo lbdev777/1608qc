@@ -95,4 +95,49 @@ await ok('suivi : mauvais courriel ou numéro inconnu → 404 identique', async 
 await ok('suivi : limite de 10 essais / 10 min', async () => {
   let last; for (let i = 0; i < 12; i++) last = (await look('x@test.ca', '3001', '8.8.8.8')).status; assert.equal(last, 429);
 });
+
+/* ---------- téléphone obligatoire + alerte Telegram complète ---------- */
+const fullEnv = { ...env, NOTIFY_DETAILS: 'full' };
+const UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148';
+const postFull = (b, h = {}, e = fullEnv, cf) => { const r = new Request('https://api/api/orders', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://1608qc.com', 'cf-connecting-ip': '5.5.5.' + (h.n || 1), 'user-agent': UA_IPHONE, ...h }, body: JSON.stringify(b) }); if (cf) Object.defineProperty(r, 'cf', { value: cf }); return W.default.fetch(r, e, ctx); };
+await ok('téléphone obligatoire : absent, trop court ou invalide → 400 clair', async () => {
+  for (const phone of ['', '   ', '123', '418-555', 'abcdefghij', '4185550100'.slice(0, 9)]) {
+    const r = await postFull(good({ customer: { ...good().customer, phone } }), { n: 21 }); assert.equal(r.status, 400, 'phone=' + JSON.stringify(phone));
+    assert.match((await r.json()).error, /Téléphone/);
+  }
+});
+await ok('téléphone : formats courants acceptés (418 555-0100, (418) 555-0100, +1 418-555-0100)', async () => {
+  let k = 30; for (const phone of ['418 555-0100', '(418) 555-0100', '+1 418-555-0100', '4185550100']) { const r = await postFull(good({ customer: { ...good().customer, phone } }), { n: k++ }); assert.equal(r.status, 201, phone); } await Promise.all(waits);
+});
+await ok('alerte complète : articles+couleur+taille, montants, client, tél., adresse, carte, contexte', async () => {
+  await Promise.all(waits); const before = sent.length; const b = good({ items: [{ id: ids[0], size: cat[ids[0]].sizes[1] || cat[ids[0]].sizes[0], qty: 2 }] });
+  b.customer = { name: 'Marie-Ève Côté', email: 'marie.eve@exemple.ca', phone: '(418) 555-0199', street: '74 rue du Juan, app. 3', city: 'Rimouski', postal: 'g5l 1t5', note: 'Sonner deux fois' };
+  const r = await postFull(b, { n: 50, origin: 'https://lbdev777.github.io' }, { ...fullEnv, ALLOWED_ORIGINS: 'https://1608qc.com,https://lbdev777.github.io' }, { city: 'Rimouski', regionCode: 'QC', country: 'CA' });
+  assert.equal(r.status, 201); const j = await r.json(); await Promise.all(waits);
+  const m = sent[sent.length - 1]; assert.equal(sent.length, before + 1); const t = m.text; if (process.env.SHOW_MSG) console.log('\n----- ALERTE TELEGRAM (exemple) -----\n' + t.replace(/<[^>]+>/g, '') + '\n-------------------------------------\n');
+  const must = ['NOUVELLE COMMANDE #' + j.id, cat[ids[0]].name, cat[ids[0]].variant, 'Taille', '× 2', 'Sous-total', 'Livraison', 'TOTAL À RECEVOIR', 'Marie-Ève Côté', 'marie.eve@exemple.ca', '(418) 555-0199', '74 rue du Juan, app. 3', 'Rimouski (QC) G5L 1T5', 'google.com/maps/search', 'Sonner deux fois', 'produit-' + ids[0] + '.html', 'nouveau (1re commande)', 'Téléphone · Rimouski, QC, CA', 'aperçu de test', 'À encaisser', '#' + j.id];
+  for (const x of must) assert.ok(t.includes(x), 'manque : ' + x);
+  assert.ok(t.length < 4096); assert.equal(m.parse_mode, 'HTML'); assert.ok(m.reply_markup.inline_keyboard[0][0].url);
+});
+await ok('alerte : 2e commande avec le même courriel signalée', async () => {
+  const mk2 = () => { const b = good(); b.customer = { ...b.customer, email: 'recurrent@exemple.ca' }; return b; };
+  await postFull(mk2(), { n: 61 }); await Promise.all(waits); await postFull(mk2(), { n: 62 }); await Promise.all(waits);
+  const t = sent[sent.length - 1].text; assert.ok(t.includes('2e commande avec ce courriel'), t.slice(-260));
+});
+await ok('alerte : 20 articles différents restent sous la limite Telegram (4096) et gardent le total', async () => {
+  const items = ids.slice(0, 20).map(id => ({ id, size: cat[id].sizes[0], qty: 1 }));
+  const r = await postFull(good({ items }), { n: 71 }); assert.equal(r.status, 201); await Promise.all(waits);
+  const t = sent[sent.length - 1].text; assert.ok(t.length < 4096, 'longueur ' + t.length); assert.ok(t.includes('TOTAL À RECEVOIR') && t.includes('CLIENT'));
+});
+await ok('mode minimal inchangé : aucune coordonnée dans l’alerte', async () => {
+  const r = await post(good({ customer: { ...good().customer, email: 'secret@exemple.ca', street: '99 rue Secrète' } }), { 'cf-connecting-ip': '7.7.7.7' }); assert.equal(r.status, 201); await Promise.all(waits);
+  const t = sent[sent.length - 1].text; assert.ok(!t.includes('secret@exemple.ca') && !t.includes('Secrète') && !t.includes('555-0100'));
+});
+await ok('rappel d’une heure : nom, courriel et téléphone pour relancer le client', async () => {
+  const r = await postFull(good({ customer: { ...good().customer, name: 'Paul Relance', phone: '514 555-0123' } }), { n: 81 }); const j = await r.json(); await Promise.all(waits);
+  db.prepare('UPDATE orders SET created_at=?, reminded_at=NULL WHERE id=?').run(new Date(Date.now() - 2 * 3600e3).toISOString(), j.id);
+  const before = sent.length; await W.default.scheduled({ cron: '* * * * *' }, fullEnv, ctx); await Promise.all(waits);
+  const rem = sent.slice(before).map(x => x.text).find(x => x.includes('#' + j.id) && x.includes('⏰'));
+  assert.ok(rem, 'rappel absent'); assert.ok(rem.includes('Paul Relance') && rem.includes('514 555-0123') && rem.includes('jean@test.ca'), rem);
+});
 console.log(n, 'tests réussis');

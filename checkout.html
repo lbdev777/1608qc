@@ -11,7 +11,7 @@
 <script>document.documentElement.classList.add("qc-js")</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/checkout.css?v=easy-1">
+<link rel="stylesheet" href="assets/checkout.css?v=easy-2">
 <link rel="stylesheet" href="assets/qc-polish.css?v=edition-02">
 <link rel="stylesheet" href="assets/legal.css?v=1">
 <link rel="stylesheet" href="assets/hm-shop.css?v=hm-1">
@@ -19,7 +19,7 @@
 <script src="assets/catalog.js" defer></script>
 <script src="assets/site.js?v=edition-02" defer></script>
 <script src="assets/payment-config.js" defer></script>
-<script src="assets/checkout.js?v=edition-02" defer></script>
+<script src="assets/checkout.js?v=edition-03" defer></script>
 <script src="assets/qc-polish.js?v=edition-02" defer></script>
 <script src="assets/festive.js?v=1" defer></script>
 </head>
@@ -28,6 +28,43 @@
 <main id="main" class="checkout-main">
  <div class="container">
   <nav class="breadcrumbs" aria-label="Fil d'Ariane"><a href="index.html">ACCUEIL</a><span>/</span><a href="index.html#collection">COLLECTION</a><span>/</span><span>CAISSE</span></nav>
+  <section class="checkout-done" data-confirmation hidden aria-labelledby="done-title">
+   <div class="checkout-intro"><div><span class="eyebrow">1608 / COMMANDE REÇUE ✓</span><h1 class="display" id="done-title" tabindex="-1">COMMANDE REÇUE.</h1><p>Merci! Votre commande est bien enregistrée chez 1608. Il reste une seule étape pour la confirmer : votre virement Interac.</p></div></div>
+   <div class="done-layout">
+    <div class="done-main">
+     <div class="done-number"><span>NUMÉRO DE COMMANDE</span><strong data-done-number>#</strong><button type="button" class="manual-copy" data-copy-done-number>Copier le numéro</button></div>
+     <section class="done-block" aria-labelledby="done-pay-title"><h2 id="done-pay-title">VOTRE VIREMENT INTERAC</h2>
+      <ol class="after-steps done-steps">
+       <li><span>Ouvrez l’application de votre banque et choisissez <b>Virement Interac</b>.</span></li>
+       <li><span>Envoyez <b data-done-total>le total</b> à <b class="done-email" data-done-email>…</b></span> <button type="button" class="manual-copy" data-copy-done-email>Copier</button></li>
+       <li><span>Dans le message du virement, inscrivez le numéro <b data-done-number-inline>#</b>.</span></li>
+      </ol>
+      <p class="done-note">Votre commande est confirmée dès que nous recevons le virement.</p>
+     </section>
+     <section class="done-block" aria-labelledby="done-trust-title"><h2 id="done-trust-title">BON À SAVOIR</h2>
+      <ul class="done-trust">
+       <li><b>Aucun paiement n’est pris sur ce site.</b> Pas de carte, pas de mot de passe : vous payez directement depuis votre banque.</li>
+       <li><b>Votre commande est enregistrée sous <span data-done-number-inline>#</span>.</b> Elle est préparée dès la réception du virement. Une commande non payée est annulée.</li>
+       <li><b>Fabrication à la demande :</b> 1 à 3 jours, puis livraison de 9 à 14 jours. Détails dans nos <a href="conditions-de-vente.html" target="_blank" rel="noopener">conditions de vente</a>.</li>
+      </ul>
+      <details class="why-interac"><summary>Pourquoi un virement Interac ?</summary><ul>
+       <li><b>Vos données bancaires restent chez vous.</b> Aucun numéro de carte n’est demandé ni conservé sur ce site : vous payez depuis l’application de votre banque.</li>
+       <li><b>Un moyen de paiement que vous connaissez déjà.</b> Le virement Interac est utilisé partout au Canada et se fait en quelques clics depuis votre téléphone.</li>
+       <li><b>Chaque paiement est validé par nous.</b> Nous vérifions la réception de votre virement avant de lancer la fabrication de votre pièce.</li>
+      </ul></details>
+     </section>
+    </div>
+    <aside class="checkout-summary done-recap" aria-labelledby="done-recap-title">
+     <span class="eyebrow">1608 / VOTRE COMMANDE</span><h2 id="done-recap-title">RÉCAPITULATIF</h2><div class="summary-lines" data-done-lines></div>
+     <div class="summary-row summary-discount" data-done-discount-row hidden><span data-done-discount-label>Rabais ensemble</span><b data-done-discount-value></b></div>
+     <div class="summary-row" data-done-ship-row hidden><span>Livraison</span><b data-done-ship></b></div>
+     <div class="summary-final"><span>TOTAL À VIRER</span><b data-done-total-big></b></div>
+    </aside>
+   </div>
+   <div class="done-actions"><a class="button dark" href="commande.html">SUIVRE MA COMMANDE <span aria-hidden="true">→</span></a><a class="button" href="index.html#collection">RETOUR À LA COLLECTION</a></div>
+   <p class="done-help">Gardez ce numéro : une capture d’écran suffit. <span data-done-help>Une question ? <a data-done-mail href="#"></a>.</span> <button type="button" class="done-new" data-done-new>Passer une nouvelle commande</button></p>
+  </section>
+  <div data-checkout-flow>
   <div class="checkout-intro"><div><span class="eyebrow">1608 / PASSAGE EN CAISSE</span><h1 class="display">PRESQUE FINI.</h1><p>4 champs, 1 bouton. Vous payez ensuite par virement Interac.</p></div></div>
     <div class="checkout-layout">
    <div class="checkout-left">
@@ -38,17 +75,22 @@
         <label>Nom complet <input id="manual-name" lang="fr" autocomplete="name" maxlength="100" placeholder="Prénom et nom" required></label>
         <label>Courriel <input id="manual-email" lang="fr" type="email" autocomplete="email" maxlength="150" placeholder="vous@exemple.ca" required></label>
         <label data-api-only hidden>Adresse (rue, appartement) <input id="manual-street" lang="fr" autocomplete="street-address" maxlength="120" placeholder="123 rue Exemple, app. 4"></label>
-        <label data-api-only hidden>Téléphone (facultatif) <input id="manual-phone" lang="fr" type="tel" autocomplete="tel" maxlength="30" placeholder="418 555-0100"></label>
+        <label data-api-only hidden>Téléphone <input id="manual-phone" lang="fr" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="418 555-0100" required></label>
         <label>Ville <input id="manual-city" lang="fr" autocomplete="address-level2" maxlength="90" placeholder="Votre ville" required></label>
         <label>Code postal <input id="manual-postal" lang="fr" autocomplete="postal-code" maxlength="12" placeholder="A1A 1A1" required></label>
         <input id="manual-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       </div>
-      <p class="manual-helper" data-api-only hidden>Vos coordonnées sont transmises par connexion chiffrée (HTTPS) à notre serveur sécurisé, stockées chiffrées, et utilisées uniquement pour traiter votre commande.</p>
+      <p class="manual-helper" data-api-only hidden>Votre numéro de téléphone sert à vous joindre au sujet de la livraison, par exemple si le livreur ne trouve pas votre adresse. Vos coordonnées sont transmises par connexion chiffrée (HTTPS) à notre serveur sécurisé, stockées chiffrées, et utilisées uniquement pour traiter votre commande.</p>
       <p class="manual-helper" data-mail-only>Votre adresse de livraison vous sera demandée dans notre réponse.</p>
     </section>
     <section class="checkout-section checkout-after" aria-labelledby="payment-title"><div class="checkout-section-head"><span>03</span><h2 id="payment-title">ET ENSUITE ?</h2></div>
-      <ol class="after-steps"><li><b>Vous commandez</b> : le total est affiché à la caisse et votre commande reçoit un numéro.</li><li><b>Vous payez par Interac</b> le total, tout de suite, à <span data-interac-address>…</span> <button type="button" class="manual-copy" data-copy-interac disabled>Copier</button></li><li><b>Commande confirmée dès réception du virement.</b> On la prépare et on l'expédie.</li></ol>
+      <ol class="after-steps"><li><span><b>Vous commandez</b> : le total est affiché à la caisse et votre commande reçoit un numéro.</span></li><li><span><b>Vous payez par Interac</b> le total, tout de suite, à <span data-interac-address>…</span></span> <button type="button" class="manual-copy" data-copy-interac disabled>Copier</button></li><li><span><b>Commande confirmée dès réception du virement.</b> On la prépare et on l'expédie.</span></li></ol>
       <p class="payment-trust-note">Pas de carte, pas de mot de passe : seulement un virement Interac.</p>
+      <details class="why-interac"><summary>Pourquoi un virement Interac ?</summary><ul>
+       <li><b>Vos données bancaires restent chez vous.</b> Aucun numéro de carte n’est demandé ni conservé sur ce site : vous payez depuis l’application de votre banque.</li>
+       <li><b>Un moyen de paiement que vous connaissez déjà.</b> Le virement Interac est utilisé partout au Canada et se fait en quelques clics depuis votre téléphone.</li>
+       <li><b>Chaque paiement est validé par nous.</b> Nous vérifions la réception de votre virement avant de lancer la fabrication de votre pièce.</li>
+      </ul></details>
     </section>
    </div>
    <aside class="checkout-summary" aria-labelledby="summary-heading">
@@ -67,6 +109,7 @@
     <div class="mail-help" data-mail-help hidden><a data-gmail-link target="_blank" rel="noopener">Ouvrir dans Gmail ↗</a><button type="button" data-open-draft>Copier le message</button></div>
     <a class="checkout-back" href="index.html#collection">← Retour à la collection</a>
    </aside>
+  </div>
   </div>
  </div>
 </main>
