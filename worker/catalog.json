@@ -1,4 +1,59 @@
 {
+ "jamais-noir": {
+  "name": "JAMAIS DEUX SANS TROIS 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "jamais-bleu": {
+  "name": "JAMAIS DEUX SANS TROIS 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "jamais-brun": {
+  "name": "JAMAIS DEUX SANS TROIS 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "jamais-vert": {
+  "name": "JAMAIS DEUX SANS TROIS 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "jamais-prune": {
+  "name": "JAMAIS DEUX SANS TROIS 1608",
+  "price": 8900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
  "chasse-noir": {
   "name": "CHASSE-GALERIE 1608",
   "price": 8900,

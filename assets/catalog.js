@@ -1,6 +1,46 @@
 /* 1608 — catalogue vivant. Prix en cents CAD, visuels des produits fournis par la marque. */
 window.STORE_PRODUCTS = Object.freeze([
   {
+    id:'jamais-noir', name:'JAMAIS DEUX SANS TROIS 1608', variant:'NOIR / À LA PROCHAINE', category:'hoodies',
+    price:8900, fit:'COUPE OVERSIZE', material:'MOLLETON',
+    photos:['assets/jamais-noir-avant.webp','assets/jamais-noir-dos.webp'],
+    description:"Devant, la signature « Mille Six Cent Huit » en script. Au dos, « jamais deux sans trois » en lettres gothiques : 1980 et 1995 barrés, une ligne laissée vide, puis « à la prochaine ».",
+    features:['Hoodie noir coupe oversize en molleton','Signature « Mille Six Cent Huit » en script sur la poitrine','Dos « jamais deux sans trois » : 1980 et 1995 barrés, une ligne vide, « à la prochaine »','Poche kangourou','Imprimé devant et dos'],
+    ref:'R00286', sizes:['S','M','L','XL','2XL'], isNew:true, swatch:'#171717', tint:'#dfe2e6'
+  },
+  {
+    id:'jamais-bleu', name:'JAMAIS DEUX SANS TROIS 1608', variant:'BLEU ROYAL / À LA PROCHAINE', category:'hoodies',
+    price:8900, fit:'COUPE OVERSIZE', material:'MOLLETON',
+    photos:['assets/jamais-bleu-avant.webp','assets/jamais-bleu-dos.webp'],
+    description:"Devant, la signature « Mille Six Cent Huit » en script. Au dos, « jamais deux sans trois » en lettres gothiques : 1980 et 1995 barrés, une ligne laissée vide, puis « à la prochaine ».",
+    features:['Hoodie bleu royal coupe oversize en molleton','Signature « Mille Six Cent Huit » en script sur la poitrine','Dos « jamais deux sans trois » : 1980 et 1995 barrés, une ligne vide, « à la prochaine »','Poche kangourou','Imprimé devant et dos'],
+    ref:'R00286', sizes:['S','M','L','XL','2XL'], isNew:true, swatch:'#3b54c7', tint:'#d6def7'
+  },
+  {
+    id:'jamais-brun', name:'JAMAIS DEUX SANS TROIS 1608', variant:'BRUN / À LA PROCHAINE', category:'hoodies',
+    price:8900, fit:'COUPE OVERSIZE', material:'MOLLETON',
+    photos:['assets/jamais-brun-avant.webp','assets/jamais-brun-dos.webp'],
+    description:"Devant, la signature « Mille Six Cent Huit » en script. Au dos, « jamais deux sans trois » en lettres gothiques : 1980 et 1995 barrés, une ligne laissée vide, puis « à la prochaine ».",
+    features:['Hoodie brun coupe oversize en molleton','Signature « Mille Six Cent Huit » en script sur la poitrine','Dos « jamais deux sans trois » : 1980 et 1995 barrés, une ligne vide, « à la prochaine »','Poche kangourou','Imprimé devant et dos'],
+    ref:'R00286', sizes:['S','M','L','XL','2XL'], isNew:true, swatch:'#584028', tint:'#e6d8c6'
+  },
+  {
+    id:'jamais-vert', name:'JAMAIS DEUX SANS TROIS 1608', variant:'VERT FORÊT / À LA PROCHAINE', category:'hoodies',
+    price:8900, fit:'COUPE OVERSIZE', material:'MOLLETON',
+    photos:['assets/jamais-vert-avant.webp','assets/jamais-vert-dos.webp'],
+    description:"Devant, la signature « Mille Six Cent Huit » en script. Au dos, « jamais deux sans trois » en lettres gothiques : 1980 et 1995 barrés, une ligne laissée vide, puis « à la prochaine ».",
+    features:['Hoodie vert forêt coupe oversize en molleton','Signature « Mille Six Cent Huit » en script sur la poitrine','Dos « jamais deux sans trois » : 1980 et 1995 barrés, une ligne vide, « à la prochaine »','Poche kangourou','Imprimé devant et dos'],
+    ref:'R00286', sizes:['S','M','L','XL','2XL'], isNew:true, swatch:'#326650', tint:'#d3e3d9'
+  },
+  {
+    id:'jamais-prune', name:'JAMAIS DEUX SANS TROIS 1608', variant:'PRUNE / À LA PROCHAINE', category:'hoodies',
+    price:8900, fit:'COUPE OVERSIZE', material:'MOLLETON',
+    photos:['assets/jamais-prune-avant.webp','assets/jamais-prune-dos.webp'],
+    description:"Devant, la signature « Mille Six Cent Huit » en script. Au dos, « jamais deux sans trois » en lettres gothiques : 1980 et 1995 barrés, une ligne laissée vide, puis « à la prochaine ».",
+    features:['Hoodie prune coupe oversize en molleton','Signature « Mille Six Cent Huit » en script sur la poitrine','Dos « jamais deux sans trois » : 1980 et 1995 barrés, une ligne vide, « à la prochaine »','Poche kangourou','Imprimé devant et dos'],
+    ref:'R00286', sizes:['S','M','L','XL','2XL'], isNew:true, swatch:'#512e40', tint:'#ecdbe3'
+  },
+  {
     id:'chasse-noir', name:'CHASSE-GALERIE 1608', variant:'NOIR / 31 DÉC · MINUIT', category:'hoodies',
     price:8900, fit:'COUPE BOXY', material:'MOLLETON',
     photos:['assets/chasse-noir-avant.webp','assets/chasse-noir-dos.webp'],
