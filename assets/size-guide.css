@@ -37,3 +37,75 @@
 .sizeguide-foot button:hover{background:#37523a}
 body[data-product-id="signature-brode"] [data-guide-open]{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:650px){.sizeguide-modal{width:calc(100% - 16px);max-height:calc(100dvh - 20px)}.sizeguide-head{padding:24px 19px 17px}.sizeguide-head h2{font-size:34px}.sizeguide-body{padding:0 19px 22px}.sizeguide-bottom{grid-template-columns:1fr;gap:22px}.sizeguide-figure{max-width:360px;width:100%;margin:0 auto}.sizeguide-foot{align-items:stretch;flex-direction:column}.sizeguide-foot button{width:100%}}
+
+/* Trouve ta taille */
+.sg-views{display:grid;grid-template-columns:1fr 1fr;margin:22px 0 4px;border:1px solid #19241b}
+.sg-views button{background:#fbfbf8;border:0;padding:13px 8px;font-size:11px;font-weight:800;letter-spacing:.1em;color:#556254;cursor:pointer}
+.sg-views button[aria-selected="true"]{background:#19241b;color:#fff}
+.sf{max-width:620px;margin:0 auto;padding:22px 0 6px}
+.sf-steps{list-style:none;display:flex;justify-content:center;align-items:center;margin:0 0 24px;padding:0}
+.sf-steps li{display:flex;align-items:center}
+.sf-steps li+li::before{content:"";width:clamp(26px,9vw,60px);height:2px;background:#d3d9cf}
+.sf-steps li.is-done+li::before,.sf-steps li.is-on::before{background:#19241b}
+.sf-steps span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #d3d9cf;font-size:13px;font-weight:800;color:#8a948a;background:#fff}
+.sf-steps .is-on span,.sf-steps .is-done span{background:#19241b;border-color:#19241b;color:#fff}
+.sf-step h3{font:900 clamp(24px,4vw,32px)/1 Impact,"Arial Narrow",Arial,sans-serif;text-align:center;margin:0 0 22px;letter-spacing:.01em}
+.sf-step h3 em{font:600 14px Arial,sans-serif;color:#758a76;font-style:normal}
+.sf-split{display:grid;grid-template-columns:110px 1fr;gap:clamp(14px,4vw,30px);align-items:end}
+.sf-figure{width:auto;height:190px;display:block;margin:0 auto;transition:height .25s ease}
+.sf-fields{display:grid;gap:14px}
+.sf-field{border:1px solid #dbe1d7;background:#fff;padding:14px 16px 10px}
+.sf-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.sf-row label{font-weight:800;font-size:15px}
+.sf-row output{background:#eef1eb;padding:6px 12px;border-radius:20px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.sf-field input[type=range]{width:100%;accent-color:#19241b;height:28px;margin:0}
+.sf-scale{display:flex;justify-content:space-between;font-size:11px;color:#7d877c}
+.sf-units{display:flex;gap:6px;justify-content:flex-end}
+.sf-units button{border:1px solid #cbd2c8;background:#fff;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.sf-units button[aria-pressed="true"]{background:#19241b;color:#fff;border-color:#19241b}
+.sf-next{display:block;width:100%;margin-top:20px;background:#111;color:#fff;border:0;padding:17px;font-size:13px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+.sf-next:hover{background:#29442e}
+.sf-nav{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:end}
+.sf-nav .sf-next{margin-top:20px}
+.sf-back{background:none;border:1px solid #cbd2c8;padding:16px 14px;font-size:12px;font-weight:800;letter-spacing:.08em;cursor:pointer;color:#3d473d}
+.sf-nav-end{grid-template-columns:1fr;justify-items:center;margin-top:4px}
+.sf-nav-end .sf-back{border:0;text-decoration:underline;padding:12px}
+.sf-prefs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sf-pref input{position:absolute;opacity:0;pointer-events:none}
+.sf-pref-card{display:grid;justify-items:center;text-align:center;gap:6px;border:2px solid #dbe1d7;background:#fff;padding:18px 10px 16px;cursor:pointer;height:100%;box-sizing:border-box}
+.sf-pref-card svg{width:58px;height:50px;fill:#c9cfc6}
+.sf-pref-card strong{font-size:13px}
+.sf-pref-card small{font-size:11px;color:#6d776c;line-height:1.4}
+.sf-pref input:checked+.sf-pref-card{border-color:#19241b;box-shadow:inset 0 0 0 1px #19241b}
+.sf-pref input:checked+.sf-pref-card svg{fill:#19241b}
+.sf-pref input:focus-visible+.sf-pref-card{outline:2px solid #29442e;outline-offset:2px}
+.sf-help{text-align:center;font-size:13px;color:#576257;line-height:1.6;margin:-8px auto 18px;max-width:440px}
+.sf-chest{display:flex;align-items:center;gap:10px;max-width:260px;margin:0 auto;border:1px solid #19241b;background:#fff;padding:4px 16px}
+.sf-chest input{flex:1;min-width:0;border:0;font-size:22px;font-weight:700;padding:10px 0;background:transparent;outline:0}
+.sf-chest span{font-weight:700;color:#556254}
+.sf-error{color:#a3261c;font-size:12px;text-align:center;min-height:16px;margin:8px 0 0}
+.sf-skip{display:block;margin:14px auto 0;background:none;border:0;text-decoration:underline;font-size:13px;color:#3d473d;cursor:pointer;padding:6px}
+.sf-result{text-align:center;outline:0}
+.sf-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;color:#758a76;margin:0 0 4px}
+.sf-step h3.sf-big{font-size:clamp(84px,18vw,120px);margin:0 0 12px}
+.sf-why{font-size:14px;line-height:1.6;color:#2f3a30;max-width:500px;margin:0 auto 10px}
+.sf-note{font-size:13px;background:#f4efe2;border-left:3px solid #b3261e;text-align:left;padding:10px 12px;margin:0 auto 10px;max-width:500px;line-height:1.5}
+.sf-compare{display:grid;gap:6px;margin:18px 0 0;text-align:left}
+.sf-bar{display:grid;grid-template-columns:42px 1fr 92px;gap:10px;align-items:center;background:#fff;border:1px solid #dbe1d7;padding:9px 12px;cursor:pointer;font:inherit;color:inherit}
+.sf-bar b{font-size:14px}
+.sf-track{height:8px;background:#e9eee7;border-radius:4px;overflow:hidden}
+.sf-track i{display:block;height:100%;background:#9fb09d;border-radius:4px}
+.sf-bar em{font-style:normal;font-size:12px;color:#5c675c;text-align:right}
+.sf-bar.is-pick{border:2px solid #19241b;padding:8px 11px}
+.sf-bar.is-pick .sf-track i{background:#19241b}
+.sf-bar.is-pick em{color:#19241b;font-weight:800}
+.sf-fine{font-size:11px;color:#7d877c;line-height:1.55;margin:10px auto 0;max-width:480px}
+@media(max-width:560px){
+ .sf-split{grid-template-columns:76px 1fr}
+ .sf-figure{max-height:220px}
+ .sf-prefs{grid-template-columns:1fr}
+ .sf-pref-card{grid-template-columns:56px 1fr;justify-items:start;text-align:left;column-gap:12px;row-gap:2px;padding:12px 14px}
+ .sf-pref-card svg{grid-row:1 / span 2;width:48px;height:42px}
+ .sf-bar{grid-template-columns:34px 1fr 84px}
+}
+@media(prefers-reduced-motion:reduce){.sf-figure{transition:none}}
