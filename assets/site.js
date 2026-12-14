@@ -21,7 +21,7 @@ const productStories={
 productStories['uniforme-zip']={title:'LE ZIP. LA SIGNATURE.',copy:'Un effet délavé, une signature manuscrite et un grand 1608 au dos. Combine-le au jogger coordonné pour faire le look complet.'};
 productStories['uniforme-jogger']={title:'LA SILHOUETTE COMPLÈTE.',copy:'Une jambe ample, une signature discrète et les bons détails. Le jogger vient compléter le zip UNIFORME 1608.'};
 productStories['chasse-noir']=productStories['chasse-brun']=productStories['chasse-vert']={title:'PAS DE SACRES. PAS DE CLOCHERS.',copy:'La chasse-galerie, version 1608 : un canot, des clochers, des sapins, le 31 décembre à minuit. Signature 1608 devant, la légende dans le dos.'};
-productStories['jamais-noir']=productStories['jamais-bleu']=productStories['jamais-brun']=productStories['jamais-vert']=productStories['jamais-prune']={title:'JAMAIS DEUX SANS TROIS.',copy:'1980. 1995. Une ligne laissée vide. Une signature discrète devant, et au dos la phrase qu’on connaît, en lettres gothiques. À la prochaine.'};
+productStories['jamais-noir']=productStories['jamais-bleu']=productStories['jamais-brun']=productStories['jamais-vert']=productStories['jamais-prune']={title:'JAMAIS DEUX SANS TROIS.',copy:'1980. 1995. Deux cases cochées. La troisième attend.'};
 productStories['tournee-noir']=productStories['tournee-brun']=productStories['tournee-vert']={title:'LA TOURNÉE DES FÊTES.',copy:'Une signature 1608 devant. Derrière, la tournée du temps des fêtes : chez ma tante, chez grand-maman, les restes, le sous-sol de mon oncle et le divan.'};
 let cart=[];
 try {
