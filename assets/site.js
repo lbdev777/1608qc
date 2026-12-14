@@ -35,30 +35,31 @@ const iconSearch='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.9" 
 const iconBag='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>';
 const iconMenu='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
 function header(){
+const fs=currency(window.STORE_FREE_SHIPPING_FROM||15000).replace(/[,.]00/,''),fl=currency(window.STORE_SHIPPING_FLAT||1499);
 return `<a class="skip-link" href="#main">Aller au contenu</a>
-<div class="hm-bar" role="region" aria-label="Informations"><span>Commandes ouvertes · paiement par virement Interac</span><span>Livraison 14,99 $ · gratuite dès 150 $</span><span>Aucune taxe de vente ajoutée</span><span>Imaginé au Québec</span></div>
-<header class="site-header"><div class="header-inner">
-<a class="wordmark" href="index.html" aria-label="1608, accueil"><span class="wordmark-number">1608</span><span class="wordmark-sub">MILLE-SIX-CENT-HUIT</span></a>
-<nav class="nav-main" aria-label="Navigation"><a href="index.html#collection">Tout voir</a><a href="index.html?cat=hoodies#collection">Cotons ouatés</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a></nav>
+<div class="rl-bar" role="region" aria-label="Informations"><span>Livraison ${fl} · gratuite dès ${fs}</span><span>Paiement par virement Interac</span><span>Aucune taxe ajoutée</span></div>
+<header class="site-header rl-header"><div class="header-inner">
+<a class="rl-logo" href="index.html" aria-label="1608, accueil"><img src="assets/logo-1608-neige.svg" alt="" width="148" height="30"><span>mille-six-cent-huit</span></a>
+<nav class="nav-main" aria-label="Navigation"><a href="index.html#collection">Collection</a><a href="index.html?cat=hoodies#collection">Hoodies</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="commande.html">Suivre ma commande</a></nav>
 <div class="header-actions">
 <button class="header-icon" type="button" data-search-open aria-label="Rechercher">${iconSearch}</button>
 <button class="header-icon" type="button" data-cart-open aria-label="Ouvrir le panier">${iconBag}<span class="bag-count" data-cart-count hidden>0</span></button>
 <button class="header-icon menu-button" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false">${iconMenu}</button>
 </div></div>
 <nav class="mobile-nav" data-mobile-nav hidden aria-label="Menu mobile">
-<a href="index.html#collection">Tout voir</a><a href="index.html?cat=hoodies#collection">Cotons ouatés</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#l-uniforme">L'uniforme</a>
-<a href="index.html#notre-histoire">La marque</a><a href="index.html#questions">Infos</a>
+<a href="index.html#collection">Collection</a><a href="index.html?cat=hoodies#collection">Hoodies</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="commande.html">Suivre ma commande</a>
 </nav></header>`;
 }
 function footer(){
-return `<footer class="site-footer ed-footer">
-<div class="fx-hills" aria-hidden="true"></div>
-<div class="ed-footer-main">
-<div><a class="ed-footer-logo" href="index.html" aria-label="1608, retour à l'accueil">1608.</a><p>Mille-Six-Cent-Huit<br>Une marque indépendante du Québec.</p></div>
-<nav aria-label="Pied de page"><a href="index.html#collection">Collection</a><a href="index.html#l-uniforme">L'uniforme</a><a href="index.html#notre-histoire">La marque</a><a href="index.html#questions">Informations</a><a href="commande.html">Suivre ma commande</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d'utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
+const mail=(window.STORE_MANUAL_PAYMENT&&window.STORE_MANUAL_PAYMENT.ordersEmail)||'paiementsmillesixcenthuit@gmail.com';
+return `<footer class="site-footer rl-footer">
+<div class="rl-footer-main">
+<div class="rl-footer-brand"><img src="assets/logo-1608-neige.svg" alt="1608" width="180" height="36"><p class="rl-footer-line">on reste.</p><p>Mille-Six-Cent-Huit. Une marque indépendante du Québec, en français.</p></div>
+<nav aria-label="Boutique"><h2>Boutique</h2><a href="index.html#collection">Collection</a><a href="index.html?cat=hoodies#collection">Hoodies</a><a href="index.html#manifeste">Manifeste</a><a href="commande.html">Suivre ma commande</a></nav>
+<nav aria-label="Aide"><h2>Aide</h2><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d'utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
+<div><h2>Nous joindre</h2><p><a class="rl-mail" href="mailto:${mail}">${mail}</a></p><p>Réponse en français, habituellement en moins de 48 h.</p></div>
 </div>
-<div class="fx-greet">Joyeuses fêtes de la part de 1608.<span>Couvrez-vous. Prenez soin de vous.</span></div>
-<div class="ed-footer-bottom"><span>© 2026 1608QC. Tous droits réservés. <a href="conditions.html#propriete-intellectuelle" style="text-decoration:underline">Propriété intellectuelle</a></span><span>QUÉBEC, CANADA</span><span>Paiement par virement Interac</span></div></footer>`;
+<div class="rl-footer-bottom"><span>© 2027 1608QC. Tous droits réservés.</span><a href="conditions.html#propriete-intellectuelle">Propriété intellectuelle</a><span>Québec</span></div></footer>`;
 }
 function wishList(){try{return JSON.parse(localStorage.getItem('1608-wish')||'[]')}catch(_){return []}}
 function saveWish(list){try{localStorage.setItem('1608-wish',JSON.stringify(list))}catch(_){}}
@@ -119,7 +120,7 @@ function applyVariant(art,v){
 }
 function promoTile(cells){
  const rem=(4-cells%4)%4,m=cells%2?1:2;if(!rem)return '';const fs=Math.round(window.STORE_FREE_SHIPPING_FROM/100)+' $';
- return `<div class="promo-tile${rem===1?' is-narrow':''}" style="--span:${rem};--m:${m}"><svg class="promo-gift" viewBox="0 0 120 122" aria-hidden="true"><rect x="14" y="54" width="92" height="64" rx="4" fill="#b3261e"/><rect x="6" y="38" width="108" height="22" rx="4" fill="#b3261e"/><rect x="6" y="38" width="108" height="22" rx="4" fill="#000" opacity=".14"/><rect x="52" y="38" width="16" height="80" fill="#e8b64c"/><path d="M60 38C40 10 14 22 34 38ZM60 38C80 10 106 22 86 38Z" fill="#e8b64c"/><circle cx="60" cy="38" r="8" fill="#e8b64c"/></svg><div><b>Livraison gratuite dès ${fs}</b><span>Dès ${fs} d’articles, le transport est pour nous. Sinon ${currency(window.STORE_SHIPPING_FLAT)} par commande, peu importe le nombre d’articles.</span></div></div>`;
+ return `<div class="promo-tile rl-promo${rem===1?' is-narrow':''}" style="--span:${rem};--m:${m}"><div><b>Livraison gratuite dès ${fs}</b><span>Sinon ${currency(window.STORE_SHIPPING_FLAT)} par commande, peu importe le nombre d’articles. Paiement par virement Interac, aucune taxe ajoutée.</span><a href="index.html#infos">Comment ça marche ↗</a></div></div>`;
 }
 function mountShell(){
 const h=$('[data-site-header]'),f=$('[data-site-footer]');if(h)h.innerHTML=header();if(f)f.innerHTML=footer();
@@ -128,7 +129,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-heading">
  <div class="drawer-head"><h2 id="cart-heading">Votre panier <span data-drawer-count></span></h2><button type="button" data-overlay-close aria-label="Fermer le panier">×</button></div>
  <div class="drawer-body" data-cart-lines></div>
- <div class="drawer-footer"><div class="gift-meter" data-gift-meter><div class="gm-track"><i></i></div><svg class="gm-gift" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="18" width="28" height="18" rx="2" fill="currentColor"/><rect x="18" y="18" width="4" height="18" fill="#e8b64c"/><g class="lid"><rect x="4" y="12" width="32" height="8" rx="2" fill="currentColor"/><rect x="4" y="12" width="32" height="8" rx="2" fill="#000" opacity=".15"/><rect x="18" y="12" width="4" height="8" fill="#e8b64c"/><path d="M20 12C14 3 6 7 12 12ZM20 12C26 3 34 7 28 12Z" fill="#e8b64c"/></g><g class="spark" fill="#e8b64c"><path d="M33 4l1.2 3 3 1.2-3 1.2L33 12.4l-1.2-3-3-1.2 3-1.2z"/><circle cx="6" cy="6" r="1.6"/></g></svg></div><div class="drawer-subtotal"><span>ARTICLES</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>RABAIS ENSEMBLE</span><b data-cart-discount>−0 $</b></div><div class="drawer-promo" data-cart-ship-row><span>LIVRAISON</span><b data-cart-shipping>—</b></div><div class="drawer-total"><span>TOTAL</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Voir le récapitulatif <span class="button-arrow">↗</span></button><p class="drawer-ship" data-cart-ship-note></p></div>
+ <div class="drawer-footer"><div class="gift-meter" data-gift-meter><div class="gm-track"><i></i></div></div><div class="drawer-subtotal"><span>ARTICLES</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>RABAIS ENSEMBLE</span><b data-cart-discount>−0 $</b></div><div class="drawer-promo" data-cart-ship-row><span>LIVRAISON</span><b data-cart-shipping>—</b></div><div class="drawer-total"><span>TOTAL</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Voir le récapitulatif <span class="button-arrow">↗</span></button><p class="drawer-ship" data-cart-ship-note></p></div>
 </aside>
 <div class="search-panel" data-search-panel role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recherche de produits"><div class="search-head"><input type="search" data-search-input placeholder="Rechercher une pièce…" aria-label="Rechercher une pièce" autocomplete="off"><button type="button" data-overlay-close aria-label="Fermer la recherche">×</button></div><div class="search-results" data-search-results></div></div>
 <div class="toast" data-toast role="status" aria-live="polite"></div>`);
@@ -274,8 +275,8 @@ function renderProductOffer(p){
    <div class="outfit-details">
     <h2>LE LOOK<br>COMPLET.</h2>
     <span class="outfit-items">UNIFORME ZIP + UNIFORME JOGGER</span>
-    <div class="outfit-prices"><del>${currency(pricing.subtotal)}</del><strong>${currency(pricing.total)}</strong></div>
-    <span class="outfit-savings">ÉCONOMISE ${currency(pricing.discount)} SUR LES DEUX PIÈCES</span>
+    <div class="outfit-prices">${pricing.discount>0?`<del>${currency(pricing.subtotal)}</del>`:''}<strong>${currency(pricing.total)}</strong></div>
+    ${pricing.discount>0?`<span class="outfit-savings">ÉCONOMISE ${currency(pricing.discount)} SUR LES DEUX PIÈCES</span>`:'<span class="outfit-savings">LES DEUX PIÈCES EN UN CLIC</span>'}
    </div>
   </div>
   <div class="outfit-controls">
@@ -287,7 +288,7 @@ function renderProductOffer(p){
    <button class="outfit-add" type="button" data-add-outfit>AJOUTER L'ENSEMBLE <span aria-hidden="true">↗</span></button>
   </div>
   <p class="outfit-error" role="status" data-outfit-error></p>
-  <div class="outfit-foot"><span>1 DE CHAQUE · TAILLES AU CHOIX · AVANT TAXES ET LIVRAISON</span>
+  <div class="outfit-foot"><span>1 DE CHAQUE · TAILLES AU CHOIX · AUCUNE TAXE AJOUTÉE</span>
     <a href="${productUrl(matching.id)}">VOIR LE ${pairName} <span aria-hidden="true">↗</span></a>
   </div>
  </section>`;
