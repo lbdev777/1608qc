@@ -158,3 +158,4 @@ html,body{overflow-x:clip}
 .ship-card-row b{font:700 15px/1.2 var(--text)}
 .ship-card p{margin:0;font:400 14px/1.5 var(--text);color:#2d3035}
 .mobile-buy{background:var(--nuit);color:#fff}
+.rl-footer-flag{display:block;width:60px;height:auto;margin:0 0 16px;box-shadow:0 0 0 1.5px rgba(255,255,255,.8)}

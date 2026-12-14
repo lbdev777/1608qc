@@ -121,3 +121,32 @@
  .rl-info-grid article{padding:22px}
  .rl-dl div{grid-template-columns:96px 1fr}
 }
+
+/* Fierté québécoise */
+.rl-hero{background:var(--bleu)}
+.rl-hero .rl-kicker{color:rgba(255,255,255,.85)}
+.rl-hero .rl-lead{color:rgba(255,255,255,.9)}
+.rl-hero .rl-btn.ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.rl-flag{display:block;width:96px;height:auto;margin:0 0 26px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.rl-vitrine{width:min(100% - 48px,1400px);margin:auto;padding:clamp(56px,7vw,96px) 0 0}
+.rl-vit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rl-vit-grid a{display:block;position:relative;background:#fff;overflow:hidden}
+.rl-vit-grid img{display:block;width:100%!important;height:auto!important;aspect-ratio:1/1;object-fit:contain;transition:transform .5s var(--ease)}
+.rl-vit-grid a:hover img{transform:scale(1.04)}
+.rl-vit-grid span{position:absolute;left:12px;bottom:12px;background:var(--nuit);color:#fff;font:700 13px/1 var(--text);padding:9px 12px}
+.rl-band{margin-top:clamp(56px,7vw,96px);background:var(--bleu);color:#fff;display:flex;align-items:center;justify-content:center;gap:clamp(18px,3vw,40px);padding:clamp(34px,5vw,60px) 24px;text-align:left}
+.rl-band img{width:clamp(84px,9vw,150px);height:auto;box-shadow:0 0 0 2px #fff}
+.rl-band p{margin:0;font:400 clamp(24px,3.4vw,48px)/1.08 var(--display);letter-spacing:-.015em;max-width:16em}
+.rl-retired{width:min(100% - 48px,760px);margin:auto;padding:clamp(70px,10vw,140px) 0}
+.rl-retired h1{font:400 clamp(34px,5vw,60px)/1.02 var(--display);margin:0 0 20px;text-transform:none}
+.rl-retired p{font:400 18px/1.6 var(--text);margin:0 0 28px}
+.rl-btn.dark{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+.rl-btn.dark:hover{background:var(--bleu);border-color:var(--bleu)}
+.rl-btn.line{background:transparent;color:var(--nuit);border-color:var(--nuit)}
+@media (max-width:800px){
+ .rl-vitrine{width:calc(100% - 32px)}
+ .rl-vit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .rl-vit-grid span{font-size:12px;left:8px;bottom:8px;padding:7px 9px}
+ .rl-band{flex-direction:column;text-align:center}
+ .rl-flag{width:72px;margin-bottom:20px}
+}

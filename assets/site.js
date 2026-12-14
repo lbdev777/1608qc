@@ -40,21 +40,21 @@ return `<a class="skip-link" href="#main">Aller au contenu</a>
 <div class="rl-bar" role="region" aria-label="Informations"><span>Livraison ${fl} · gratuite dès ${fs}</span><span>Paiement par virement Interac</span><span>Aucune taxe ajoutée</span></div>
 <header class="site-header rl-header"><div class="header-inner">
 <a class="rl-logo" href="index.html" aria-label="1608, accueil"><img src="assets/logo-1608-neige.svg" alt="" width="148" height="30"><span>mille-six-cent-huit</span></a>
-<nav class="nav-main" aria-label="Navigation"><a href="index.html#collection">Collection</a><a href="index.html?cat=hoodies#collection">Hoodies</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="commande.html">Suivre ma commande</a></nav>
+<nav class="nav-main" aria-label="Navigation"><a href="index.html?cat=quebec#collection">Collection Québec</a><a href="index.html#collection">Toutes les pièces</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="commande.html">Suivre ma commande</a></nav>
 <div class="header-actions">
 <button class="header-icon" type="button" data-search-open aria-label="Rechercher">${iconSearch}</button>
 <button class="header-icon" type="button" data-cart-open aria-label="Ouvrir le panier">${iconBag}<span class="bag-count" data-cart-count hidden>0</span></button>
 <button class="header-icon menu-button" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false">${iconMenu}</button>
 </div></div>
 <nav class="mobile-nav" data-mobile-nav hidden aria-label="Menu mobile">
-<a href="index.html#collection">Collection</a><a href="index.html?cat=hoodies#collection">Hoodies</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="commande.html">Suivre ma commande</a>
+<a href="index.html?cat=quebec#collection">Collection Québec</a><a href="index.html#collection">Toutes les pièces</a><a href="index.html?cat=hoodies#collection">Hoodies</a><a href="index.html?cat=denim#collection">Denim</a><a href="index.html?cat=pants#collection">Pantalons</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="commande.html">Suivre ma commande</a>
 </nav></header>`;
 }
 function footer(){
 const mail=(window.STORE_MANUAL_PAYMENT&&window.STORE_MANUAL_PAYMENT.ordersEmail)||'paiementsmillesixcenthuit@gmail.com';
 return `<footer class="site-footer rl-footer">
 <div class="rl-footer-main">
-<div class="rl-footer-brand"><img src="assets/logo-1608-neige.svg" alt="1608" width="180" height="36"><p class="rl-footer-line">on reste.</p><p>Mille-Six-Cent-Huit. Une marque indépendante du Québec, en français.</p></div>
+<div class="rl-footer-brand"><img src="assets/logo-1608-neige.svg" alt="1608" width="180" height="36"><p class="rl-footer-line">on reste.</p><img class="rl-footer-flag" src="assets/drapeau-qc.svg" alt="Drapeau du Québec" width="60" height="40"><p>Mille-Six-Cent-Huit. Une marque indépendante du Québec, en français. Je me souviens.</p></div>
 <nav aria-label="Boutique"><h2>Boutique</h2><a href="index.html#collection">Collection</a><a href="index.html?cat=hoodies#collection">Hoodies</a><a href="index.html#manifeste">Manifeste</a><a href="commande.html">Suivre ma commande</a></nav>
 <nav aria-label="Aide"><h2>Aide</h2><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d'utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
 <div><h2>Nous joindre</h2><p><a class="rl-mail" href="mailto:${mail}">${mail}</a></p><p>Réponse en français, habituellement en moins de 48 h.</p></div>
@@ -86,7 +86,7 @@ const TINTS=['#f4e6d2','#f6dfe0','#dcebe0','#dde8f0','#f4ecd2'];
 const colorKey=v=>String(v.variant||'').split(' / ')[0].trim();
 const cap=t=>t.charAt(0)+t.slice(1).toLowerCase();
 const groupOf=p=>P.filter(x=>x.name===p.name);
-const isNew=p=>/^(tournee|chasse|jamais)-/.test(p.id);
+const isNew=p=>!!p.isNew&&/^qc-/.test(p.id);
 const quickSizesHtml=v=>`<span class="quick-title">Ajout rapide · taille</span><div class="quick-sizes">${v.sizes.map(z=>`<button type="button" data-quick-size="${v.id}:${z}" aria-label="Ajouter ${v.name} en taille ${z} au panier">${z}</button>`).join('')}</div>`;
 function shopCard(p,i){
  const g=groupOf(p),multi=g.length>1,liked=wishList().includes(p.id),ck=colorKey(p);
@@ -209,9 +209,9 @@ const grid=$('[data-product-grid]');if(!grid)return;
 const count=$('[data-collection-count]');const modelCount=l=>new Set(l.map(p=>p.name)).size;if(count)count.textContent=String(modelCount(P)).padStart(2,'0')+' MODÈLES';
 const state={cat:'all',sort:'default',sizes:[]};
 const params=new URLSearchParams(location.search);
-if(['hoodies','denim','pants','wish'].includes(params.get('cat')))state.cat=params.get('cat');
+if(['quebec','hoodies','denim','pants','wish'].includes(params.get('cat')))state.cat=params.get('cat');
 function visible(){
- let list=P.filter(p=>state.cat==='all'||(state.cat==='wish'?wishList().includes(p.id):p.category===state.cat));
+ let list=P.filter(p=>state.cat==='all'||(state.cat==='wish'?wishList().includes(p.id):state.cat==='quebec'?!!p.qc:p.category===state.cat));
  if(state.sizes.length)list=list.filter(p=>state.sizes.some(z=>p.sizes.includes(z)));
  if(state.sort==='asc')list=[...list].sort((x,y)=>x.price-y.price);
  if(state.sort==='desc')list=[...list].sort((x,y)=>y.price-x.price);
@@ -348,7 +348,7 @@ target.innerHTML=`
       <details><summary>LIVRAISON ET RETOURS</summary><p><strong>VENTE FINALE.</strong> Aucun retour ni échange pour changement d’avis ou erreur de taille. Les garanties légales et les droits applicables aux articles défectueux ou non conformes restent en vigueur. Les frais et délais de livraison seront communiqués avant tout paiement.</p></details>
     </div>
   </div></div></div>`;
-const story=productStories[p.id] || {title:'UNE PIÈCE. UNE SIGNATURE.',copy:p.description};
+const story=productStories[p.id] || p.story || {title:'UNE PIÈCE. UNE SIGNATURE.',copy:p.description};
 const next=P[(P.indexOf(p)+1)%P.length];
 target.insertAdjacentHTML('beforeend',`
 <section class="product-editorial" aria-labelledby="editorial-title">
