@@ -35,92 +35,56 @@ const iconSearch='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.9" 
 const iconBag='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 13H5L4 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>';
 const iconMenu='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>';
 function header(){
-const fs=currency(window.STORE_FREE_SHIPPING_FROM||15000).replace(/[,.]00/,''),fl=currency(window.STORE_SHIPPING_FLAT||1499);
+const links='<a href="index.html#boutique">Boutique</a><a href="index.html?cat=numeros#boutique">Les numéros</a><a href="index.html?cat=quebec#boutique">Collection Québec</a><a href="commande.html">Suivre ma commande</a>';
 return `<a class="skip-link" href="#main">Aller au contenu</a>
-<div class="rl-bar" role="region" aria-label="Informations"><span>Livraison incluse partout au Canada</span><span>Paiement par virement Interac</span><span>Aucune taxe ajoutée</span></div>
-<header class="site-header rl-header"><div class="header-inner">
-<a class="rl-logo" href="index.html" aria-label="1608, accueil"><img src="assets/logo-1608-neige.svg" alt="" width="148" height="30"><span>mille-six-cent-huit</span></a>
-<nav class="nav-main" aria-label="Navigation"><a href="index.html?cat=numeros#collection">Les numéros</a><a href="index.html#collection">Toutes les pièces</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="commande.html">Suivre ma commande</a></nav>
-<div class="header-actions">
-<button class="header-icon" type="button" data-search-open aria-label="Rechercher">${iconSearch}</button>
-<button class="header-icon" type="button" data-cart-open aria-label="Ouvrir le panier">${iconBag}<span class="bag-count" data-cart-count hidden>0</span></button>
-<button class="header-icon menu-button" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false">${iconMenu}</button>
+<p class="b-bar">Livraison incluse partout au Canada</p>
+<header class="b-header"><div class="b-header-in">
+<button class="b-icon b-menu" type="button" data-menu-toggle aria-label="Ouvrir le menu" aria-expanded="false">${iconMenu}</button>
+<a class="b-logo" href="index.html" aria-label="1608, accueil"><img src="assets/logo-1608.svg" alt="1608" width="110" height="22"></a>
+<nav class="b-nav" aria-label="Navigation">${links}</nav>
+<div class="b-actions">
+<button class="b-icon" type="button" data-search-open aria-label="Rechercher">${iconSearch}</button>
+<button class="b-icon" type="button" data-cart-open aria-label="Ouvrir le panier">${iconBag}<span class="b-count" data-cart-count hidden>0</span></button>
 </div></div>
-<nav class="mobile-nav" data-mobile-nav hidden aria-label="Menu mobile">
-<a href="index.html?cat=numeros#collection">Les numéros</a><a href="index.html#collection">Toutes les pièces</a><a href="index.html#manifeste">Manifeste</a><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="commande.html">Suivre ma commande</a>
-</nav></header>`;
+<nav class="b-mobile-nav" data-mobile-nav hidden aria-label="Menu mobile">${links}<a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a></nav></header>`;
 }
 function footer(){
 const mail=(window.STORE_MANUAL_PAYMENT&&window.STORE_MANUAL_PAYMENT.ordersEmail)||'paiementsmillesixcenthuit@gmail.com';
-return `<footer class="site-footer rl-footer">
-<div class="rl-footer-main">
-<div class="rl-footer-brand"><img src="assets/logo-1608-neige.svg" alt="1608" width="180" height="36"><p class="rl-footer-line">À domicile depuis 1608.</p><img class="rl-footer-flag" src="assets/drapeau-qc.svg" alt="Drapeau du Québec" width="60" height="40"><p>Mille-Six-Cent-Huit. Une marque indépendante du Québec, en français. Je me souviens.</p></div>
-<nav aria-label="Boutique"><h2>Boutique</h2><a href="index.html#collection">Collection</a><a href="index.html#manifeste">Manifeste</a><a href="commande.html">Suivre ma commande</a></nav>
-<nav aria-label="Aide"><h2>Aide</h2><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d'utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
-<div><h2>Nous joindre</h2><p><a class="rl-mail" href="mailto:${mail}">${mail}</a></p><p>Réponse en français, habituellement en moins de 48 h.</p></div>
-</div>
-<div class="rl-footer-bottom"><span>© 2027 1608QC. Tous droits réservés.</span><a href="conditions.html#propriete-intellectuelle">Propriété intellectuelle</a><span>Québec</span></div></footer>`;
+return `<footer class="b-footer"><div class="b-footer-in">
+<div><img src="assets/logo-1608.svg" alt="1608" width="110" height="22"><p>Mille-Six-Cent-Huit. Marque indépendante du Québec.</p></div>
+<nav aria-label="Boutique"><h2>Boutique</h2><a href="index.html#boutique">Tous les hoodies</a><a href="index.html?cat=numeros#boutique">Les numéros</a><a href="index.html?cat=quebec#boutique">Collection Québec</a><a href="commande.html">Suivre ma commande</a></nav>
+<nav aria-label="Aide"><h2>Aide</h2><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d’utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
+<div><h2>Nous joindre</h2><p><a href="mailto:${mail}">${mail}</a></p><p>Réponse en français, habituellement en moins de 48 h.</p></div>
+</div><p class="b-copy">© 2026 1608 · Québec · <a href="conditions.html#propriete-intellectuelle">Propriété intellectuelle</a></p></footer>`;
 }
 function wishList(){try{return JSON.parse(localStorage.getItem('1608-wish')||'[]')}catch(_){return []}}
 function saveWish(list){try{localStorage.setItem('1608-wish',JSON.stringify(list))}catch(_){}}
 const iconHeart='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15 3.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.6C20.5 15 12 20.5 12 20.5Z"></path></svg>';
-function card(p){
-const liked=wishList().includes(p.id);
-return `<article class="product-card" data-category="${p.category}" data-id="${p.id}">
-<a class="card-link" href="${productUrl(p.id)}" aria-label="Découvrir ${p.name}, ${p.variant}, ${currency(p.price)}">
-<div class="product-visual">
-<img class="product-primary" src="${p.photos[0]}" alt="${p.name} — devant" loading="lazy" decoding="async" width="900" height="900">
-<img class="product-alt" src="${p.photos[1]}" alt="" loading="lazy" decoding="async" width="900" height="900"></div>
-<div class="card-copy"><div class="card-title"><h3>${p.name.replace(' 1608','')}</h3><b>${currency(p.price)}</b></div>
-<p class="card-sub">${p.variant.toLowerCase()}</p></div></a>
-<button class="wish" type="button" data-wish="${p.id}" aria-pressed="${liked}" aria-label="${liked?'Retirer des favoris':'Ajouter aux favoris'} : ${p.name}">${iconHeart}</button>
-<div class="quick" data-quick="${p.id}">
-<button class="quick-toggle" type="button" data-quick-toggle aria-expanded="false" aria-label="Ajout rapide : ${p.name}"><span aria-hidden="true">+</span></button>
-<div class="quick-panel" role="group" aria-label="Choisir une taille pour ${p.name}"><span class="quick-title">Ajout rapide · taille</span><div class="quick-sizes">${p.sizes.map(z=>`<button type="button" data-quick-size="${p.id}:${z}" aria-label="Ajouter ${p.name} en taille ${z} au panier">${z}</button>`).join('')}</div></div>
-</div></article>`;
-}
-/* ===== Grille boutique : une carte par modèle, couleurs au choix, style des fêtes ===== */
-const SWATCH={'NOIR':'#16161a','BRUN':'#4a2c22','VERT FORÊT':'#2c4a3e'};
-const TINT_COLOR={'NOIR':'#dfe3e8','BRUN':'#ecd8c2','VERT FORÊT':'#d3e3d7'};
-const TINTS=['#f4e6d2','#f6dfe0','#dcebe0','#dde8f0','#f4ecd2'];
 const colorKey=v=>String(v.variant||'').split(' / ')[0].trim();
 const cap=t=>t.charAt(0)+t.slice(1).toLowerCase();
 const groupOf=p=>P.filter(x=>x.name===p.name);
-const isNew=p=>!!p.launch;
-const quickSizesHtml=v=>`<span class="quick-title">Ajout rapide · taille</span><div class="quick-sizes">${v.sizes.map(z=>`<button type="button" data-quick-size="${v.id}:${z}" aria-label="Ajouter ${v.name} en taille ${z} au panier">${z}</button>`).join('')}</div>`;
-function shopCard(p,i){
- const g=groupOf(p),multi=g.length>1,liked=wishList().includes(p.id),ck=colorKey(p);
- const tint=multi?(p.tint||TINT_COLOR[ck]||TINTS[0]):TINTS[i%TINTS.length];
- const sub=String(p.variant||'').split(' / ');
- const sw=multi?`<div class="swatches" role="group" aria-label="Couleur de ${p.name}">${g.map(v=>`<button type="button" class="sw" data-swatch="${v.id}" aria-pressed="${v.id===p.id}" aria-label="${cap(colorKey(v))}" title="${cap(colorKey(v))}" style="--sw:${v.swatch||SWATCH[colorKey(v)]||'#999'}"></button>`).join('')}<span class="sw-name" data-sw-name>${cap(ck)}</span></div>`:'';
- return `<article class="product-card${multi?' is-feature':''}" data-category="${p.category}" data-id="${p.id}" data-group="${p.name}" style="--tint:${tint}">
-<a class="card-link" href="${productUrl(p.id)}" aria-label="Découvrir ${p.name}, ${p.variant}, ${currency(p.price)}">
-<div class="product-visual">${isNew(p)?'<span class="card-badge">NOUVEAU</span>':''}
-<img class="product-primary" src="${p.photos[0]}" alt="${p.name} — devant" loading="lazy" decoding="async" width="900" height="900">
-<img class="product-alt" src="${p.photos[1]}" alt="${multi?p.name+' — dos':''}" loading="lazy" decoding="async" width="900" height="900"></div>
-<div class="card-copy">${multi?`<span class="card-eyebrow" data-card-eyebrow>${sub[1]||''}</span>`:''}<div class="card-title"><h3>${p.name.replace(' 1608','')}</h3><b data-card-price>${currency(p.price)}</b></div>
-<p class="card-sub" data-card-sub>${multi?cap(String(p.fit||'')).replace('Coupe','Coupe')+' · '+cap(String(p.material||'')):p.variant.toLowerCase()}</p></div></a>${sw}
-<button class="wish" type="button" data-wish="${p.id}" aria-pressed="${liked}" aria-label="${liked?'Retirer des favoris':'Ajouter aux favoris'} : ${p.name}">${iconHeart}</button>
-<div class="quick" data-quick="${p.id}">
-<button class="quick-toggle" type="button" data-quick-toggle aria-expanded="false" aria-label="Ajout rapide : ${p.name}"><span aria-hidden="true">+</span></button>
-<div class="quick-panel" role="group" aria-label="Choisir une taille pour ${p.name}" data-quick-panel>${quickSizesHtml(p)}</div>
-</div></article>`;
+const shortName=p=>p.name.replace(' 1608','');
+const quickSizesHtml=v=>`<span>Ajouter au panier · taille</span><div>${v.sizes.map(z=>`<button type="button" data-quick-size="${v.id}:${z}" aria-label="Ajouter ${v.name} en taille ${z} au panier">${z}</button>`).join('')}</div>`;
+function shopCard(p){
+ const g=groupOf(p),liked=wishList().includes(p.id);
+ const sw=g.length>1?`<div class="b-sw" role="group" aria-label="Couleur de ${p.name}">${g.map(v=>`<button type="button" data-swatch="${v.id}" aria-pressed="${v.id===p.id}" aria-label="${cap(colorKey(v))}" title="${cap(colorKey(v))}" style="--sw:${v.swatch||'#999'}"></button>`).join('')}</div>`:'';
+ return `<article class="b-card" data-id="${p.id}">
+<div class="b-card-media"><a class="b-card-img" data-card-link href="${productUrl(p.id)}" tabindex="-1" aria-hidden="true">
+<img src="${p.photos[0]}" alt="" loading="lazy" decoding="async" width="900" height="900"><img class="b-card-alt" src="${p.photos[1]}" alt="" loading="lazy" decoding="async" width="900" height="900"></a>
+<button class="b-wish" type="button" data-wish="${p.id}" aria-pressed="${liked}" aria-label="${liked?'Retirer des favoris':'Ajouter aux favoris'} : ${p.name}">${iconHeart}</button>
+<div class="b-quick" data-quick="${p.id}"><button class="b-quick-toggle" type="button" data-quick-toggle aria-expanded="false" aria-label="Ajout rapide : ${p.name}">+</button>
+<div class="b-quick-panel" role="group" aria-label="Choisir une taille pour ${p.name}" data-quick-panel>${quickSizesHtml(p)}</div></div></div>
+<a class="b-card-text" data-card-link href="${productUrl(p.id)}"><h3>${shortName(p)}</h3><p data-card-price>${currency(p.price)}</p></a>${sw}</article>`;
 }
 function applyVariant(art,v){
- const liked=wishList().includes(v.id),ck=colorKey(v),sub=String(v.variant||'').split(' / ');
- art.dataset.id=v.id;art.style.setProperty('--tint',v.tint||TINT_COLOR[ck]||TINTS[0]);
- const a=art.querySelector('.card-link');a.href=productUrl(v.id);a.setAttribute('aria-label',`Découvrir ${v.name}, ${v.variant}, ${currency(v.price)}`);
- const im=art.querySelectorAll('.product-visual img');if(im[0])im[0].src=v.photos[0];if(im[1])im[1].src=v.photos[1];
+ const liked=wishList().includes(v.id);
+ art.dataset.id=v.id;
+ art.querySelectorAll('[data-card-link]').forEach(a=>{a.href=productUrl(v.id)});
+ const im=art.querySelectorAll('.b-card-img img');if(im[0])im[0].src=v.photos[0];if(im[1])im[1].src=v.photos[1];
  const pr=art.querySelector('[data-card-price]');if(pr)pr.textContent=currency(v.price);
- const ey=art.querySelector('[data-card-eyebrow]');if(ey)ey.textContent=sub[1]||'';
- const w=art.querySelector('.wish');if(w){w.dataset.wish=v.id;w.setAttribute('aria-pressed',String(liked));w.setAttribute('aria-label',(liked?'Retirer des favoris':'Ajouter aux favoris')+' : '+v.name)}
- const q=art.querySelector('.quick');if(q){q.dataset.quick=v.id;q.classList.remove('is-open');q.querySelector('[data-quick-toggle]')?.setAttribute('aria-expanded','false');const pn=q.querySelector('[data-quick-panel]');if(pn)pn.innerHTML=quickSizesHtml(v)}
+ const w=art.querySelector('.b-wish');if(w){w.dataset.wish=v.id;w.setAttribute('aria-pressed',String(liked));w.setAttribute('aria-label',(liked?'Retirer des favoris':'Ajouter aux favoris')+' : '+v.name)}
+ const q=art.querySelector('.b-quick');if(q){q.dataset.quick=v.id;q.classList.remove('is-open');q.querySelector('[data-quick-toggle]')?.setAttribute('aria-expanded','false');const pn=q.querySelector('[data-quick-panel]');if(pn)pn.innerHTML=quickSizesHtml(v)}
  art.querySelectorAll('[data-swatch]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.swatch===v.id)));
- const nm=art.querySelector('[data-sw-name]');if(nm)nm.textContent=cap(ck);
-}
-function promoTile(cells){
- const rem=(4-cells%4)%4,m=cells%2?1:2;if(!rem)return '';const fs=Math.round(window.STORE_FREE_SHIPPING_FROM/100)+' $';
- return `<div class="promo-tile rl-promo${rem===1?' is-narrow':''}" style="--span:${rem};--m:${m}"><div><b>Livraison incluse</b><span>Le prix affiché est le prix payé : livraison comprise partout au Canada, aucune taxe ajoutée.</span><a href="index.html#infos">Comment ça marche ↗</a></div></div>`;
 }
 function mountShell(){
 const h=$('[data-site-header]'),f=$('[data-site-footer]');if(h)h.innerHTML=header();if(f)f.innerHTML=footer();
@@ -129,7 +93,7 @@ document.body.insertAdjacentHTML('beforeend',`
 <aside class="drawer" data-cart-drawer role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-heading">
  <div class="drawer-head"><h2 id="cart-heading">Votre panier <span data-drawer-count></span></h2><button type="button" data-overlay-close aria-label="Fermer le panier">×</button></div>
  <div class="drawer-body" data-cart-lines></div>
- <div class="drawer-footer"><div class="gift-meter" data-gift-meter><div class="gm-track"><i></i></div></div><div class="drawer-subtotal"><span>ARTICLES</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>RABAIS ENSEMBLE</span><b data-cart-discount>−0 $</b></div><div class="drawer-promo" data-cart-ship-row><span>LIVRAISON</span><b data-cart-shipping>—</b></div><div class="drawer-total"><span>TOTAL</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Voir le récapitulatif <span class="button-arrow">↗</span></button><p class="drawer-ship" data-cart-ship-note></p></div>
+ <div class="drawer-footer"><div class="drawer-subtotal"><span>Articles</span><b data-cart-subtotal>0 $</b></div><div class="drawer-promo" data-cart-promo hidden><span data-cart-promo-label>Rabais</span><b data-cart-discount>−0 $</b></div><div class="drawer-promo" data-cart-ship-row><span>Livraison</span><b data-cart-shipping>—</b></div><div class="drawer-total"><span>Total</span><strong data-cart-total>0 $</strong></div><button class="button dark" type="button" data-checkout-info>Passer à la caisse</button><p class="drawer-ship" data-cart-ship-note></p></div>
 </aside>
 <div class="search-panel" data-search-panel role="dialog" aria-modal="true" aria-hidden="true" aria-label="Recherche de produits"><div class="search-head"><input type="search" data-search-input placeholder="Rechercher une pièce…" aria-label="Rechercher une pièce" autocomplete="off"><button type="button" data-overlay-close aria-label="Fermer la recherche">×</button></div><div class="search-results" data-search-results></div></div>
 <div class="toast" data-toast role="status" aria-live="polite"></div>`);
@@ -143,15 +107,15 @@ $$('[data-cart-count]').forEach(el=>{const n=cartCount();el.textContent=n;el.hid
 const n=$('[data-drawer-count]');if(n)n.textContent='('+cartCount()+')';
 const el=$('[data-cart-lines]');if(!el)return;
 $('[data-cart-total]').textContent=currency(pricing.grand);
-{const gm=$('[data-gift-meter]');if(gm){const ratio=cart.length?Math.min(1,pricing.total/window.STORE_FREE_SHIPPING_FROM):0;gm.style.setProperty('--gm',String(ratio));gm.classList.toggle('done',ratio>=1)}const sh=$('[data-cart-shipping]');if(sh)sh.textContent=cart.length?(pricing.shipping?currency(pricing.shipping):'Gratuite'):'—';const nt=$('[data-cart-ship-note]');if(nt){const left=window.STORE_FREE_SHIPPING_FROM-pricing.total;nt.textContent=!cart.length?'Livraison '+currency(window.STORE_SHIPPING_FLAT)+' · gratuite dès '+currency(window.STORE_FREE_SHIPPING_FROM)+'.':(pricing.shipping&&left>0?'Plus que '+currency(left)+' pour la livraison gratuite.':'Livraison gratuite sur cette commande.')}}
+{const gm=$('[data-gift-meter]');if(gm){const ratio=cart.length?Math.min(1,pricing.total/window.STORE_FREE_SHIPPING_FROM):0;gm.style.setProperty('--gm',String(ratio));gm.classList.toggle('done',ratio>=1)}const sh=$('[data-cart-shipping]');if(sh)sh.textContent=cart.length?(pricing.shipping?currency(pricing.shipping):'Incluse'):'—';const nt=$('[data-cart-ship-note]');if(nt)nt.textContent='Livraison incluse partout au Canada. Aucune taxe ajoutée.'}
 $('[data-cart-subtotal]').textContent=currency(pricing.subtotal);
 $('[data-cart-promo]').hidden=!pricing.percent;
-$('[data-cart-promo-label]').textContent='ENSEMBLE 1608 / −'+pricing.percent+' %';
+$('[data-cart-promo-label]').textContent='Rabais −'+pricing.percent+' %';
 $('[data-cart-discount]').textContent='−'+currency(pricing.discount);
 
-if(!cart.length){el.innerHTML='<div class="drawer-empty"><strong>Votre panier est vide.</strong><p>Explorez les pièces de la collection 1608.</p><a href="index.html#collection" class="button outline" data-overlay-close>Voir la collection ↗</a></div>';return;}
+if(!cart.length){el.innerHTML='<div class="drawer-empty"><strong>Votre panier est vide.</strong><a href="index.html#boutique" class="button outline" data-overlay-close>Voir la boutique</a></div>';return;}
 el.innerHTML=cart.map((line,i)=>{const p=productById(line.id);if(!p)return '';return `
-<div class="cart-line"><a href="${productUrl(p.id)}"><img src="${p.photos[0]}" alt="${p.name}"></a><div><a href="${productUrl(p.id)}"><h3>${p.name}</h3></a><p>${p.variant} · TAILLE ${line.size}</p><strong>${currency(p.price*line.qty)}</strong>
+<div class="cart-line"><a href="${productUrl(p.id)}"><img src="${p.photos[0]}" alt="${p.name}"></a><div><a href="${productUrl(p.id)}"><h3>${p.name}</h3></a><p>${cap(colorKey(p))} · taille ${line.size}</p><strong>${currency(p.price*line.qty)}</strong>
 <div class="cart-line-actions"><button type="button" data-cart-change="${i}:-1" aria-label="Diminuer la quantité">−</button><span>${line.qty}</span><button type="button" data-cart-change="${i}:1" aria-label="Augmenter la quantité">+</button><button type="button" class="cart-remove" data-cart-remove="${i}">Retirer</button></div></div></div>`;}).join('');
 }
 function toast(message){const el=$('[data-toast]');if(!el)return;el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
@@ -192,9 +156,9 @@ function addToCart(id,size,qty){
 function search(query){
 const el=$('[data-search-results]');if(!el)return;
 const q=(query||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-if(!q){el.innerHTML='<p class="upper" style="color:#777">RECHERCHEZ PAR NOM, STYLE OU MATIÈRE.</p>';return}
+if(!q){el.innerHTML='<p>Cherche un hoodie par son nom.</p>';return}
 const results=P.filter(p=>[p.name,p.variant,p.fit,p.material].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q));
-el.innerHTML=results.length?results.map(p=>`<a class="search-result" href="${productUrl(p.id)}"><img src="${p.photos[0]}" alt=""><span>${p.name}<small>${p.variant}</small></span><b>${currency(p.price)}</b></a>`).join(''):'<p>Aucune pièce trouvée.</p>';
+el.innerHTML=results.length?results.map(p=>`<a class="search-result" href="${productUrl(p.id)}"><img src="${p.photos[0]}" alt=""><span>${p.name}<small>${cap(colorKey(p))}</small></span><b>${currency(p.price)}</b></a>`).join(''):'<p>Aucune pièce trouvée.</p>';
 }
 function initHome(){
 const gallery=$('[data-campaign-gallery]');
@@ -206,12 +170,12 @@ if(gallery){
  }))).then(()=>{gallery.hidden=false}).catch(()=>{gallery.hidden=true});
 }
 const grid=$('[data-product-grid]');if(!grid)return;
-const count=$('[data-collection-count]');const modelCount=l=>new Set(l.map(p=>p.name)).size;if(count)count.textContent=String(modelCount(P)).padStart(2,'0')+' MODÈLES';
+const count=$('[data-collection-count]');const modelCount=l=>new Set(l.map(p=>p.name)).size;
 const state={cat:'all',sort:'default',sizes:[]};
 const params=new URLSearchParams(location.search);
-if(['numeros','wish'].includes(params.get('cat')))state.cat=params.get('cat');
+if(['numeros','quebec','wish'].includes(params.get('cat')))state.cat=params.get('cat');
 function visible(){
- let list=P.filter(p=>state.cat==='all'||(state.cat==='wish'?wishList().includes(p.id):state.cat==='numeros'?!!p.launch:p.category===state.cat));
+ let list=P.filter(p=>state.cat==='all'||(state.cat==='wish'?wishList().includes(p.id):state.cat==='numeros'?!!p.launch:state.cat==='quebec'?!p.launch:p.category===state.cat));
  if(state.sizes.length)list=list.filter(p=>state.sizes.some(z=>p.sizes.includes(z)));
  if(state.sort==='asc')list=[...list].sort((x,y)=>x.price-y.price);
  if(state.sort==='desc')list=[...list].sort((x,y)=>y.price-x.price);
@@ -220,9 +184,8 @@ function visible(){
 }
 function draw(){
  const list=visible();
- const nFeat=list.filter(p=>groupOf(p).length>1).length;
- grid.innerHTML=list.length?list.map(shopCard).join('')+(state.cat==='all'&&!state.sizes.length?promoTile(nFeat*2+(list.length-nFeat)):''):'<p class="grid-empty">'+(state.cat==='wish'?'Aucun favori pour l’instant. Touche le cœur sur une pièce pour la garder ici.':'Aucune pièce ne correspond à ces filtres.')+'</p>';
- if(count)count.textContent=String(list.length).padStart(2,'0')+(list.length>1?' MODÈLES':' MODÈLE');
+ grid.innerHTML=list.length?list.map(shopCard).join(''):'<p class="b-empty">'+(state.cat==='wish'?'Aucun favori pour l’instant. Touche le cœur sur un hoodie pour le garder ici.':'Aucun hoodie ne correspond à ces filtres.')+'</p>';
+ if(count)count.textContent=list.length+(list.length>1?' designs':' design');
  $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===state.cat)));
  $$('[data-size-filter]').forEach(b=>b.setAttribute('aria-pressed',String(state.sizes.includes(b.dataset.sizeFilter))));
  const w=$('[data-wish-count]');if(w)w.textContent=wishList().length?'('+wishList().length+')':'';
@@ -232,30 +195,33 @@ $$('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.cat=btn
 $$('[data-size-filter]').forEach(btn=>btn.addEventListener('click',()=>{const z=btn.dataset.sizeFilter;state.sizes=state.sizes.includes(z)?state.sizes.filter(x=>x!==z):[...state.sizes,z];draw()}));
 $('[data-sort]')?.addEventListener('change',e=>{state.sort=e.target.value;draw()});
 $('[data-clear-filters]')?.addEventListener('click',()=>{state.cat='all';state.sort='default';state.sizes=[];const so=$('[data-sort]');if(so)so.value='default';draw()});
+bindCards(grid,()=>{if(state.cat==='wish')draw()});
+}
+function bindCards(grid,onWish){
 grid.addEventListener('click',e=>{
  const swb=e.target.closest('[data-swatch]');
- if(swb){const v=P.find(x=>x.id===swb.dataset.swatch);const art=swb.closest('.product-card');if(v&&art)applyVariant(art,v);return}
+ if(swb){const v=P.find(x=>x.id===swb.dataset.swatch);const art=swb.closest('.b-card');if(v&&art)applyVariant(art,v);return}
  const wish=e.target.closest('[data-wish]');
  if(wish){const id=wish.dataset.wish;let l=wishList();const on=!l.includes(id);l=on?[...l,id]:l.filter(x=>x!==id);saveWish(l);
   wish.setAttribute('aria-pressed',String(on));toast(on?'Ajouté aux favoris.':'Retiré des favoris.');
   const w=$('[data-wish-count]');if(w)w.textContent=l.length?'('+l.length+')':'';
-  if(state.cat==='wish')draw();return}
+  if(onWish)onWish();return}
  const tog=e.target.closest('[data-quick-toggle]');
- if(tog){const q=tog.closest('.quick');const open=!q.classList.contains('is-open');$$('.quick.is-open',grid).forEach(x=>{x.classList.remove('is-open');x.querySelector('[data-quick-toggle]').setAttribute('aria-expanded','false')});
+ if(tog){const q=tog.closest('.b-quick');const open=!q.classList.contains('is-open');$$('.b-quick.is-open',grid).forEach(x=>{x.classList.remove('is-open');x.querySelector('[data-quick-toggle]').setAttribute('aria-expanded','false')});
   if(open){q.classList.add('is-open');tog.setAttribute('aria-expanded','true')}return}
  const sz=e.target.closest('[data-quick-size]');
  if(sz){const [id,size]=sz.dataset.quickSize.split(':');addToCart(id,size,1);
-  const q=sz.closest('.quick');q?.classList.remove('is-open');q?.querySelector('[data-quick-toggle]')?.setAttribute('aria-expanded','false')}
+  const q=sz.closest('.b-quick');q?.classList.remove('is-open');q?.querySelector('[data-quick-toggle]')?.setAttribute('aria-expanded','false')}
 });
-document.addEventListener('click',e=>{if(!e.target.closest('.quick'))$$('.quick.is-open',grid).forEach(x=>{x.classList.remove('is-open');x.querySelector('[data-quick-toggle]').setAttribute('aria-expanded','false')})});
+document.addEventListener('click',e=>{if(!e.target.closest('.b-quick'))$$('.b-quick.is-open',grid).forEach(x=>{x.classList.remove('is-open');x.querySelector('[data-quick-toggle]').setAttribute('aria-expanded','false')})});
 }
 function updateGallery(i){
 if(!selectedProduct)return;
 currentImage=i;
 const main=$('[data-gallery-main]'),img=$('[data-gallery-image]');
-if(img){img.src=selectedProduct.photos[i];img.alt=`${selectedProduct.name} — vue ${i===0?'avant':'arrière'}`;}
-if(main)main.setAttribute('aria-label','Agrandir la vue '+(i===0?'avant':'arrière'));
-const idx=$('[data-gallery-index]');if(idx)idx.textContent=`${String(i+1).padStart(2,'0')} / 02`;
+if(img){img.src=selectedProduct.photos[i];img.alt=`${selectedProduct.name} — ${/-dos\./.test(selectedProduct.photos[i])?'dos':'devant'}`;}
+
+
 $$('[data-gallery-thumb]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.galleryThumb)===i)));
 if(main)main.classList.remove('zoomed');
 }
@@ -296,7 +262,7 @@ function renderProductOffer(p){
 function initProduct(){
 const id=document.body.dataset.productId || new URLSearchParams(location.search).get('id');
 const p=productById(id);
-if(!p){$('#main').innerHTML='<div class="container" style="padding:100px 0 180px"><span class="eyebrow">1608 / 404</span><h1 class="display" style="font-size:clamp(36px,10.5vw,110px);overflow-wrap:anywhere">PIÈCE INTROUVABLE.</h1><p>Cette fiche n’existe pas dans notre collection.</p><a class="button dark" href="index.html#collection">VOIR LA COLLECTION →</a></div>';document.title='Pièce introuvable — 1608';return;}
+if(!p){$('#main').innerHTML='<div class="b-wrap b-plain"><h1>Ce hoodie est introuvable.</h1><p>Cette fiche n’existe pas ou n’est plus offerte.</p><a class="button dark" href="index.html#boutique">Voir la boutique</a></div>';document.title='Introuvable — 1608';return;}
 selectedProduct=p;chosenSize=null;quantity=1;
 document.title=`${p.name} — ${p.variant} | 1608`;
 const meta=$('meta[name="description"]');if(meta)meta.content=p.description;
@@ -308,75 +274,50 @@ setSocialMeta('meta[property="og:url"]',new URL(productUrl(p.id),document.baseUR
 let canonical=$('link[rel="canonical"]');
 if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}
 canonical.href=new URL(productUrl(p.id),document.baseURI).href;
-const index=String(P.indexOf(p)+1).padStart(3,'0');
+const side=u=>/-dos\./.test(u)?'dos':'devant';
+const g=groupOf(p),story=productStories[p.id]||p.story;
+const colors=g.length>1?`<div class="b-opt"><span>Couleur : <b>${cap(colorKey(p))}</b></span></div>
+    <div class="b-colors">${g.map(v=>`<a href="${productUrl(v.id)}" title="${cap(colorKey(v))}" aria-label="${cap(colorKey(v))}"${v.id===p.id?' aria-current="true"':''} style="--sw:${v.swatch||'#999'}"></a>`).join('')}</div>`:'';
 const target=$('[data-product-shell]');
 target.innerHTML=`
-<div class="container" id="product-top"><nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="index.html">ACCUEIL</a><span>/</span><a href="index.html#collection">COLLECTION</a><span>/</span><span>${p.name}</span></nav>
-<div class="product-layout">
-  <div class="product-gallery">
-    <button class="gallery-main" data-gallery-main type="button" aria-label="Agrandir la vue avant"><span class="gallery-index" data-gallery-index>01 / 02</span><img data-gallery-image src="${p.photos[0]}" alt="${p.name} — vue avant" width="1200" height="1200"></button>
-    <div class="gallery-thumbs" role="group" aria-label="Photographies du vêtement">
-      ${p.photos.map((url,i)=>`<button type="button" class="gallery-thumb" data-gallery-thumb="${i}" aria-label="Afficher la vue ${i===0?'avant':'arrière'}" aria-pressed="${i===0}"><img src="${url}" alt="" width="550" height="550" loading="lazy"><span>${i===0?'01 / AVANT':'02 / ARRIÈRE'}</span></button>`).join('')}
+<div class="b-wrap b-product" id="product-top">
+  <div class="b-gallery">
+    <button class="b-gallery-main" data-gallery-main type="button" aria-label="Agrandir la photo"><img data-gallery-image src="${p.photos[0]}" alt="${p.name} — ${side(p.photos[0])}" width="1200" height="1200"></button>
+    <div class="b-thumbs" role="group" aria-label="Photos du hoodie">
+      ${p.photos.map((url,i)=>`<button type="button" data-gallery-thumb="${i}" aria-label="Voir le ${side(url)}" aria-pressed="${i===0}"><img src="${url}" alt="" width="300" height="300" loading="lazy"></button>`).join('')}
     </div>
   </div>
-  <div class="product-info">
-    ${p.isNew?'<div class="product-new">NOUVELLE PIÈCE / COLLECTION 1608</div>':''}
-    <span class="product-number">1608 / COLLECTION 01 — RÉF. ${p.ref}</span>
-    <h1 class="display">${p.name}</h1>
-    <div class="product-variant">${p.variant} <span class="product-madehere">· IMAGINÉ AU QUÉBEC</span></div>
-    <div class="product-price">${currency(p.price)} <span style="font-size:11px;color:#777;font-weight:500">CAD</span></div>
-    <p class="product-desc">${p.description}</p>
-    <div class="product-facts"><span>${p.fit}</span><span>${p.material}</span><span>IMAGINÉ AU QUÉBEC</span></div>
-    <div class="option-label"><span>01 / CHOISIR UNE TAILLE</span><button type="button" class="text-link" data-guide-open>Guide des tailles ↗</button></div>
-    <div class="size-list" data-size-list-placeholder role="group" aria-label="Choisir une taille">${p.sizes.map(size=>`<button class="size-option" type="button" data-size="${size}" aria-pressed="false">${size}</button>`).join('')}</div>
-    <p class="size-feedback" data-size-feedback>SÉLECTIONNE TA TAILLE POUR CONTINUER.</p>
+  <div class="b-buy">
+    <h1>${shortName(p)}</h1>
+    <p class="b-price">${currency(p.price)}<span>Livraison incluse · aucune taxe ajoutée</span></p>
+    ${colors}
+    <div class="b-opt"><span>Taille</span><button type="button" class="b-link" data-guide-open>Guide des tailles</button></div>
+    <div class="b-sizes" data-size-list-placeholder role="group" aria-label="Choisir une taille">${p.sizes.map(size=>`<button type="button" data-size="${size}" aria-pressed="false">${size}</button>`).join('')}</div>
     <p class="size-error" data-size-error role="status"></p>
-    <div class="option-label"><span>02 / QUANTITÉ</span></div>
-    <div class="purchase-row"><div class="quantity"><button type="button" data-qty-minus aria-label="Diminuer quantité">−</button><span data-quantity>1</span><button type="button" data-qty-plus aria-label="Augmenter quantité">+</button></div>
-      <button class="button dark" type="button" data-add-main>AJOUTER AU PANIER <span class="button-arrow" aria-hidden="true">↗</span></button>
+    <div class="b-row"><div class="b-qty"><button type="button" data-qty-minus aria-label="Diminuer la quantité">−</button><span data-quantity>1</span><button type="button" data-qty-plus aria-label="Augmenter la quantité">+</button></div>
+      <button class="b-btn" type="button" data-add-main>Ajouter au panier</button>
     </div>
     ${renderProductOffer(p)}
-    <div class="ship-card" aria-label="Livraison"><div class="ship-card-row"><div><span>Fabrication</span><b>1 à 3 jours</b></div><div><span>Livraison</span><b>9 à 14 jours</b></div><div><span>Total estimé</span><b>10 à 17 jours</b></div></div><p>Livraison <b>14,99 $</b>, <b>gratuite dès 150 $</b> d'articles. Aucune taxe de vente ajoutée.</p></div>
-    <div class="product-specs" aria-label="Informations sur la pièce">
-      <div><span>CONCEPTION</span><strong>IMAGINÉ AU QUÉBEC</strong></div>
-      <div><span>COUPE</span><strong>${p.fit}</strong></div>
-      <div><span>DÉTAIL</span><strong>${p.material}</strong></div>
+    <p class="b-desc">${p.description}</p>
+    ${story&&story.copy?`<p class="b-desc">${story.copy}</p>`:''}
+    <ul class="b-points"><li>Livraison incluse partout au Canada</li><li>Imprimé sur commande : compte 10 à 17 jours (estimation)</li><li>Paiement par virement Interac à la caisse</li></ul>
+    <div class="b-acc">
+      <details><summary>Détails</summary><ul>${p.features.map(x=>`<li>${x}</li>`).join('')}</ul></details>
+      <details data-size-guide><summary>Tailles</summary><p>Tailles offertes : ${p.sizes.join(', ')}. Coupe oversize. Ouvre le guide des tailles pour trouver la tienne.</p></details>
+      <details><summary>Livraison et retours</summary><p>Livraison incluse partout au Canada. Fabrication en 1 à 3 jours, transport en 9 à 14 jours : ce sont des estimations, pas des garanties.</p><p>Vente finale : pas de retour ni d’échange pour un changement d’avis ou une erreur de taille. On rembourse ou on remplace si tu reçois le mauvais article, un article défectueux, ou si ton colis n’est pas arrivé 30 jours après ton paiement. Tes garanties légales s’appliquent toujours.</p></details>
     </div>
-    <div class="product-accordion">
-      <details><summary>DÉTAILS DE LA PIÈCE</summary><ul>${p.features.map(x=>`<li>${x}</li>`).join('')}</ul></details>
-      <details data-size-guide><summary>GUIDE DES TAILLES</summary><p>Tailles proposées : ${p.sizes.join(' / ')}. Les mesures exactes du fabricant seront affichées avant l’ouverture des commandes. Pour l’instant, les tailles ne constituent pas une recommandation personnalisée.</p></details>
-      <details><summary>LIVRAISON ET RETOURS</summary><p><strong>VENTE FINALE.</strong> Aucun retour ni échange pour changement d’avis ou erreur de taille. Les garanties légales et les droits applicables aux articles défectueux ou non conformes restent en vigueur. Les frais et délais de livraison seront communiqués avant tout paiement.</p></details>
-    </div>
-  </div></div></div>`;
-const story=productStories[p.id] || p.story || {title:'UNE PIÈCE. UNE SIGNATURE.',copy:p.description};
-const next=P[(P.indexOf(p)+1)%P.length];
-target.insertAdjacentHTML('beforeend',`
-<section class="product-editorial" aria-labelledby="editorial-title">
- <div class="product-editorial-copy">
-  <span class="eyebrow">1608 / LE DÉTAIL QUI FAIT LA DIFFÉRENCE</span>
-  <h2 class="display" id="editorial-title">${story.title}</h2>
-  <p>${story.copy}</p>
-  <div class="product-editorial-rule"><span>DEVANT / DOS</span><span>${p.name} — ${p.variant}</span></div>
-  <a href="#product-top" class="editorial-link">REVOIR LA PIÈCE <span aria-hidden="true">↗</span></a>
- </div>
- <div class="product-editorial-media">
-  <img src="${p.photos[1]}" alt="${p.name} — vue arrière" loading="lazy" width="1000" height="1000">
-  <span>1608 / VUE ARRIÈRE</span>
- </div>
-</section>
-<div class="container product-next">
- <span>EXPLORER LA PIÈCE SUIVANTE</span>
- <a href="${productUrl(next.id)}"><strong>${next.name}</strong><span aria-hidden="true">↗</span></a>
-</div>`);
-const related=P.filter(x=>x.id!==p.id).sort((a,b)=>(a.category===p.category?-1:1)-(b.category===p.category?-1:1)).slice(0,3);
-const relatedGrid=$('[data-related-grid]');if(relatedGrid)relatedGrid.innerHTML=related.map(card).join('');
+  </div>
+</div>`;
+const seen=new Set([p.name]);
+const related=P.filter(x=>seen.has(x.name)?false:(seen.add(x.name),true)).slice(0,4);
+const relatedGrid=$('[data-related-grid]');if(relatedGrid){relatedGrid.innerHTML=related.map(shopCard).join('');bindCards(relatedGrid)}
 $$('[data-gallery-thumb]').forEach(btn=>btn.addEventListener('click',()=>updateGallery(Number(btn.dataset.galleryThumb))));
 $('[data-gallery-main]')?.addEventListener('click',e=>e.currentTarget.classList.toggle('zoomed'));
 $$('[data-size]').forEach(btn=>btn.addEventListener('click',()=>{
  chosenSize=btn.dataset.size;
  $$('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
  $('[data-size-error]').textContent='';
- const feedback=$('[data-size-feedback]');if(feedback)feedback.textContent='TAILLE '+chosenSize+' SÉLECTIONNÉE ✓';
+ 
  const pairSelect=$('[data-outfit-size]');
  if(pairSelect&&!pairSelect.value&&[...pairSelect.options].some(option=>option.value===chosenSize))pairSelect.value=chosenSize;
  const pairError=$('[data-outfit-error]');if(pairError)pairError.textContent='';
@@ -423,7 +364,7 @@ $('[data-add-outfit]')?.addEventListener('click',()=>{
   $('[data-outfit-error]').textContent='';
  }
 });
-const sticky=$('[data-mobile-product]');if(sticky){sticky.hidden=false;sticky.innerHTML=`<span>${p.name}<strong>${currency(p.price)}</strong></span><button class="button dark" type="button" data-add-mobile>AJOUTER ↗</button>`;sticky.querySelector('[data-add-mobile]').addEventListener('click',purchase);}
+const sticky=$('[data-mobile-product]');if(sticky){sticky.hidden=false;sticky.innerHTML=`<span>${shortName(p)}<strong>${currency(p.price)}</strong></span><button class="b-btn" type="button" data-add-mobile>Ajouter au panier</button>`;sticky.querySelector('[data-add-mobile]').addEventListener('click',purchase);}
 }
 function listeners(){
 document.addEventListener('click',e=>{

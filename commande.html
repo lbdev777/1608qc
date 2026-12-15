@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-j066jg89mNA7/IR42T4q0zsXElaMzjE+xSxjxg2TiKM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://1608-orders.1608qc.workers.dev https://1608-track.1608qc.workers.dev; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111315">
+<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <title>Suivre ma commande — 1608</title>
 <script>document.documentElement.classList.add("qc-js")</script>
@@ -14,26 +14,27 @@
 
 
 
-<script src="assets/catalog.js?v=reprise-2" defer></script>
-<script src="assets/site.js?v=reprise-1" defer></script>
+<script src="assets/catalog.js?v=blanc-1" defer></script>
+<script src="assets/site.js?v=blanc-1" defer></script>
 <script src="assets/payment-config.js" defer></script>
 <script src="assets/suivi.js" defer></script>
 <script src="assets/qc-polish.js?v=edition-02" defer></script>
 
-<link rel="stylesheet" href="assets/qc-polish.css?v=edition-02">
-<link rel="stylesheet" href="assets/relance-theme.css?v=2"><link rel="stylesheet" href="assets/futur.css?v=1">
+
+
+<link rel="stylesheet" href="assets/boutique.css?v=1">
 </head>
 <body data-page="suivi">
 <div data-site-header></div>
 <main id="main" class="checkout-main">
  <div class="container" style="max-width:640px">
-  <div class="checkout-intro"><div><span class="eyebrow">1608 / SUIVI</span><h1 class="display">MA COMMANDE.</h1><p>Entrez votre courriel et le numéro reçu à la caisse.</p></div></div>
+  <div class="checkout-intro"><div><h1 class="display">Suivre ma commande</h1><p>Entrez votre courriel et le numéro reçu à la caisse.</p></div></div>
   <section class="checkout-section">
    <div class="manual-fields">
     <label>Courriel <input id="sv-email" type="email" autocomplete="email" maxlength="150" placeholder="vous@exemple.ca"></label>
     <label>Numéro de commande <input id="sv-number" inputmode="numeric" maxlength="10" placeholder="3001"></label>
    </div>
-   <button type="button" class="button dark" id="sv-go" style="margin-top:14px;width:100%">VOIR MA COMMANDE</button>
+   <button type="button" class="button dark" id="sv-go" style="margin-top:14px;width:100%">Voir ma commande</button>
    <p class="manual-helper" id="sv-msg" role="status"></p>
   </section>
   <section class="checkout-section" id="sv-result" hidden></section>

@@ -91,7 +91,7 @@ function showConfirmation(d,fresh){
  // livraison / rabais : seulement si le calcul local concorde avec le total confirmé par le serveur
  const same=snap.grand!=null&&total!=null&&snap.grand===total;
  $('[data-done-ship-row]').hidden=!same;
- if(same)$('[data-done-ship]').textContent=snap.shipping?money(snap.shipping):'Gratuite';
+ if(same)$('[data-done-ship]').textContent=snap.shipping?money(snap.shipping):'Incluse';
  $('[data-done-discount-row]').hidden=!(same&&snap.percent);
  if(same&&snap.percent){$('[data-done-discount-label]').textContent='Rabais ensemble / −'+snap.percent+' %';$('[data-done-discount-value]').textContent='−'+money(snap.discount)}
  const help=$('[data-done-help]'),mail=$('[data-done-mail]');
@@ -121,7 +121,7 @@ function render(){
  const items=$('[data-checkout-items]'),mini=$('[data-mini-lines]');
  if(!items||!mini)return;
  if(cart.length===0){
-  items.innerHTML='<div class="checkout-empty"><h3>Votre panier est vide.</h3><p>Découvrez la collection 1608.</p><a class="button dark" href="index.html#collection">VOIR LA COLLECTION ↗</a></div>';
+  items.innerHTML='<div class="checkout-empty"><h3>Votre panier est vide.</h3><a class="button dark" href="index.html#boutique">Voir la boutique</a></div>';
   mini.innerHTML='<p style="color:#666;font-size:12px">Aucun article.</p>';
  }else{
   items.innerHTML=cart.map((item,i)=>{
@@ -144,14 +144,14 @@ function render(){
  const pricing=priceCart(cart);
  $('[data-subtotal]').textContent=money(pricing.subtotal);
  $('[data-items-total]').textContent=money(pricing.grand);
- $('[data-shipping]').textContent=cart.length?(pricing.shipping?money(pricing.shipping):'Gratuite'):'—';
+ $('[data-shipping]').textContent=cart.length?(pricing.shipping?money(pricing.shipping):'Incluse'):'—';
  {const sp=$('[data-ship-progress]');if(sp){const left=window.STORE_FREE_SHIPPING_FROM-pricing.total;if(cart.length&&pricing.shipping&&left>0){sp.hidden=false;sp.textContent='Plus que '+money(left)+' pour la livraison gratuite.'}else{sp.hidden=true}}}
  $('[data-bundle-discount-row]').hidden=!pricing.percent;
  $('[data-bundle-discount-label]').textContent='Rabais ensemble / −'+pricing.percent+' %';
  $('[data-bundle-discount-value]').textContent='−'+money(pricing.discount);
  const promoProgress=$('[data-bundle-progress]');if(promoProgress){promoProgress.hidden=true;promoProgress.textContent='';}
  $('[data-pay-button]').disabled=!canRequest||cart.length===0;
- $('[data-pay-button]').textContent=cart.length===0?'AJOUTER UN ARTICLE':canRequest?'COMMANDER ↗':'ADRESSE DE PAIEMENT À CONFIGURER';
+ $('[data-pay-button]').textContent=cart.length===0?'Ajouter un article':canRequest?'Commander':'Adresse de paiement à configurer';
  $('[data-pay-status]').textContent=canRequest
  ?'Votre commande est enregistrée à la caisse. Vous payez ensuite par virement Interac, et elle est préparée dès la réception du paiement.'
  :'La réception des commandes n’est pas encore activée. Vous pouvez consulter le panier sans effectuer de paiement.';
@@ -240,7 +240,7 @@ function prepareRequest(){
   ...lines,
   '',
   'SOUS-TOTAL DES ARTICLES : '+money(priceCart(cart).subtotal),
-  'LIVRAISON : '+(priceCart(cart).shipping?money(priceCart(cart).shipping):'gratuite'),
+  'LIVRAISON : '+(priceCart(cart).shipping?money(priceCart(cart).shipping):'incluse'),
   'TOTAL À VIRER : '+money(priceCart(cart).grand),
   '',
   'Nom : '+contact.name,
@@ -262,7 +262,7 @@ function prepareRequest(){
  $('[data-pay-status]').textContent='Votre courriel est prêt : appuyez sur Envoyer. Il ne s’est pas ouvert ? Utilisez un des choix ci-dessous.';
 }
 function copyText(text,button){
- const done=()=>{const old=button.textContent;button.textContent='COPIÉ ✓';setTimeout(()=>button.textContent=old,2000)};
+ const done=()=>{const old=button.textContent;button.textContent='Copié';setTimeout(()=>button.textContent=old,2000)};
  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(()=>fallback())}
  else fallback();
  function fallback(){

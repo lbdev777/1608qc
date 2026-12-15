@@ -111,7 +111,7 @@
     const isBottom=g.type==='pants'||g.type==='shorts';
     return [
       '<dialog class="sizeguide-modal" data-sizeguide-modal aria-labelledby="sizeguide-title" aria-describedby="sizeguide-description">',
-      '<div class="sizeguide-head"><div><span class="sizeguide-overline">1608 / '+g.name+' / '+g.ref+'</span><h2 id="sizeguide-title">GUIDE DES TAILLES<span>.</span></h2></div><button type="button" class="sizeguide-dismiss" data-sizeguide-close aria-label="Fermer le guide">×</button></div>',
+      '<div class="sizeguide-head"><div><h2 id="sizeguide-title">Guide des tailles</h2></div><button type="button" class="sizeguide-dismiss" data-sizeguide-close aria-label="Fermer le guide">×</button></div>',
       '<div class="sizeguide-body">',
       (finder?'<div class="sg-views" role="tablist" aria-label="Guide des tailles"><button type="button" role="tab" data-sg-view="finder" aria-selected="true">TROUVE TA TAILLE</button><button type="button" role="tab" data-sg-view="table" aria-selected="false">TABLEAU DES MESURES</button></div><div class="sg-pane" data-sg-pane="finder">'+finderHTML(g)+'</div>':''),
       '<div class="sg-pane" data-sg-pane="table"'+(finder?' hidden':'')+'>',
@@ -119,7 +119,7 @@
       '<div class="sizeguide-tabs" role="group" aria-label="Unités de mesure"><button type="button" data-sizeguide-unit="cm" aria-pressed="true">CENTIMÈTRES</button><button type="button" data-sizeguide-unit="in" aria-pressed="false">POUCES</button></div>',
       '<div class="sizeguide-scroll" role="region" aria-label="Tableau des mesures défilable" tabindex="0"><table class="sizeguide-table"><caption>Mesures du vêtement '+g.name+'</caption><thead><tr><th scope="col">TAILLE</th>'+columns+'</tr></thead><tbody>',entries,'</tbody></table></div>',
       '<div class="sizeguide-bottom"><div class="sizeguide-how"><h3>COMMENT MESURER</h3><ol>',(isBottom?bottomSteps:g.type==='raglan'?raglanSteps:standardSteps).join(''),'</ol></div><figure class="sizeguide-figure">',diagramFor(g.type),'<figcaption>MESURES À PLAT / SCHÉMA INDICATIF</figcaption></figure></div></div>',
-      '<div class="sizeguide-foot"><span>Variation possible de 1 à 3 cm selon la fabrication.</span><button type="button" data-sizeguide-close>FERMER LE GUIDE ↗</button></div>',
+      '<div class="sizeguide-foot"><span>Variation possible de 1 à 3 cm selon la fabrication.</span><button type="button" data-sizeguide-close>Fermer</button></div>',
       '</div></dialog>'
     ].join('');
   }
