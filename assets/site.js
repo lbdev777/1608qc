@@ -51,7 +51,7 @@ return `<a class="skip-link" href="#main">Aller au contenu</a>
 function footer(){
 const mail=(window.STORE_MANUAL_PAYMENT&&window.STORE_MANUAL_PAYMENT.ordersEmail)||'paiementsmillesixcenthuit@gmail.com';
 return `<footer class="b-footer"><div class="b-footer-in">
-<div><img src="assets/logo-1608.svg" alt="1608" width="110" height="22"><p>Mille-Six-Cent-Huit. Marque indépendante du Québec.</p></div>
+<div><img src="assets/logo-1608-neige.svg" alt="1608" width="130" height="26"><p>Mille-Six-Cent-Huit. Marque indépendante du Québec.</p></div>
 <nav aria-label="Boutique"><h2>Boutique</h2><a href="index.html#boutique">Tous les hoodies</a><a href="index.html?cat=numeros#boutique">Les numéros</a><a href="index.html?cat=quebec#boutique">Collection Québec</a><a href="commande.html">Suivre ma commande</a></nav>
 <nav aria-label="Aide"><h2>Aide</h2><a href="index.html#infos">Livraison et paiement</a><a href="index.html#questions">Questions</a><a href="conditions-de-vente.html">Conditions de vente</a><a href="conditions.html">Conditions d’utilisation</a><a href="politique-confidentialite.html">Confidentialité</a></nav>
 <div><h2>Nous joindre</h2><p><a href="mailto:${mail}">${mail}</a></p><p>Réponse en français, habituellement en moins de 48 h.</p></div>
@@ -148,7 +148,7 @@ function addItemsToCart(items,message){
    existing.qty+=item.qty;
   }else next.push({...item});
  }
- cart=next;save();syncCart();try{window.dispatchEvent(new Event('1608:cart-added'))}catch(_){}openOverlay('cart');toast(message);return true;
+ cart=next;save();syncCart();try{window.dispatchEvent(new CustomEvent('1608:cart-added',{detail:items[0].id}))}catch(_){}openOverlay('cart');toast(message);return true;
 }
 function addToCart(id,size,qty){
  return addItemsToCart([{id,size,qty}],'Pièce ajoutée au panier.');
@@ -184,7 +184,8 @@ function visible(){
 }
 function draw(){
  const list=visible();
- grid.innerHTML=list.length?list.map(shopCard).join(''):'<p class="b-empty">'+(state.cat==='wish'?'Aucun favori pour l’instant. Touche le cœur sur un hoodie pour le garder ici.':'Aucun hoodie ne correspond à ces filtres.')+'</p>';
+ const head=(t,x)=>`<div class="b-group"><h2>${t}</h2><p>${x}</p></div>`,part=f=>list.filter(f).map(shopCard).join('');
+ grid.innerHTML=list.length?(state.cat==='all'&&state.sort==='default'?head('Les numéros','Chaque numéro est une date du Québec.')+part(p=>p.launch)+head('Collection Québec','Fleurdelisé, Je me souviens, Kébec et les autres.')+part(p=>!p.launch):list.map(shopCard).join('')):'<p class="b-empty">'+(state.cat==='wish'?'Aucun favori pour l’instant. Touche le cœur sur un hoodie pour le garder ici.':'Aucun hoodie ne correspond à ces filtres.')+'</p>';
  if(count)count.textContent=list.length+(list.length>1?' designs':' design');
  $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===state.cat)));
  $$('[data-size-filter]').forEach(b=>b.setAttribute('aria-pressed',String(state.sizes.includes(b.dataset.sizeFilter))));
@@ -192,6 +193,7 @@ function draw(){
 }
 draw();
 $$('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.cat=btn.dataset.filter;draw()}));
+$$('[data-go]').forEach(a=>a.addEventListener('click',()=>{state.cat=a.dataset.go;draw()}));
 $$('[data-size-filter]').forEach(btn=>btn.addEventListener('click',()=>{const z=btn.dataset.sizeFilter;state.sizes=state.sizes.includes(z)?state.sizes.filter(x=>x!==z):[...state.sizes,z];draw()}));
 $('[data-sort]')?.addEventListener('change',e=>{state.sort=e.target.value;draw()});
 $('[data-clear-filters]')?.addEventListener('click',()=>{state.cat='all';state.sort='default';state.sizes=[];const so=$('[data-sort]');if(so)so.value='default';draw()});
@@ -419,7 +421,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const m=p.match(/^\/produit-([a-z0-9-]+)\.html$/);if(m)ev.push({type:'product',path:p,product:m[1]});
  if(/^\/checkout(\.html)?$/.test(p))ev.push({type:'checkout',path:p});
  send(ev);
- window.addEventListener('1608:cart-added',()=>send([{type:'cart',path:path()}]));
+ window.addEventListener('1608:cart-added',e=>send([{type:'cart',path:path(),product:typeof e.detail==='string'?e.detail:''}]));
  window.addEventListener('1608:purchase',()=>send([{type:'purchase',path:path()}]));
 });
 })();

@@ -17,10 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/icone-1608.png">
+<link rel="preload" href="assets/fonts/ArchivoBlack.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/boutique.css?v=1">
+<link rel="stylesheet" href="assets/boutique.css?v=2">
 <script src="assets/catalog.js?v=blanc-1" defer></script>
-<script src="assets/site.js?v=blanc-1" defer></script>
+<script src="assets/site.js?v=blanc-2" defer></script>
 <script src="assets/qc-polish.js?v=edition-02" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -32,6 +33,24 @@
 <body data-page="home">
 <div data-site-header></div>
 <main id="main">
+
+<section class="b-wrap b-hero" aria-label="Collections">
+ <a class="b-tile b-tile-bleu" href="#boutique" data-go="numeros">
+  <div class="b-tile-txt"><h2>Les numéros</h2><p>Chaque numéro est une date du Québec&nbsp;: 24, OUI, 80, 48, 77 et les autres.</p><span class="b-tile-btn">Magasiner</span></div>
+  <img src="assets/hero-24.webp" alt="Hoodie noir vu de dos : QUÉBÉCOIS, numéro 24" width="1000" height="840" fetchpriority="high">
+ </a>
+ <a class="b-tile b-tile-gris" href="#boutique" data-go="quebec">
+  <div class="b-tile-txt"><h2>Collection Québec</h2><p>Fleurdelisé, Je me souviens, Kébec et 19 autres designs, en plusieurs couleurs.</p><span class="b-tile-btn">Voir la collection</span></div>
+  <img src="assets/qc-fleurdelise-dos.webp" alt="Hoodie noir vu de dos : le fleurdelisé en trame" width="1400" height="1400">
+ </a>
+</section>
+
+<ul class="b-wrap b-strip" aria-label="En bref">
+ <li><b>Livraison incluse</b><span>Partout au Canada</span></li>
+ <li><b>Aucune taxe ajoutée</b><span>Le prix affiché est le prix payé</span></li>
+ <li><b>Imprimé sur commande</b><span>Reçu en 10 à 17 jours (estimation)</span></li>
+ <li><b>Paiement Interac</b><span>Par virement, à la caisse</span></li>
+</ul>
 
 <section class="b-wrap b-shop" id="boutique" aria-labelledby="b-title">
  <h1 id="b-title">Hoodies québécois</h1>
@@ -50,6 +69,16 @@
  </div>
  <div class="b-grid" data-product-grid></div>
  <noscript><p>Active JavaScript pour voir la boutique et le panier.</p></noscript>
+</section>
+
+<section class="b-about" aria-labelledby="b-about-title">
+ <div class="b-wrap b-about-in">
+  <img src="assets/drapeau-qc.svg" alt="Drapeau du Québec" width="180" height="120" loading="lazy">
+  <div>
+   <h2 id="b-about-title">Pourquoi 1608 ?</h2>
+   <p>1608, c’est l’année où Samuel de Champlain fonde Québec. Mille-Six-Cent-Huit est une marque indépendante d’ici : des hoodies imaginés au Québec, en français, imprimés sur commande.</p>
+  </div>
+ </div>
 </section>
 
 <section class="b-info" id="infos" aria-label="Livraison et paiement">

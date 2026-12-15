@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const win = {}; vm.runInNewContext(fs.readFileSync(path.join(root, 'assets/catalog.js'), 'utf8'), { window: win, Intl });
-const P = win.STORE_PRODUCTS, SITE = 'https://1608qc.com/', V = 'blanc-1';
+const P = win.STORE_PRODUCTS, SITE = 'https://1608qc.com/', V = 'blanc-2';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://1608-orders.1608qc.workers.dev https://1608-track.1608qc.workers.dev; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' mailto:">`;
 const head = extra => `<!doctype html>
@@ -21,7 +21,7 @@ const scripts = `<script src="assets/catalog.js?v=${V}" defer></script>
 
 const shell = (headExtra, id, ld) => `${head(headExtra)}
 <link rel="stylesheet" href="assets/size-guide.css?v=finder-1">
-<link rel="stylesheet" href="assets/boutique.css?v=1">
+<link rel="stylesheet" href="assets/boutique.css?v=2">
 ${scripts}
 <script src="assets/size-finder.js?v=1" defer></script><script src="assets/size-guide-v2.js?v=finder-2" defer></script>
 <script src="assets/qc-polish.js?v=edition-02" defer></script>
@@ -62,7 +62,7 @@ function product(p) {
 }
 const retired = `${head(`<meta name="robots" content="noindex">
 <title>Hoodie retiré | 1608</title>`)}
-<link rel="stylesheet" href="assets/boutique.css?v=1">
+<link rel="stylesheet" href="assets/boutique.css?v=2">
 ${scripts}
 </head>
 <body data-page="retired">
