@@ -13,6 +13,7 @@
 <nav class="side tabs" role="tablist" aria-label="Sections">
  <button role="tab" data-tab="home" aria-selected="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.2 10 3l7 6.2V17h-4.6v-4.6H7.6V17H3z"/></svg><span>Accueil</span></button>
  <button role="tab" data-tab="orders" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3z"/><path d="M3 11h4l1 2h4l1-2h4"/></svg><span>Commandes</span><em id="nav-open" hidden></em></button>
+ <button role="tab" data-tab="visitors" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.2"/><path d="M3.500 17c.6-3.400 3.200-5.200 6.500-5.200s5.900 1.800 6.500 5.200"/></svg><span>Visiteurs</span></button>
  <button role="tab" data-tab="stats" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16v-5M10 16V4M16 16V8"/></svg><span>Analyses</span></button>
  <a class="side-link" href="https://1608qc.com/" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8 4.5 3h11L17 8M4 8v9h12V8M3 8h14M8 17v-5h4v5"/></svg><span>Boutique en ligne</span></a>
  <button role="tab" data-tab="system" class="side-bottom" aria-selected="false"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.6"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6"/></svg><span>Système</span></button>
@@ -20,11 +21,28 @@
 <div class="content">
 
 <section id="tab-home" role="tabpanel"><div class="page">
- <div class="page-head"><h1>Accueil</h1><span class="muted">30 derniers jours</span></div>
+ <div class="page-head"><h1>Accueil</h1><span class="live"><i></i><span id="hm-live">–</span></span><div class="seg" id="hm-range" role="group" aria-label="Période"><button data-r="24h" aria-pressed="false">24 h</button><button data-r="7d" aria-pressed="false">7 jours</button><button data-r="30d" aria-pressed="true">30 jours</button></div></div>
  <p id="hm-state" role="status" class="muted">Chargement…</p>
- <div class="kpis" id="hm-kpis"></div>
- <div class="card"><h2>À faire</h2><ul id="hm-todo" class="todo"></ul></div>
+ <div class="card flush">
+  <div class="mt" id="hm-kpis" role="group" aria-label="Indicateur affiché"></div>
+  <div class="mt-chart"><svg id="hm-chart" viewBox="0 0 800 230" role="img" aria-label="Évolution de l’indicateur choisi"></svg><div class="mt-leg" id="hm-leg"></div></div>
+ </div>
+ <div class="tiles" id="hm-todo"></div>
  <div class="card flush"><h2>Dernières commandes</h2><ul id="hm-recent" class="or-list"></ul></div>
+ <div class="card flush"><h2>Derniers visiteurs</h2><ul id="hm-visitors" class="or-list"></ul></div>
+ <p class="muted small" id="hm-note"></p>
+</div></section>
+
+<section id="tab-visitors" role="tabpanel" hidden><div class="page">
+ <div class="page-head"><h1>Visiteurs</h1><div class="seg" id="vs-range" role="group" aria-label="Période"><button data-r="24h" aria-pressed="false">24 h</button><button data-r="7d" aria-pressed="true">7 jours</button><button data-r="30d" aria-pressed="false">30 jours</button></div></div>
+ <p id="vs-state" role="status" class="muted">Chargement…</p>
+ <div class="kpis" id="vs-kpis"></div>
+ <div class="card flush">
+  <div class="cm-filters" id="vs-filters"></div>
+  <div class="vs-head" aria-hidden="true"><span>Quand</span><span>Ville</span><span>Source</span><span>Appareil</span><span>Parcours</span><span>Étape</span><span>Durée</span></div>
+  <ul id="vs-list" class="or-list"></ul>
+ </div>
+ <p class="muted small" id="vs-note"></p>
 </div></section>
 
 <section id="tab-orders" role="tabpanel" hidden><div class="page">

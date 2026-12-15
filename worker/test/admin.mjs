@@ -62,4 +62,15 @@ await ok('le script des statistiques est adapté à l’onglet (API admin, pas d
   assert.match(js, /\/api\/admin\/stats\?range=/); assert.match(js, /tab-stats'\)\.hidden\)return/); assert.ok(!js.includes("'/api/stats?range='"));
 });
 await ok('noms de produits fournis à l’interface', async () => { const t = await (await call(full, '/names.js', {}, await token())).text(); assert.match(t, /JAMAIS DEUX SANS TROIS 1608/); assert.match(t, /__CAT/); });
+await ok('visiteurs : parcours par session, Canada seulement, sessions étrangères comptées à part ; séries de comparaison', async () => {
+  const now = new Date().toISOString();
+  db.prepare("INSERT INTO hits(ts,sid,type,path,device,city,country) VALUES(?,?,?,?,?,?,?)").run(now, 'robot1', 'pageview', '/', 'desktop', 'Boardman', 'US');
+  db.prepare("INSERT INTO hits(ts,sid,type,path,product,device,city,country) VALUES(?,?,?,?,?,?,?,?)").run(now, 's1', 'product', '/produit-jamais-noir.html', 'jamais-noir', 'mobile', 'Rimouski', 'CA');
+  const t = await token(), j = await (await call(full, '/api/admin/sessions?range=7d', {}, t)).json();
+  assert.equal(j.sessions.length, 1); assert.equal(j.sessions[0].sid, 's1'); assert.equal(j.foreign, 1);
+  assert.deepEqual(j.sessions[0].events.map(e => e.type), ['pageview', 'product']); assert.equal(j.sessions[0].events[1].product, 'jamais-noir');
+  const s = await (await call(full, '/api/admin/stats?range=24h', {}, t)).json();
+  assert.equal(s.sessions, 1, 'le robot hors Canada ne compte pas'); assert.ok(Array.isArray(s.prevSeries)); assert.ok(Array.isArray(s.salesSeries));
+  assert.equal((await call(full, '/api/admin/sessions')).status, 403);
+});
 console.log(n, 'tests admin réussis');

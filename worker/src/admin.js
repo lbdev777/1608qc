@@ -43,6 +43,7 @@ export async function verifyAccess(req, env) {
 }
 
 const RANGES = { '24h': 864e5, '7d': 7 * 864e5, '30d': 30 * 864e5 };
+// char(67,65) = 'CA' : seules les visites du Canada comptent (la boutique ne livre qu'au Canada ; ailleurs, ce sont surtout des robots).
 export async function stats(env, range, now = Date.now()) {
   const ms = RANGES[range] || RANGES['24h'];
   const since = new Date(now - ms).toISOString(), prevSince = new Date(now - 2 * ms).toISOString(), liveSince = new Date(now - 300e3).toISOString();
@@ -50,25 +51,27 @@ export async function stats(env, range, now = Date.now()) {
   const one = async (sql, ...a) => (await q(sql, ...a).first()) || {};
   const all = async (sql, ...a) => (await q(sql, ...a).all()).results || [];
   const cut = range === '24h' ? 13 : 10;
-  const [s, ps, live, ord, pord, pages, locs, devs, refs, prods, fun, ser, oser, lp, op] = await Promise.all([
-    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE ts>=?', since),
-    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE ts>=? AND ts<?', prevSince, since),
-    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE ts>=?', liveSince),
+  const [s, ps, live, ord, pord, pages, locs, devs, refs, prods, fun, ser, oser, lp, op, pser, sser] = await Promise.all([
+    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE country=char(67,65) AND ts>=?', since),
+    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE country=char(67,65) AND ts>=? AND ts<?', prevSince, since),
+    one('SELECT COUNT(DISTINCT sid) c FROM hits WHERE country=char(67,65) AND ts>=?', liveSince),
     one("SELECT COUNT(*) n, COALESCE(SUM(total),0) s FROM orders WHERE created_at>=? AND status<>'Annulé'", since),
     one("SELECT COUNT(*) n, COALESCE(SUM(total),0) s FROM orders WHERE created_at>=? AND created_at<? AND status<>'Annulé'", prevSince, since),
-    all("SELECT path, COUNT(*) c FROM hits WHERE ts>=? AND type='pageview' AND path IS NOT NULL GROUP BY path ORDER BY c DESC LIMIT 8", since),
-    all('SELECT city, country, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? AND city IS NOT NULL GROUP BY city, country ORDER BY c DESC LIMIT 6', since),
-    all('SELECT device, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? GROUP BY device ORDER BY c DESC', since),
-    all("SELECT ref, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? AND ref IS NOT NULL AND ref<>'' GROUP BY ref ORDER BY c DESC LIMIT 6", since),
-    all("SELECT product, COUNT(*) c FROM hits WHERE ts>=? AND type='product' AND product IS NOT NULL GROUP BY product ORDER BY c DESC LIMIT 6", since),
-    all('SELECT type, COUNT(DISTINCT sid) c FROM hits WHERE ts>=? GROUP BY type', since),
-    all(`SELECT substr(ts,1,${cut}) b, COUNT(DISTINCT sid) v FROM hits WHERE ts>=? GROUP BY b ORDER BY b`, since),
+    all("SELECT path, COUNT(*) c FROM hits WHERE country=char(67,65) AND ts>=? AND type='pageview' AND path IS NOT NULL GROUP BY path ORDER BY c DESC LIMIT 8", since),
+    all('SELECT city, country, COUNT(DISTINCT sid) c FROM hits WHERE country=char(67,65) AND ts>=? AND city IS NOT NULL GROUP BY city, country ORDER BY c DESC LIMIT 6', since),
+    all('SELECT device, COUNT(DISTINCT sid) c FROM hits WHERE country=char(67,65) AND ts>=? GROUP BY device ORDER BY c DESC', since),
+    all("SELECT ref, COUNT(DISTINCT sid) c FROM hits WHERE country=char(67,65) AND ts>=? AND ref IS NOT NULL AND ref<>'' GROUP BY ref ORDER BY c DESC LIMIT 6", since),
+    all("SELECT product, COUNT(*) c FROM hits WHERE country=char(67,65) AND ts>=? AND type='product' AND product IS NOT NULL GROUP BY product ORDER BY c DESC LIMIT 6", since),
+    all('SELECT type, COUNT(DISTINCT sid) c FROM hits WHERE country=char(67,65) AND ts>=? GROUP BY type', since),
+    all(`SELECT substr(ts,1,${cut}) b, COUNT(DISTINCT sid) v FROM hits WHERE country=char(67,65) AND ts>=? GROUP BY b ORDER BY b`, since),
     all(`SELECT substr(created_at,1,${cut}) b, COUNT(*) v FROM orders WHERE created_at>=? AND status<>'Annulé' GROUP BY b`, since),
-    all('SELECT lat, lon, city FROM hits WHERE ts>=? AND lat IS NOT NULL GROUP BY sid LIMIT 200', liveSince),
-    all("SELECT lat, lon, city, ts FROM hits WHERE ts>=? AND type='purchase' AND lat IS NOT NULL ORDER BY ts DESC LIMIT 40", since)
+    all('SELECT lat, lon, city FROM hits WHERE country=char(67,65) AND ts>=? AND lat IS NOT NULL GROUP BY sid LIMIT 200', liveSince),
+    all("SELECT lat, lon, city, ts FROM hits WHERE country=char(67,65) AND ts>=? AND type='purchase' AND lat IS NOT NULL ORDER BY ts DESC LIMIT 40", since),
+    all('SELECT substr(ts,1,' + cut + ') b, COUNT(DISTINCT sid) v FROM hits WHERE country=char(67,65) AND ts>=? AND ts<? GROUP BY b ORDER BY b', prevSince, since),
+    all("SELECT substr(created_at,1," + cut + ") b, COUNT(*) v, COALESCE(SUM(total),0) s FROM orders WHERE created_at>=? AND status<>'Annulé' GROUP BY b", prevSince)
   ]);
   return { range, sessions: s.c || 0, live: live.c || 0, orders: ord.n || 0, sales: ord.s || 0, prev: { sessions: ps.c || 0, orders: pord.n || 0, sales: pord.s || 0 },
-    pages, locations: locs, devices: devs, refs, products: prods, funnel: Object.fromEntries(fun.map(f => [f.type, f.c])), series: ser, orderSeries: oser, livePoints: lp, orderPoints: op };
+    pages, locations: locs, devices: devs, refs, products: prods, funnel: Object.fromEntries(fun.map(f => [f.type, f.c])), series: ser, orderSeries: oser, livePoints: lp, orderPoints: op, prevSeries: pser, salesSeries: sser };
 }
 
 export async function system(env) {
@@ -84,6 +87,20 @@ export async function system(env) {
     all('SELECT order_id, at, type, note FROM events ORDER BY at DESC LIMIT 30')
   ]);
   return { byStatus, nextNumber: (counter.n || 0) + 1, notifications: { ...notif, errors }, hits, events };
+}
+
+// Parcours par session (identifiant d'onglet anonyme) : quand, d'où, quelles pages, jusqu'à quelle étape. Canada seulement.
+export async function sessions(env, range, now = Date.now()) {
+  const since = new Date(now - (RANGES[range] || RANGES['7d'])).toISOString();
+  const rows = (await env.DB.prepare('SELECT ts, sid, type, path, ref, product, device, city, region, country FROM hits WHERE ts>=? ORDER BY ts DESC LIMIT 4000').bind(since).all()).results || [];
+  const by = new Map(), foreign = new Set();
+  for (const r of rows) {
+    if (r.country !== 'CA') { foreign.add(r.sid); continue; }
+    let s = by.get(r.sid); if (!s) by.set(r.sid, s = { sid: r.sid, first: r.ts, last: r.ts, city: r.city, region: r.region, device: r.device, ref: '', events: [] });
+    s.first = r.ts; if (r.ref) s.ref = r.ref; if (!s.city && r.city) s.city = r.city;
+    s.events.unshift({ t: r.ts, type: r.type, path: r.path, product: r.product });
+  }
+  return { range: RANGES[range] ? range : '7d', sessions: [...by.values()].slice(0, 300), foreign: foreign.size };
 }
 
 async function api(req, env, url, auth) {
@@ -114,6 +131,7 @@ async function api(req, env, url, auth) {
     return json({ ok: true });
   }
   if (req.method === 'GET' && parts[0] === 'stats') return json(await stats(env, url.searchParams.get('range')));
+  if (req.method === 'GET' && parts[0] === 'sessions') return json(await sessions(env, url.searchParams.get('range')));
   if (req.method === 'GET' && parts[0] === 'system') return json({ ...(await system(env)), me: auth.email });
   return json({ error: 'Introuvable.' }, 404);
 }

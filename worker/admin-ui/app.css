@@ -51,14 +51,31 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .badge.ok{background:#cdfee1;color:#0c5132}
 .badge.ghost{background:none;box-shadow:inset 0 0 0 1px #d4d4d4;color:#616161}
 
-/* À faire */
-.todo{list-style:none;margin:0;padding:0}
-.todo-row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-top:1px solid #ebebeb;background:none;text-align:left}
-.todo li:first-child .todo-row{border-top:0;padding-top:0}
-.todo li:last-child .todo-row{padding-bottom:0}
-.todo-row b{flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:8px;background:#ffef9d;color:#4f4700;font-size:13px;display:grid;place-items:center}
-.todo-row i{margin-left:auto;font-style:normal;font-size:18px;color:#8a8a8a}
-.todo-row:hover span{text-decoration:underline}
+/* Accueil : indicateurs, graphique, tuiles */
+.live{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);font-size:13px;font-weight:550}
+.live i{width:8px;height:8px;border-radius:50%;background:#29845a}
+.mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px}
+.mt-b{display:grid;gap:2px;justify-items:start;padding:10px 12px;border:0;border-radius:8px;background:none;text-align:left}
+.mt-b:hover,.mt-b[aria-pressed=true]{background:#f1f1f1}
+.mt-l{font-size:13px;font-weight:550;border-bottom:2px dotted #cfcfcf;padding-bottom:1px}
+.mt-b b{margin-top:4px;font-size:18px;font-weight:650}
+.mt-chart{padding:4px 12px 12px}
+#hm-chart{display:block;width:100%;height:auto}
+#hm-chart .gr{stroke:#ebebeb;stroke-width:1}
+#hm-chart .ax{font-size:11px;fill:#8a8a8a}
+#hm-chart .ln{fill:none;stroke:#0a97d5;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#hm-chart .ar{fill:rgba(10,151,213,.08)}
+#hm-chart .pv{fill:none;stroke:#8fcbe8;stroke-width:1.8;stroke-dasharray:2 6;stroke-linecap:round}
+.mt-leg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:6px;font-size:12px;color:#616161}
+.mt-leg span::before{content:"";display:inline-block;width:14px;margin-right:6px;vertical-align:middle;border-top:2px solid #0a97d5}
+.mt-leg .lg-prev::before{border-top:2px dotted #8fcbe8}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{display:grid;gap:2px;justify-items:start;padding:14px 16px;border:0;border-radius:12px;background:#fff;text-align:left;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06)}
+.tile:hover{background:#fafafa}
+.tile b{font-size:22px;font-weight:650}
+.tile span{font-size:13px;font-weight:550}
+.tile small{font-size:12px;color:#616161}
+.tile.off b{color:#8a8a8a}
 
 /* Liste des commandes */
 .cm-filters{display:flex;gap:4px;padding:8px;border-bottom:1px solid #ebebeb;overflow-x:auto}
@@ -86,6 +103,19 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .cm-row button{height:36px;padding:0 14px;border:0;border-radius:8px;background:#303030;color:#fff;font-weight:600}
 .cm-row button:hover{background:#1a1a1a}
 .cm-warn{color:#8e1f0b;font-size:13px}
+
+/* Visiteurs */
+.vs-head,.vs-row{grid-template-columns:128px minmax(110px,1fr) 92px 92px 160px 150px 78px}
+.vs-head{display:grid;gap:12px;align-items:center;height:36px;padding:0 16px;background:#f7f7f7;font-size:12px;font-weight:550;color:#616161}
+.vs-src,.vs-dev,.vs-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#616161}
+.tl{list-style:none;max-width:640px;margin:12px 0;padding:0}
+.tl li{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;padding:6px 0;border-top:1px solid #ebebeb;font-size:13px}
+.tl li:first-child{border-top:0}
+.tl time,.tl small{color:#616161;font-variant-numeric:tabular-nums}
+.why{max-width:640px;padding:12px 14px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.why b{font-size:13px}
+.why p{margin:4px 0 6px}
+.why small{font-size:12px;color:#616161}
 
 /* Système */
 .sy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
@@ -148,4 +178,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
  .or-name{grid-area:2/1}.or-date{grid-area:2/2;text-align:right;font-size:12px}
  .or-pay{grid-area:3/1}.or-ful{grid-area:3/2;text-align:right}
  .or-n{display:none}
+ .mt{grid-template-columns:1fr 1fr}
+ .tiles{gap:8px}.tile{padding:10px}.tile b{font-size:19px}.tile span{font-size:12px;line-height:1.25}
+ .vs-head{display:none}
+ .vs-row .or-name{grid-area:1/1;font-weight:650}.vs-row .or-date{grid-area:1/2}
+ .vs-row .vs-path{grid-area:2/1}.vs-row .or-n{display:block;grid-area:2/2;text-align:right;font-size:12px}
+ .vs-row .or-ful{grid-area:3/1;text-align:left}.vs-row .vs-src{grid-area:3/2;text-align:right}
+ .vs-dev{display:none}
 }
