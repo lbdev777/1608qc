@@ -116,6 +116,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .why b{font-size:13px}
 .why p{margin:4px 0 6px}
 .why small{font-size:12px;color:#616161}
+.lnk{border:0;background:none;padding:0;font:inherit;color:#005bd3;text-decoration:underline}
+#vs-me a{color:#005bd3}
 
 /* Système */
 .sy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}

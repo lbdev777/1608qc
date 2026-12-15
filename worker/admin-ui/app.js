@@ -4,7 +4,8 @@ const $=s=>document.querySelector(s);
 const money=c=>(c/100).toFixed(2).replace('.',',')+' $';
 const CAT=window.__CAT||{};
 let statuses=[],filter='',query='',orders=[],tab='home',statsLoaded=false,openId=null,homeStats=null;
-let range='30d',vrange='7d',metric='sales',visits=[],foreign=0,vfilter='',openSid=null;
+let range='30d',vrange='7d',metric='sales',visits=[],foreign=0,vfilter='',openSid=null,showMe=false,own=0,ownCity='';
+const me=()=>showMe?'&moi=1':'';
 const el=(t,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
 async function api(path,opt){
  const r=await fetch('/api/admin/'+path,{credentials:'same-origin',...opt,headers:{'content-type':'application/json'}});
@@ -118,11 +119,11 @@ function drawHome(){
  if(!orders.length)ul.append(el('li','Aucune commande pour l’instant.','muted pad'));
  const vu=$('#hm-visitors');vu.textContent='';visits.slice(0,5).forEach(v=>vu.append(vrow(v)));
  if(!visits.length)vu.append(el('li','Aucun visiteur du Canada depuis 7 jours.','muted pad'));
- $('#hm-note').textContent='Sessions et visiteurs : Canada seulement. Ventes : commandes réelles, sauf les annulées. Courbe pointillée : la période précédente.';
+ $('#hm-note').textContent='Sessions et visiteurs : Canada seulement'+(showMe?'':', sans tes propres visites ('+ownCity+')')+'. Ventes : commandes réelles, sauf les annulées. Courbe pointillée : la période précédente.';
  navCount();
 }
 async function loadHome(){
- try{const [s,j,v]=await Promise.all([api('stats?range='+range),api('orders'),api('sessions?range=7d')]);homeStats=s;orders=j.orders;statuses=j.statuses;visits=v.sessions;foreign=v.foreign;$('#hm-state').textContent='';drawHome()}
+ try{const [s,j,v]=await Promise.all([api('stats?range='+range+me()),api('orders'),api('sessions?range=7d'+me())]);homeStats=s;orders=j.orders;statuses=j.statuses;visits=v.sessions;foreign=v.foreign;own=v.own;ownCity=v.ownCity;$('#hm-state').textContent='';drawHome()}
  catch(e){$('#hm-state').textContent=e.message}
 }
 /* ---------- Visiteurs : le parcours de chaque session et une estimation de la raison du départ ---------- */
@@ -178,10 +179,12 @@ function drawVisitors(){
  const ul=$('#vs-list'),list=all.filter(x=>!vfilter||x[1].step>=Number(vfilter));ul.textContent='';
  list.forEach(x=>ul.append(vrow(x[0])));
  if(!list.length)ul.append(el('li','Aucun visiteur pour ce filtre.','muted pad'));
+ const mine=$('#vs-me'),t=el('button',showMe?'Les masquer':'Les afficher','lnk');t.type='button';t.onclick=()=>{showMe=!showMe;reload()};mine.textContent='';
+ mine.append(el('span',own+' session(s) de '+ownCity+(showMe?' affichée(s)':' masquée(s)')+' : ce sont probablement tes propres visites. '),t,document.createTextNode(' · Pour ne plus être compté du tout, ouvre ce lien une fois sur chacun de tes appareils : '),link('exclure cet appareil','https://1608qc.com/?notrack=1'));
  $('#vs-note').textContent='Canada seulement'+(foreign?' : '+foreign+' session(s) venue(s) d’ailleurs masquée(s), surtout des robots.':'.')+' Aucun nom ni adresse IP : seulement la ville approximative, la source et les pages vues.';
 }
 async function loadVisitors(){
- try{const j=await api('sessions?range='+vrange);visits=j.sessions;foreign=j.foreign;$('#vs-state').textContent='';drawVisitors()}catch(e){$('#vs-state').textContent=e.message}
+ try{const j=await api('sessions?range='+vrange+me());visits=j.sessions;foreign=j.foreign;own=j.own;ownCity=j.ownCity;$('#vs-state').textContent='';drawVisitors()}catch(e){$('#vs-state').textContent=e.message}
 }
 /* ---------- Système ---------- */
 function sycard(title,big,lines,cls){const d=el('div',null,'sy-card');d.append(el('h3',title));const b=el('div',big,'big');if(cls)b.classList.add(cls);d.append(b);(lines||[]).forEach(t=>d.append(el('p',t)));return d}

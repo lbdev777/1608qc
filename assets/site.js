@@ -402,7 +402,7 @@ if(document.body.dataset.page==='product')initProduct();else if(document.body.da
    demande de ne pas être suivi (DNT / GPC) ou après ?notrack=1 (pour exclure tes propres visites). */
 (()=>{'use strict';
 try{
- if(/[?&]notrack=1/.test(location.search))localStorage.setItem('1608-notrack','1');
+ if(/[?&]notrack=1/.test(location.search)){localStorage.setItem('1608-notrack','1');document.addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('[data-toast]');if(t){t.textContent='Cet appareil ne compte plus dans les statistiques.';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),5000)}})}
  if(/[?&]notrack=0/.test(location.search))localStorage.removeItem('1608-notrack');
  if(localStorage.getItem('1608-notrack')==='1')return;
 }catch(_){}

@@ -38,7 +38,7 @@ await ok('changement de statut : exige l’origine du même site (CSRF)', async 
   assert.equal(db.prepare("SELECT status FROM orders WHERE id='3001'").get().status, 'Payé (Interac)');
 });
 
-db.prepare("INSERT INTO hits(ts,sid,type,path,device,city,country) VALUES(?,?,?,?,?,?,?)").run(new Date().toISOString(), 's1', 'pageview', '/', 'mobile', 'Rimouski', 'CA');
+db.prepare("INSERT INTO hits(ts,sid,type,path,device,city,country) VALUES(?,?,?,?,?,?,?)").run(new Date().toISOString(), 's1', 'pageview', '/', 'mobile', 'Québec', 'CA');
 db.prepare("INSERT INTO counter(name,n) VALUES('order',3000) ON CONFLICT(name) DO UPDATE SET n=3000").run();
 await ok('page unique : /, /stats et /systeme servent la même page avec les 3 onglets', async () => {
   const t = await token();
@@ -65,12 +65,16 @@ await ok('noms de produits fournis à l’interface', async () => { const t = aw
 await ok('visiteurs : parcours par session, Canada seulement, sessions étrangères comptées à part ; séries de comparaison', async () => {
   const now = new Date().toISOString();
   db.prepare("INSERT INTO hits(ts,sid,type,path,device,city,country) VALUES(?,?,?,?,?,?,?)").run(now, 'robot1', 'pageview', '/', 'desktop', 'Boardman', 'US');
-  db.prepare("INSERT INTO hits(ts,sid,type,path,product,device,city,country) VALUES(?,?,?,?,?,?,?,?)").run(now, 's1', 'product', '/produit-jamais-noir.html', 'jamais-noir', 'mobile', 'Rimouski', 'CA');
+  db.prepare("INSERT INTO hits(ts,sid,type,path,product,device,city,country) VALUES(?,?,?,?,?,?,?,?)").run(now, 's1', 'product', '/produit-jamais-noir.html', 'jamais-noir', 'mobile', 'Québec', 'CA');
+  db.prepare("INSERT INTO hits(ts,sid,type,path,device,city,country) VALUES(?,?,?,?,?,?,?)").run(now, 'moi1', 'pageview', '/', 'mobile', 'Rimouski', 'CA');
   const t = await token(), j = await (await call(full, '/api/admin/sessions?range=7d', {}, t)).json();
   assert.equal(j.sessions.length, 1); assert.equal(j.sessions[0].sid, 's1'); assert.equal(j.foreign, 1);
   assert.deepEqual(j.sessions[0].events.map(e => e.type), ['pageview', 'product']); assert.equal(j.sessions[0].events[1].product, 'jamais-noir');
   const s = await (await call(full, '/api/admin/stats?range=24h', {}, t)).json();
   assert.equal(s.sessions, 1, 'le robot hors Canada ne compte pas'); assert.ok(Array.isArray(s.prevSeries)); assert.ok(Array.isArray(s.salesSeries));
+  assert.equal(j.own, 1, 'la session de Rimouski (le propriétaire) est comptée à part'); assert.ok(!j.sessions.some(x => x.sid === 'moi1'));
+  const m = await (await call(full, '/api/admin/sessions?range=7d&moi=1', {}, t)).json(); assert.equal(m.sessions.length, 2);
+  assert.equal((await (await call(full, '/api/admin/stats?range=24h&moi=1', {}, t)).json()).sessions, 2);
   assert.equal((await call(full, '/api/admin/sessions')).status, 403);
 });
 console.log(n, 'tests admin réussis');

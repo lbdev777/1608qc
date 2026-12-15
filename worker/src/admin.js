@@ -43,11 +43,12 @@ export async function verifyAccess(req, env) {
 }
 
 const RANGES = { '24h': 864e5, '7d': 7 * 864e5, '30d': 30 * 864e5 };
+const OWNER_CITY = 'Rimouski'; // les visites du propriétaire : masquées par défaut dans les chiffres et les parcours (?moi=1 pour les voir)
 // char(67,65) = 'CA' : seules les visites du Canada comptent (la boutique ne livre qu'au Canada ; ailleurs, ce sont surtout des robots).
-export async function stats(env, range, now = Date.now()) {
+export async function stats(env, range, now = Date.now(), mine = false) {
   const ms = RANGES[range] || RANGES['24h'];
   const since = new Date(now - ms).toISOString(), prevSince = new Date(now - 2 * ms).toISOString(), liveSince = new Date(now - 300e3).toISOString();
-  const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
+  const q = (sql, ...a) => env.DB.prepare(mine ? sql : sql.replace('country=char(67,65) AND', "country=char(67,65) AND ifnull(city,'')<>'" + OWNER_CITY + "' AND")).bind(...a);
   const one = async (sql, ...a) => (await q(sql, ...a).first()) || {};
   const all = async (sql, ...a) => (await q(sql, ...a).all()).results || [];
   const cut = range === '24h' ? 13 : 10;
@@ -90,17 +91,18 @@ export async function system(env) {
 }
 
 // Parcours par session (identifiant d'onglet anonyme) : quand, d'où, quelles pages, jusqu'à quelle étape. Canada seulement.
-export async function sessions(env, range, now = Date.now()) {
+export async function sessions(env, range, now = Date.now(), mine = false) {
   const since = new Date(now - (RANGES[range] || RANGES['7d'])).toISOString();
   const rows = (await env.DB.prepare('SELECT ts, sid, type, path, ref, product, device, city, region, country FROM hits WHERE ts>=? ORDER BY ts DESC LIMIT 4000').bind(since).all()).results || [];
-  const by = new Map(), foreign = new Set();
+  const by = new Map(), foreign = new Set(), own = new Set();
   for (const r of rows) {
     if (r.country !== 'CA') { foreign.add(r.sid); continue; }
+    if (r.city === OWNER_CITY) { own.add(r.sid); if (!mine) continue; }
     let s = by.get(r.sid); if (!s) by.set(r.sid, s = { sid: r.sid, first: r.ts, last: r.ts, city: r.city, region: r.region, device: r.device, ref: '', events: [] });
     s.first = r.ts; if (r.ref) s.ref = r.ref; if (!s.city && r.city) s.city = r.city;
     s.events.unshift({ t: r.ts, type: r.type, path: r.path, product: r.product });
   }
-  return { range: RANGES[range] ? range : '7d', sessions: [...by.values()].slice(0, 300), foreign: foreign.size };
+  return { range: RANGES[range] ? range : '7d', sessions: [...by.values()].slice(0, 300), foreign: foreign.size, own: own.size, ownCity: OWNER_CITY };
 }
 
 async function api(req, env, url, auth) {
@@ -130,8 +132,9 @@ async function api(req, env, url, auth) {
     if (!r[0].meta || r[0].meta.changes !== 1) return json({ error: 'Commande introuvable.' }, 404);
     return json({ ok: true });
   }
-  if (req.method === 'GET' && parts[0] === 'stats') return json(await stats(env, url.searchParams.get('range')));
-  if (req.method === 'GET' && parts[0] === 'sessions') return json(await sessions(env, url.searchParams.get('range')));
+  const mine = url.searchParams.get('moi') === '1';
+  if (req.method === 'GET' && parts[0] === 'stats') return json(await stats(env, url.searchParams.get('range'), Date.now(), mine));
+  if (req.method === 'GET' && parts[0] === 'sessions') return json(await sessions(env, url.searchParams.get('range'), Date.now(), mine));
   if (req.method === 'GET' && parts[0] === 'system') return json({ ...(await system(env)), me: auth.email });
   return json({ error: 'Introuvable.' }, 404);
 }
