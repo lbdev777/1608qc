@@ -1,8 +1,236 @@
 {
+ "num-24-noir": {
+  "name": "24 — QUÉBÉCOIS",
+  "variant": "NOIR / FÊTE NATIONALE · 24 JUIN",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-24-bleu": {
+  "name": "24 — QUÉBÉCOIS",
+  "variant": "BLEU ROYAL / FÊTE NATIONALE · 24 JUIN",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-24f-noir": {
+  "name": "24 — QUÉBÉCOISE",
+  "variant": "NOIR / FÊTE NATIONALE · 24 JUIN",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-24f-bleu": {
+  "name": "24 — QUÉBÉCOISE",
+  "variant": "BLEU ROYAL / FÊTE NATIONALE · 24 JUIN",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-08-noir": {
+  "name": "08 — QUÉBEC",
+  "variant": "NOIR / FONDÉ EN 1608",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-08-bleu": {
+  "name": "08 — QUÉBEC",
+  "variant": "BLEU ROYAL / FONDÉ EN 1608",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-48-noir": {
+  "name": "48 — FLEURDELISÉ",
+  "variant": "NOIR / 21 JANVIER 1948",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-48-bleu": {
+  "name": "48 — FLEURDELISÉ",
+  "variant": "BLEU ROYAL / 21 JANVIER 1948",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-77-noir": {
+  "name": "77 — FRANCOPHONE",
+  "variant": "NOIR / LANGUE FRANÇAISE · 1977",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-77-bleu": {
+  "name": "77 — FRANCOPHONE",
+  "variant": "BLEU ROYAL / LANGUE FRANÇAISE · 1977",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-37-noir": {
+  "name": "37 — PATRIOTE",
+  "variant": "NOIR / 1837 · 1838",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-37-bleu": {
+  "name": "37 — PATRIOTE",
+  "variant": "BLEU ROYAL / 1837 · 1838",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-03-noir": {
+  "name": "03 — LA PROCHAINE",
+  "variant": "NOIR / JAMAIS DEUX SANS TROIS",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "num-03-bleu": {
+  "name": "03 — LA PROCHAINE",
+  "variant": "BLEU ROYAL / JAMAIS DEUX SANS TROIS",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "ecusson-noir": {
+  "name": "L’ÉCUSSON",
+  "variant": "NOIR / QUÉBEC 1608",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "ecusson-bleu": {
+  "name": "L’ÉCUSSON",
+  "variant": "BLEU ROYAL / QUÉBEC 1608",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "qc-je-me-souviens-noir": {
+  "name": "JE ME SOUVIENS",
+  "variant": "NOIR / ÉCUSSON",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "qc-je-me-souviens": {
+  "name": "JE ME SOUVIENS",
+  "variant": "BLEU ROYAL / ÉCUSSON",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
+ "qc-fleurdelise": {
+  "name": "FLEURDELISÉ",
+  "variant": "NOIR / TRAME",
+  "price": 7900,
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "2XL"
+  ]
+ },
  "jamais-noir": {
   "name": "JAMAIS DEUX SANS TROIS 1608",
   "variant": "NOIR / À LA PROCHAINE",
-  "price": 8900,
+  "price": 7900,
   "sizes": [
    "S",
    "M",
@@ -14,222 +242,7 @@
  "jamais-bleu": {
   "name": "JAMAIS DEUX SANS TROIS 1608",
   "variant": "BLEU ROYAL / À LA PROCHAINE",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "jamais-brun": {
-  "name": "JAMAIS DEUX SANS TROIS 1608",
-  "variant": "BRUN / À LA PROCHAINE",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "jamais-vert": {
-  "name": "JAMAIS DEUX SANS TROIS 1608",
-  "variant": "VERT FORÊT / À LA PROCHAINE",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "jamais-prune": {
-  "name": "JAMAIS DEUX SANS TROIS 1608",
-  "variant": "PRUNE / À LA PROCHAINE",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "chasse-noir": {
-  "name": "CHASSE-GALERIE 1608",
-  "variant": "NOIR / 31 DÉC · MINUIT",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "chasse-brun": {
-  "name": "CHASSE-GALERIE 1608",
-  "variant": "BRUN / 31 DÉC · MINUIT",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "chasse-vert": {
-  "name": "CHASSE-GALERIE 1608",
-  "variant": "VERT FORÊT / 31 DÉC · MINUIT",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "tournee-noir": {
-  "name": "TOURNÉE 1608",
-  "variant": "NOIR / ÉDITION 2026",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "tournee-brun": {
-  "name": "TOURNÉE 1608",
-  "variant": "BRUN / ÉDITION 2026",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "tournee-vert": {
-  "name": "TOURNÉE 1608",
-  "variant": "VERT FORÊT / ÉDITION 2026",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "orbite-noir": {
-  "name": "ORBITE 1608",
-  "variant": "NOIR / QC·CA",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL"
-  ]
- },
- "terrain-camo": {
-  "name": "TERRAIN 1608",
-  "variant": "CAMOUFLAGE FORÊT",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "horizon-noir": {
-  "name": "HORIZON 1608",
-  "variant": "NOIR INTÉGRAL",
-  "price": 6900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "signature-brode": {
-  "name": "SIGNATURE 1608",
-  "variant": "BRODERIE / NOIR",
-  "price": 6900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "contraste-marine": {
-  "name": "CONTRASTE 1608",
-  "variant": "MARINE / IVOIRE",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "archive-denim": {
-  "name": "ARCHIVE 1608",
-  "variant": "DENIM DÉLAVÉ",
-  "price": 6900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "heritage-noir": {
-  "name": "HÉRITAGE 1608",
-  "variant": "NOIR / GRAPHISME",
-  "price": 9900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "uniforme-zip": {
-  "name": "UNIFORME ZIP 1608",
-  "variant": "NOIR DÉLAVÉ / SIGNATURE",
-  "price": 8900,
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "2XL"
-  ]
- },
- "uniforme-jogger": {
-  "name": "UNIFORME JOGGER 1608",
-  "variant": "NOIR / SIGNATURE",
-  "price": 6900,
+  "price": 7900,
   "sizes": [
    "S",
    "M",

@@ -44,7 +44,7 @@ function corsFor(req, env) {
 }
 
 /* ---------- prix : même règle que le site (assets/catalog.js) ---------- */
-const SHIP_FLAT = 1499, FREE_SHIP_FROM = 15000; // livraison fixe 14,99 $, gratuite dès 150 $ d'articles
+const SHIP_FLAT = 0, FREE_SHIP_FROM = 0; // livraison incluse dans le prix (reprise 2027)
 export function priceOrder(lines) {
   const cat = catalog();
   const subtotal = lines.reduce((t, l) => t + cat[l.id].price * l.qty, 0);

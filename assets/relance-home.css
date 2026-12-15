@@ -150,3 +150,13 @@
  .rl-band{flex-direction:column;text-align:center}
  .rl-flag{width:72px;margin-bottom:20px}
 }
+
+/* Reprise 2027 : les numéros */
+.rl-hero-media{background:#fff}.rl-hero-media img{object-fit:contain}
+.rl-hero h1{font-size:clamp(46px,6.6vw,104px);line-height:.94}
+.rl-nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.rl-nums a{display:flex;align-items:baseline;gap:18px;background:#fff;border:1px solid var(--line);padding:22px 24px;height:100%}
+.rl-nums a:hover{border-color:var(--bleu)}
+.rl-nums b{font:400 64px/1 var(--display);color:var(--bleu);min-width:1.5em}
+.rl-nums span{font:600 16px/1.4 var(--text)}
+@media (max-width:800px){.rl-nums{grid-template-columns:1fr}.rl-nums b{font-size:48px}.rl-nums a{padding:16px 18px}}
